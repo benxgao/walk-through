@@ -17,7 +17,8 @@ describe the product.
 Install walkthrough in this repository:
   bash -c "$(curl -fsSL https://raw.githubusercontent.com/benxgao/walk-through/HEAD/scripts/bootstrap.sh)"
 Show me the output, and the version it prints last.
-Then ask me what this product should do, one moment at a time.
+Do not edit AGENTS.md or .gitignore yourself.
+Then keep working. Record needs as the work happens; do not interview me.
 ```
 
 **By hand** — the same script, from a clone:
@@ -37,7 +38,7 @@ Every route writes the same thing, and none of them needs npm, Node, Python or a
 walkthrough/
   AGENTS.md          the rule a session reads before it writes
   journey.md         the product, one person, in order
-  rules/journey.md   the format: eight markers, six rules
+  rules/journey.md   the format: ten markers, seven rules
   decisions/         what was turned down, and why
 ```
 
@@ -88,7 +89,7 @@ inventing an answer.
 
 ## What a machine reads
 
-Prose is for the reader and is never parsed. Eight markers are the part a later session reads.
+Prose is for the reader and is never parsed. Ten markers are the part a later session reads.
 
 | Marker | Where | Means |
 | --- | --- | --- |
@@ -104,20 +105,29 @@ Prose is for the reader and is never parsed. Eight markers are the part a later 
 Two more are status rather than content: `@todo <reason>` for behavior nobody has pinned down yet, and
 `@refuse <reason>` for a need decided against. Both stay in the file with their reason.
 
-The six rules are in [`templates/rules/journey.md`](templates/rules/journey.md). The one that matters
-most: a need may be incomplete, and `@then` is words, not necessarily a measurement.
+The last two answer what is built and what is next, without a second document: `@ship <version>`
+on a need that ships today, `@plan <phase>` on one that does not yet, and a `## Roadmap` section
+in the journey that names both lists by need ID.
+
+The seven rules are in [`templates/rules/journey.md`](templates/rules/journey.md). The two that
+matter most: a need may be incomplete, and `@then` is words, not necessarily a measurement. And
+writing the record is unobserved work — a session infers from the work in front of it, and asks
+only when a wrong entry could not be undone by a later diff.
+entry could not be undone by a later diff.
 
 ## Check it
 
 ```bash
 bash ~/.walkthrough/scripts/walkthrough-lint.sh walkthrough
-#   needs 8 · open 1 · sources 2 · todo 1 · refused 1 · decisions 3
+#   needs 8 · shipped 7 · planned 0 · open 1 · sources 2 · todo 1 · refused 1 · decisions 4
 #   0 error, 0 warning
 ```
 
 It reports duplicate numbers, numbers out of order, a need with no status and no content, an unknown
-marker, and a copy that drifted from the templates. It reads; it never rewrites. A repository without it
-is still installed.
+marker, a copy that drifted from the templates, and — the one rule that watches the work rather than the
+file — a `journey.md` edited in a commit that neither a card nor `decisions/` mentions. It reads; it
+never rewrites, and a tree without git skips that last rule instead of guessing. A repository without
+git history is still installed.
 
 ## What it will not do
 
@@ -125,23 +135,27 @@ is still installed.
   answers what the product is for.
 - **No invented precision.** A count is welcome when you actually gave one. A number invented to make a
   sentence look checkable is the defect, not the fix.
-- **No runtime.** No npm, no Node, no Python, no runner. Three `bash` scripts, everything else Markdown.
+- **No runtime.** No npm, no Node, no Python, no runner. Four `bash` scripts, everything else Markdown.
 - **No silent loss.** Every need keeps a visible status: draft, `@todo` or `@refuse`. A need that
   quietly disappears between sessions is the failure this folder exists to prevent.
+- **No questionnaire.** Nothing opens with "tell me about your product". The record is written
+  from the work already happening; a session asks only when a wrong entry cannot be fixed by a
+  later diff.
 
 ## Repository map
 
 | Path | Holds | Read it when |
 | --- | --- | --- |
-| [`SKILL.md`](SKILL.md) | the entry: install, discover, review, answer, decide | you are the agent |
-| [`docs/install.md`](docs/install.md) | three ways in, upgrade, uninstall | you are installing |
-| [`templates/`](templates/) | the four files a project receives — the only copy | you are changing what a consumer gets |
-| [`scripts/install.sh`](scripts/install.sh) | link, pointer, ignore, copy — idempotent | you are installing by hand |
-| [`scripts/bootstrap.sh`](scripts/bootstrap.sh) | the paste: newest tag, checkout, then `install.sh` | you are installing from a chat |
-| [`scripts/walkthrough-lint.sh`](scripts/walkthrough-lint.sh) | structural checks, no rewriting | you want the numbers |
-| [`walkthrough/`](walkthrough/) | this product's own record, with an open question in it | you want an example |
+| [`SKILL.md`](SKILL.md) | the six verbs: install, discover, review, answer, decide, roadmap | you are the agent |
+| [`docs/install.md`](docs/install.md) | three ways in, upgrade, uninstall, the handshake | you are installing |
+| [`templates/`](templates/) | the four files a project receives — the only copy | you change what lands |
+| [`scripts/install.sh`](scripts/install.sh) | link, pointer, ignore, copy, seek — idempotent | install by hand |
+| [`scripts/bootstrap.sh`](scripts/bootstrap.sh) | the paste: newest tag, checkout, install | install from a chat |
+| [`scripts/seek-walkthrough.sh`](scripts/seek-walkthrough.sh) | flow-trail's side of the handshake | you installed flow-trail second |
+| [`scripts/walkthrough-lint.sh`](scripts/walkthrough-lint.sh) | structure, drift, silent changes | you want the numbers |
+| [`walkthrough/`](walkthrough/) | this product's own record, with an open question | you want an example |
 | [`flow-trail/`](flow-trail/) | the board: what shipped, what is parked | you are resuming work |
-| [`sddio_docs/`](sddio_docs/) | why the folder is separate, and why it lives here | you are questioning the shape |
+| [`sddio_docs/`](sddio_docs/) | why the folder is separate, and why it lives here | you question the shape |
 
 `walkthrough/` here is a copy of `templates/` plus this repository's own journey, and the linter warns
 when the two disagree. Edit the template, then copy it across; never the other way round.

@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "walkthrough",
   "displayName": "walkthrough",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Product requirements discovery for agents: what the product needs, why, and what nobody has decided. Markdown, one skill, nothing running.",
   "author": {
     "name": "Ben Gao",

@@ -118,6 +118,6 @@ A teammate clones the repository with an agent on their machine and no package m
 Need IDs only: the behaviour and its reason are written beside the need.
 
 - **Shipped** — US-1, US-2, US-3, US-4, US-5, US-6, US-8: all of it in 0.4.0.
-- **Planned** — none placed yet. `walkthrough-trigger` P0 adds `@ship` and `@plan` to the format; the
-  trigger that fires without a package is `flow-trail/doing/walkthrough-trigger/`.
+- **Planned** — none placed. The trigger that fires without a package shipped in 0.5.0, recorded as a
+  change to the existing needs rather than a ninth need.
 - **Turned down** — US-7: planning, tracking and tests stay with the tools the person already uses.

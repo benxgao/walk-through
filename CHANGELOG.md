@@ -5,6 +5,43 @@ where a rule change is a `MAJOR` for every consumer copy already in the wild.
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-11-30
+
+The record says what the product does today and what it plans, and the two installs find each other.
+Nothing new to install: the same paste, the same four files. A copy already in the wild stays
+valid — the new markers are optional, and a need without either lints without error.
+
+### Added
+
+- `@ship <version>` and `@plan <phase>` — two optional markers that answer "is this built" without
+  a second document. `## Roadmap` names both lists by need ID, plus what was turned down.
+- **A silent-change rule.** `walkthrough-lint.sh` reads `git diff` against `HEAD` and warns when a
+  `### US-n` heading changed in a commit that neither a `flow-trail` card nor `decisions/` mentions.
+  It reports and exits `0`; a tree without git prints `nogit` and skips the rule.
+- **A handshake between the two installs.** With `flow-trail/README.md` and `flow-trail/usage.md`
+  present, `install.sh` uncomments the `flow-trail@card.close → walkthrough@review` edge in
+  `walkthrough/AGENTS.md` in place and logs one `usage.md` row. Without them it prints
+  `no flow-trail here; the pointer is the only hook` and creates nothing.
+- `scripts/seek-walkthrough.sh` — flow-trail's side of the same handshake, for when the record is
+  already there and the board arrives second.
+- A pointer target for `.github/copilot-instructions.md`, and a closing line for the install that
+  tells a session to keep working instead of interviewing.
+
+### Changed
+
+- **The record is written unobserved.** Rule 7 in `rules/journey.md`, § Unobserved by default: a
+  session infers from the diff, the board and the transcript, and asks only when a wrong entry could
+  not be undone by a later diff. `discover` infers first and offers the line back.
+- `AGENTS.md` ships an `## Edges` section whose edge is commented out until a partner is found. The
+  uncommented line is also the marker: a second install says `already declared` instead of logging.
+- The lint output gained `shipped` and `planned` counts, and the drift check tolerates exactly the
+  two comment characters a declared edge adds — nothing else.
+
+### Fixed
+
+- The README still advertised eight markers, six rules and `decisions 3`, and its paste block still
+  asked the agent to interview the person it was installing for. All three now match 0.5.0.
+
 ## [0.4.0] — 2026-11-30
 
 The package is gone. `walkthrough` is a skill, four Markdown templates and three `bash` scripts, and

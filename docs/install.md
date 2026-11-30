@@ -19,7 +19,7 @@ The script reads the newest release tag, puts the checkout in `~/.walkthrough`, 
 Nothing is written outside `~/.walkthrough`, `walkthrough/`, `AGENTS.md` and one line of `.gitignore`.
 
 ```text
-  clone    https://github.com/benxgao/walk-through at v0.4.0
+  clone    https://github.com/benxgao/walk-through at v0.5.0
   linked   ~/.agents/skills
   pointer  AGENTS.md (added)
   ignore   .agents/skills/ (added)
@@ -28,7 +28,7 @@ Nothing is written outside `~/.walkthrough`, `walkthrough/`, `AGENTS.md` and one
   wrote    walkthrough/rules/journey.md (added)
   seek     flow-trail/ found (edge declared in walkthrough/AGENTS.md, one row in flow-trail/usage.md)
 
-  walkthrough 0.4.0
+  walkthrough 0.5.0
 ```
 
 The `seek` line is the handshake described below. Without a board it reads
@@ -41,9 +41,9 @@ git clone https://github.com/benxgao/walk-through ~/.walkthrough
 bash ~/.walkthrough/scripts/install.sh .
 ```
 
-Same script, same four steps. Add `--dry-run` to see the plan without writing it, `--relink` to replace
-an older copy of the skill with a link to this checkout, and a path to install somewhere other than the
-current directory.
+Same script, same four steps plus the seek. Add `--dry-run` to see the plan without writing it,
+`--relink` to replace an older copy of the skill with a link to this checkout, and a path to install
+somewhere other than the current directory.
 
 ## 3. Copy only, no script, no network
 
@@ -51,7 +51,7 @@ The record is four files. If you would rather not run anything:
 
 ```bash
 mkdir -p walkthrough/rules walkthrough/decisions
-base=https://raw.githubusercontent.com/benxgao/walk-through/v0.4.0/templates
+base=https://raw.githubusercontent.com/benxgao/walk-through/v0.5.0/templates
 curl -fsSL "$base/AGENTS.md"        -o walkthrough/AGENTS.md
 curl -fsSL "$base/journey.md"       -o walkthrough/journey.md
 curl -fsSL "$base/rules/journey.md" -o walkthrough/rules/journey.md

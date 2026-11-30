@@ -72,7 +72,8 @@ install's last line tells a session to keep working instead of interviewing.
 - **No harness has been observed firing on the pointer.** The count is a property of the files, not
   of a session.
 - **The silent-change rule needs git.** A tarball checkout gets `nogit` and no answer.
-- **No fresh install into an empty repository was run.** Absence was tested on copies that had never
+- **No fresh install into an empty repository was run.** Paste behaviour is checked with
+  `bootstrap.sh --dry-run`, which prints the plan; it does not clone. Absence was tested on copies that had never
   held a `flow-trail/` folder, not on a repository that has never had one at all.
 
 ## Where the proof lives
