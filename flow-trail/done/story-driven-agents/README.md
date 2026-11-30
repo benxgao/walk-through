@@ -20,8 +20,12 @@ and a `record` route exists for the next pass. Coverage is not claimed: one repo
 | Needs recording 0.5.0 behavior | 0 of 7 shipped needs | 4 (`@ship 0.5.0`) | `grep -o '@ship [0-9.]*' walkthrough/journey.md \| sort \| uniq -c` | `test "$(grep -c '@ship 0.5.0' walkthrough/journey.md)" -ge 4` |
 | Recorded needs | 17, 0.5.0 unrecorded | 22 | `grep -c '^### US-' walkthrough/journey.md` | `test "$(grep -c '^### US-' walkthrough/journey.md)" -eq 22` |
 | Journey structural check | 0 error, 1 warning before the new needs were named | 0 error, 0 warning | `bash scripts/walkthrough-lint.sh walkthrough` | `bash scripts/walkthrough-lint.sh walkthrough \| grep -q '0 error, 0 warning'` |
-| Routes that can start a recording pass | 0 of 5 | 1 (`record`) | `grep -c '^| record ' walkthrough/AGENTS.md` | `test "$(grep -c '^| record ' walkthrough/AGENTS.md)" -eq 1` |
+| Routes that can start a recording pass | 0 of 5 | 1 (`record`) | `grep -c 'record what this actually does today' walkthrough/AGENTS.md` | `test "$(grep -c 'record what this actually does today' walkthrough/AGENTS.md)" -eq 1` |
 | Install still idempotent | second run writes nothing | unchanged | `bash scripts/install.sh --dry-run .` | `bash scripts/install.sh --dry-run . \| grep -q 'already there'` |
+
+`verify-outcome.sh --run` reported `18 rows: 18 ok, 0 loose, 0 planned, 0 drifted, 0 command failures`
+after the two closed cards were repaired. It is not a row above, on purpose: a row whose command runs
+the checker makes the checker re-enter itself, which the first version of this table did.
 
 ## Contract
 
@@ -47,11 +51,19 @@ and a `record` route exists for the next pass. Coverage is not claimed: one repo
 | Work through the existing product record first | A user-facing function can be recorded without creating a parallel source of truth | Require an `answers/` directory, `ready.md` gate or separate inventory before a need is established | `walkthrough/journey.md` US-10 and US-17 |
 | Admit a described behavior with a source | A recorder must be able to write what a person can do, or the best-evidenced functions are the ones it skips (F2) | Keep "a restatement of the code is a defect", which loses every verifiable function | `templates/AGENTS.md` § The admission test |
 | Add a `record` route instead of widening `discover` | Recording reads the product; discovery reads a half-formed idea. One route with both jobs would ask questions during an inventory | Extend `discover` with an inspection branch, or build a `record` command that reintroduces a runtime | `SKILL.md` § record; `walkthrough/AGENTS.md` § Five routes |
+| Pin a closed card's number to its release tag | The journey grows, so `-eq 8` turns red on a healthy card; `git show v0.5.0:…` answers the question the row actually asked | Leave the row counting today's tree | `flow-trail/done/walkthrough-trigger/README.md` § Outcome |
 
 ## Lessons
 
-None yet. Previous lessons about avoiding a mandatory runner and invented numeric outcomes are in
-`flow-trail/done/walkthrough/README.md` § Lessons.
+- **A release can ship with nothing recording it** — 0.5.0 added four capabilities, the journey kept
+  saying 0.4.0, and no check said so: the lint counts needs, never which releases they cover. Next
+  time: run the recording pass against the changelog after every tag, before announcing it.
+- **A metric row written as prose reads as a measurement and is not one** — three rows in
+  `walkthrough-trigger` exited `2`, `127` and `1` the first time the checker re-ran them. Next time:
+  the Command cell holds the command, and its printed output goes in the After cell.
+- **A checker cannot measure itself** — the first version of this card's Outcome held
+  `verify-outcome.sh --run` as a row, so running the checker ran the checker, and the process died at
+  `SIGTERM`. Next time: keep the checker's own result in prose and point at `findings.md`.
 
 ## Residual
 

@@ -74,3 +74,21 @@ reader **not** to know — not by when it was found.
 - **Cited by** — `flow-trail/done/walkthrough/README.md` :: `Template and instance agree`, corrected in this session.
 - **Dies when** — `verify-outcome.sh --run` reports no `command failures`, and no `Verify` cell
   compares files that the product deliberately keeps different.
+
+## F5 — A row that runs the checker makes the checker re-enter itself
+
+- **Saw** (2026-11-30) — this card's Outcome carried
+  `verify-outcome.sh --run | grep -q '0 command failures'` as a measurement. Running the checker
+  executed that row, which started the checker again, and the shell died at `SIGTERM` with
+  `exit 137` and no output at all.
+- **Means** — the checker runs every Command cell, so a Command that invokes the checker is unbounded
+  recursion. A silent `137` is worse than a wrong number: nothing is printed, so it reads as a tool
+  crash rather than a row that cannot exist.
+- **Cost if unknown** — the next author writes the same row, sees the exit code, and spends the time
+  on the tool instead of the claim.
+- **Not in the code because** — the checker cannot know what a command does before running it; only the
+  author knows a row measures the instrument.
+- **Cited by** — `README.md` § Lessons, the checker row; `README.md` § Outcome, the paragraph under
+  the table.
+- **Dies when** — no Command cell in `flow-trail/` invokes `verify-outcome.sh`; a checker result is
+  stated in prose or in `findings.md` instead.

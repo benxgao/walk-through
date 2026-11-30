@@ -14,14 +14,18 @@ Detail behind these conclusions: [`findings.md`](./findings.md).
 Five phases closed, none pending. Every number below is what the command printed after the work, not
 a target.
 
-| Metric | Before | After | Command |
-| --- | --- | --- | --- |
-| Needs stating shipped or planned | 0 of 8 | 7 `@ship`, 1 `@refuse` | `grep -c '^@ship' walkthrough/journey.md` |
-| Installers that seek the partner | 0 of 2 | 2 | `grep -c seek_flow_trail scripts/install.sh` → `2`, and `scripts/seek-walkthrough.sh` is the mirror |
-| Lint rules reading `journey.md` against HEAD | 0 | 1 | `grep -c 'diff --unified=0 HEAD' scripts/walkthrough-lint.sh` |
-| Pointer files the install can write | 3 | 4 | `install.sh`: `add_pointer AGENTS.md` plus 3 in the loop, one of them `copilot-instructions.md` |
-| Packages or hook configs the install adds | 0 | 0 | `git ls-files \| grep -cE 'package(-lock)?\.json\|settings\.json'` |
-| Both lints | — | `0 error, 0 warning` | `bash scripts/walkthrough-lint.sh walkthrough && bash ~/.workbuddy-ai/skills/flow-trail/scripts/flow-trail-lint.sh flow-trail` |
+| Metric | Before | After | Command | Verify |
+| --- | --- | --- | --- | --- |
+| Needs stating shipped or planned | 0 of 8 | 7 `@ship` at v0.5.0 | `git show v0.5.0:walkthrough/journey.md \| grep -c '^@ship'` | `test "$(git show v0.5.0:walkthrough/journey.md \| grep -c '^@ship')" -eq 7` |
+| Installers that seek the partner | 0 of 2 | 2 | `grep -c 'seek_flow_trail' scripts/install.sh` | `test "$(grep -c 'seek_flow_trail' scripts/install.sh)" -eq 2 && test -f scripts/seek-walkthrough.sh` |
+| Lint rules reading `journey.md` against HEAD | 0 | 1 | `grep -c 'diff --unified=0 HEAD' scripts/walkthrough-lint.sh` | `test "$(grep -c 'diff --unified=0 HEAD' scripts/walkthrough-lint.sh)" -eq 1` |
+| Pointer files the install can write | 3 | 4 | `grep -oE 'AGENTS\.md\|CLAUDE\.md\|GEMINI\.md\|copilot-instructions\.md' scripts/install.sh \| sort -u \| wc -l` | `test "$(grep -oE 'AGENTS\.md\|CLAUDE\.md\|GEMINI\.md\|copilot-instructions\.md' scripts/install.sh \| sort -u \| wc -l \| tr -d ' ')" -eq 4` |
+| Packages or hook configs the install adds | 0 | 0 | `git ls-files \| grep -cE 'package(-lock)?\.json\|settings\.json' \|\| true` | `test -z "$(git ls-files \| grep -E 'package(-lock)?\.json\|settings\.json')"` |
+| Both lints | — | `0 error, 0 warning` from each | `bash scripts/walkthrough-lint.sh walkthrough && bash ~/.workbuddy-ai/skills/flow-trail/scripts/flow-trail-lint.sh flow-trail` | `bash scripts/walkthrough-lint.sh walkthrough >/dev/null && bash ~/.workbuddy-ai/skills/flow-trail/scripts/flow-trail-lint.sh flow-trail >/dev/null` |
+
+Each row is a command that still runs. Three of them were written as prose — `… → 2, and the mirror
+is …` — and exited `2`, `127` and `1` the first time the checker re-ran them, which is finding F4 of
+`doing/story-driven-agents`.
 
 The record is now written unobserved: `rules/journey.md` § Unobserved by default is the rule, and the
 install's last line tells a session to keep working instead of interviewing.

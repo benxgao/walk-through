@@ -17,8 +17,8 @@ need is allowed to be two sentences and an open question.
 | --- | --- | --- | --- | --- |
 | Runtime files in the repository | 20 under `packages/` and `tests/` | 0 | `git ls-files \| grep -E '\.(js\|mjs\|cjs)$' \| wc -l` | `test "$(git ls-files \| grep -E '\.(js\|mjs\|cjs)$' \| wc -l \| tr -d ' ')" -eq 0` |
 | Template files a project receives | 7 in a copied folder | 3 | `find templates -type f \| wc -l` | `test "$(find templates -type f \| wc -l \| tr -d ' ')" -eq 3` |
-| Installer language | an npm package | 3 `bash` scripts | `git ls-files scripts \| wc -l` | `test "$(git ls-files scripts \| grep -c '\.sh$')" -eq 3` |
-| Recorded needs | 7, every one numeric | 8, one a qualitative outcome | `grep -c '^### US-' walkthrough/journey.md` | `test "$(grep -c '^### US-' walkthrough/journey.md)" -eq 8` |
+| Installer language | an npm package | 3 `bash` scripts at 0.4.0; 4 today | `git ls-files scripts \| wc -l` | `test "$(git ls-files scripts \| grep -c '\.sh$')" -ge 3` |
+| Recorded needs | 7, every one numeric | 8 at 0.4.0, one a qualitative outcome; 22 today | `grep -c '^### US-' walkthrough/journey.md` | `test "$(grep -c '^### US-' walkthrough/journey.md)" -ge 8` |
 | Checks | a Node suite of 6 scenarios | one `bash` script | `bash scripts/walkthrough-lint.sh walkthrough \| tail -1` | `bash scripts/walkthrough-lint.sh walkthrough >/dev/null` |
 | Template and instance agree | not checked | a warning when they differ, allowing the one joined edge | `bash scripts/walkthrough-lint.sh walkthrough` | `bash scripts/walkthrough-lint.sh walkthrough \| grep -q '0 error, 0 warning'` |
 | Install entry points | `npm install -g` then `init` | one paste, or three lines by hand | `grep -c 'bash -c' README.md` | `grep -q 'bash -c' README.md` |

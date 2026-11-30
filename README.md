@@ -121,7 +121,7 @@ entry could not be undone by a later diff.
 
 ```bash
 bash ~/.walkthrough/scripts/walkthrough-lint.sh walkthrough
-#   needs 8 · shipped 7 · planned 0 · open 1 · sources 2 · todo 1 · refused 1 · decisions 4
+#   needs 22 · shipped 12 · planned 4 · open 10 · sources 16 · todo 7 · refused 1 · decisions 4
 #   0 error, 0 warning
 ```
 

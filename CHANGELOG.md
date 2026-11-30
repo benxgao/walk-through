@@ -5,6 +5,45 @@ where a rule change is a `MAJOR` for every consumer copy already in the wild.
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-11-30
+
+The record can now be filled from the product itself, not only from a conversation. A seventh verb,
+`record`, inspects what exists and writes it down with a source and the release it landed in.
+
+The admission test changed: a described behavior with a source belongs in the folder even when the
+code already implements it. A consumer copy that keeps the old test will silently skip the functions
+it can most easily verify, so replace `walkthrough/AGENTS.md` and `walkthrough/rules/journey.md` from
+`templates/`. Your needs are untouched, and no marker is required: a need without `@ship` still lints
+without error.
+
+### Added
+
+- **`record`** — the fifth route and the seventh verb. Read the install scripts, the checks, the
+  routes and the changelog; write one need per function a person can do, with `@when`, `@then`,
+  `@source` and `@ship`, and say in the moment's prose what the pass did not inspect.
+- `rules/journey.md` § Recording what already exists — a behavior the code implies still belongs in
+  the record; a behavior nobody has run keeps `@open` or `@todo`; `@ship` is a claim about
+  availability, not about a merge.
+- Trigger phrases a person actually says: "record what this actually does", "catch the record up",
+  "what does this do today".
+
+### Changed
+
+- **The admission test admits a described behavior.** Rule 1 was "a restatement of the code is a
+  defect", which forbade exactly the sentence a recorder must write. It now forbids a sentence nobody
+  would act on, and rule 3 keeps the ban on file names, flags and internal steps.
+- `AGENTS.md` has five routes, not four. `discover` keeps its job — reading a half-formed idea — and
+  does not grow an inspection branch.
+- `README.md` counts seven verbs and gained two `Use it` rows plus one `What it will not do` bullet:
+  no claim of complete coverage.
+
+### Fixed
+
+- `flow-trail/done/walkthrough` and `flow-trail/done/walkthrough-trigger` metric rows that had stopped
+  being runnable: a `cmp` assertion that broke the day 0.5.0 uncommented the edge, three Command cells
+  holding prose instead of a command, and a `grep -c` that exits `1` when the count is `0`.
+  `verify-outcome.sh --run` now reports `18 ok, 0 drifted, 0 command failures`.
+
 ## [0.5.0] — 2026-11-30
 
 The record says what the product does today and what it plans, and the two installs find each other.
