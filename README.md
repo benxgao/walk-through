@@ -9,28 +9,29 @@ instead of asking you to start over.
 Four Markdown files and one skill. Nothing running, nothing installed, no stack chosen before you can
 describe the product.
 
-## Get started
+## Install
 
-Paste this at your agent, with the repository open:
+**With your agent** — paste this, repository open:
 
 ```text
 Install walkthrough in this repository:
   bash -c "$(curl -fsSL https://raw.githubusercontent.com/benxgao/walk-through/HEAD/scripts/bootstrap.sh)"
 Show me the output, and the version it prints last.
-Do not edit AGENTS.md or .gitignore yourself.
 Then ask me what this product should do, one moment at a time.
 ```
 
-- One paste, and the same paste upgrades. It asks the remote for its newest tag, puts the checkout in
-  `~/.walkthrough`, links the skill into every harness folder on the machine, appends the pointer to
-  `AGENTS.md`, ignores `.agents/skills/`, and writes `walkthrough/`.
-- It reports each path it changed, `(already there)` for the ones it skipped, and ends on the version
-  it read back from `.claude-plugin/plugin.json`.
-- By hand it is the same script, and `--dry-run` prints the plan without writing it.
+**By hand** — the same script, from a clone:
 
-No npm, no Node, no `package.json`: the installer is `bash`, and what it writes is Markdown.
+```bash
+git clone https://github.com/benxgao/walk-through ~/.walkthrough
+bash ~/.walkthrough/scripts/install.sh .
+```
 
-## What it writes
+**Or copy four files** and skip the script entirely — `AGENTS.md`, `journey.md`, `rules/journey.md`,
+plus one paragraph in your `AGENTS.md`. Exact commands, upgrade and uninstall are in
+[`docs/install.md`](docs/install.md).
+
+Every route writes the same thing, and none of them needs npm, Node, Python or a test framework:
 
 ```
 walkthrough/
@@ -40,7 +41,19 @@ walkthrough/
   decisions/         what was turned down, and why
 ```
 
-A need can look like this — and none of it needs a number:
+## Use it
+
+Say what you want in your own words. The agent writes `journey.md`; you correct it.
+
+| You say | What comes back |
+| --- | --- |
+| "help me work out what this should do" | one question at a time: who it is for, what they do today, what should happen next |
+| "add US-9: after a failed upload, they can retry without re-entering the file" | the need, where it came from, and the question nobody has answered |
+| "we are not doing notifications" | a row in `decisions/` and `@refuse` on the need, with the reason |
+| "what is still unclear?" | every `@open` and `@todo`, named back to you — nothing invented |
+| "why is US-4 there?" | the need, its source, and the decision behind it, in three lines |
+
+### What one need looks like
 
 ```markdown
 ## 1 · Opening a conversation with nothing to say
@@ -59,6 +72,20 @@ They freeze at an empty box. A prompt that says "type something" is not an answe
 @open whether three is the right number, or just the easiest one to show
 ```
 
+Three things to notice: an outcome in words (`does not feel like an empty form`) sits beside a countable
+one, `@source` says where the need came from, and `@open` keeps the unanswered question instead of
+inventing an answer.
+
+### A session, start to finish
+
+1. **Ask.** "Help me work out what this should do." The agent asks who it is for and what they do today.
+2. **Answer in sentences.** "It is for someone opening a chat app with nothing to say; today they stare
+   at an empty box and close it."
+3. **Watch it land.** The agent writes the moment and the need in your wording, and marks what is still
+   undecided.
+4. **Correct.** "Three topics was a guess — ask me later." It becomes `@open` instead of a fake number.
+5. **Stop when you are tired.** The record is useful unfinished; the next session starts from it.
+
 ## What a machine reads
 
 Prose is for the reader and is never parsed. Eight markers are the part a later session reads.
@@ -66,7 +93,7 @@ Prose is for the reader and is never parsed. Eight markers are the part a later 
 | Marker | Where | Means |
 | --- | --- | --- |
 | `## N · <moment>` | journey | one moment in the person's pass, in order |
-| `### US-<n> · <need>` | story | one need; the ID is fixed for life |
+| `### US-<n> · <need>` | need | one need; the ID is fixed for life |
 | `@person` | once per step, or on a need | whose need it is; recorded, never compiled |
 | `@state` | once per step | what is already true when the moment starts; optional |
 | `@when` | inside a need | what the person does; optional while the need is still forming |
@@ -80,19 +107,7 @@ Two more are status rather than content: `@todo <reason>` for behavior nobody ha
 The six rules are in [`templates/rules/journey.md`](templates/rules/journey.md). The one that matters
 most: a need may be incomplete, and `@then` is words, not necessarily a measurement.
 
-## Using it, day to day
-
-| You say | What comes back | Where it lands |
-| --- | --- | --- |
-| "help me work out what this should do" | one question at a time, your answers in your words | `journey.md` |
-| "what is still unclear?" | every `@open` and `@todo`, named back to you | nothing, or new `@open` lines |
-| "why is US-4 there?" | the need, its source, the decision behind it — three lines | nothing |
-| "we are not doing that" | a row in `decisions/`, the need becomes `@refuse` | `decisions/` + `journey.md` |
-
-Nothing is renumbered, so a later tool — a test suite, a board, another agent — can keep naming the
-need it was written for.
-
-## Checking the record
+## Check it
 
 ```bash
 bash ~/.walkthrough/scripts/walkthrough-lint.sh walkthrough
@@ -101,8 +116,8 @@ bash ~/.walkthrough/scripts/walkthrough-lint.sh walkthrough
 ```
 
 It reports duplicate numbers, numbers out of order, a need with no status and no content, an unknown
-marker, and a copy that drifted from `templates/`. It reads; it never rewrites. It is a report, not a
-gate, and a repository without it is still installed.
+marker, and a copy that drifted from the templates. It reads; it never rewrites. A repository without it
+is still installed.
 
 ## What it will not do
 
@@ -110,8 +125,7 @@ gate, and a repository without it is still installed.
   answers what the product is for.
 - **No invented precision.** A count is welcome when you actually gave one. A number invented to make a
   sentence look checkable is the defect, not the fix.
-- **No runtime.** No npm, no Node, no Python, no runner. `install.sh` and `walkthrough-lint.sh` are
-  `bash`; everything else is Markdown.
+- **No runtime.** No npm, no Node, no Python, no runner. Three `bash` scripts, everything else Markdown.
 - **No silent loss.** Every need keeps a visible status: draft, `@todo` or `@refuse`. A need that
   quietly disappears between sessions is the failure this folder exists to prevent.
 
@@ -120,12 +134,13 @@ gate, and a repository without it is still installed.
 | Path | Holds | Read it when |
 | --- | --- | --- |
 | [`SKILL.md`](SKILL.md) | the entry: install, discover, review, answer, decide | you are the agent |
+| [`docs/install.md`](docs/install.md) | three ways in, upgrade, uninstall | you are installing |
 | [`templates/`](templates/) | the four files a project receives — the only copy | you are changing what a consumer gets |
-| [`scripts/install.sh`](scripts/install.sh) | link, pointer, ignore, folder — idempotent | you are installing by hand |
+| [`scripts/install.sh`](scripts/install.sh) | link, pointer, ignore, copy — idempotent | you are installing by hand |
 | [`scripts/bootstrap.sh`](scripts/bootstrap.sh) | the paste: newest tag, checkout, then `install.sh` | you are installing from a chat |
 | [`scripts/walkthrough-lint.sh`](scripts/walkthrough-lint.sh) | structural checks, no rewriting | you want the numbers |
 | [`walkthrough/`](walkthrough/) | this product's own record, with an open question in it | you want an example |
-| [`flow-trail/`](flow-trail/) | the board: in flight, parked, skipped | you are resuming work |
+| [`flow-trail/`](flow-trail/) | the board: what shipped, what is parked | you are resuming work |
 | [`sddio_docs/`](sddio_docs/) | why the folder is separate, and why it lives here | you are questioning the shape |
 
 `walkthrough/` here is a copy of `templates/` plus this repository's own journey, and the linter warns
