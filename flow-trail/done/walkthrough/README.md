@@ -20,7 +20,7 @@ need is allowed to be two sentences and an open question.
 | Installer language | an npm package | 3 `bash` scripts | `git ls-files scripts \| wc -l` | `test "$(git ls-files scripts \| grep -c '\.sh$')" -eq 3` |
 | Recorded needs | 7, every one numeric | 8, one a qualitative outcome | `grep -c '^### US-' walkthrough/journey.md` | `test "$(grep -c '^### US-' walkthrough/journey.md)" -eq 8` |
 | Checks | a Node suite of 6 scenarios | one `bash` script | `bash scripts/walkthrough-lint.sh walkthrough \| tail -1` | `bash scripts/walkthrough-lint.sh walkthrough >/dev/null` |
-| Template and instance agree | not checked | a warning when they differ | `cmp templates/AGENTS.md walkthrough/AGENTS.md` | `cmp -s templates/AGENTS.md walkthrough/AGENTS.md` |
+| Template and instance agree | not checked | a warning when they differ, allowing the one joined edge | `bash scripts/walkthrough-lint.sh walkthrough` | `bash scripts/walkthrough-lint.sh walkthrough \| grep -q '0 error, 0 warning'` |
 | Install entry points | `npm install -g` then `init` | one paste, or three lines by hand | `grep -c 'bash -c' README.md` | `grep -q 'bash -c' README.md` |
 
 The 0.1.0 and 0.2.0 numbers — 7 stories, 6 collected scenarios, one red, 88 packages — are receipts

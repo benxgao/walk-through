@@ -48,6 +48,8 @@ Say what you want in your own words. The agent writes `journey.md`; you correct 
 
 | You say | What comes back |
 | --- | --- |
+| "record what this actually does" | needs for the functions the product has today, each with a source and the release it landed in |
+| "catch the record up" | the same pass over what changed since the record was last written |
 | "help me work out what this should do" | one question at a time: who it is for, what they do today, what should happen next |
 | "add US-9: after a failed upload, they can retry without re-entering the file" | the need, where it came from, and the question nobody has answered |
 | "we are not doing notifications" | a row in `decisions/` and `@refuse` on the need, with the reason |
@@ -138,6 +140,8 @@ git history is still installed.
 - **No runtime.** No npm, no Node, no Python, no runner. Four `bash` scripts, everything else Markdown.
 - **No silent loss.** Every need keeps a visible status: draft, `@todo` or `@refuse`. A need that
   quietly disappears between sessions is the failure this folder exists to prevent.
+- **No claim of complete coverage.** A pass records what was inspected and says what it did not reach;
+  an inventory nobody can finish is still worth keeping honest.
 - **No questionnaire.** Nothing opens with "tell me about your product". The record is written
   from the work already happening; a session asks only when a wrong entry cannot be fixed by a
   later diff.
@@ -146,7 +150,7 @@ git history is still installed.
 
 | Path | Holds | Read it when |
 | --- | --- | --- |
-| [`SKILL.md`](SKILL.md) | the six verbs: install, discover, review, answer, decide, roadmap | you are the agent |
+| [`SKILL.md`](SKILL.md) | the seven verbs: install, record, discover, review, answer, decide, roadmap | you are the agent |
 | [`docs/install.md`](docs/install.md) | three ways in, upgrade, uninstall, the handshake | you are installing |
 | [`templates/`](templates/) | the four files a project receives — the only copy | you change what lands |
 | [`scripts/install.sh`](scripts/install.sh) | link, pointer, ignore, copy, seek — idempotent | install by hand |

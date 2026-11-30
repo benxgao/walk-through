@@ -1,11 +1,11 @@
 ---
 name: walkthrough
-description: Use when someone is working out what a product should do before it is built — "help me work out what this should do", "install walkthrough here", "add a need", "what is still unclear", "why is this here", "what is built and what is next", "we are not doing that". Records needs from the work already happening, without interviewing anyone. Operates on walkthrough/ in the current repository. Needs no runner, package manager or test framework.
+description: Use when someone wants a product's functions written down, or is working out what it should do before it is built — "record what this actually does", "catch the record up", "what does this do today", "help me work out what this should do", "install walkthrough here", "add a need", "what is still unclear", "why is this here", "what is built and what is next", "we are not doing that". Records current and desired needs from the product itself and from the work already happening, without interviewing anyone. Operates on walkthrough/ in the current repository. Needs no runner, package manager or test framework.
 ---
 
 # walkthrough
 
-Requirements discovery for agents. Six verbs, none of them a command. Read
+Requirements discovery and inventory for agents. Seven verbs, none of them a command. Read
 `walkthrough/AGENTS.md` in the project before you write; none of these restates a rule found there.
 
 ## install
@@ -36,6 +36,27 @@ Write the record into the project root and nothing else:
 
 If `scripts/install.sh` is reachable on this machine, run it instead — it does the same four steps and
 also links this skill into the harness folders. Do not invent a fifth step.
+
+## record
+
+The person wants what exists written down: "record what this actually does", "catch the record up",
+or a release that shipped with nothing saying so. The product is the source, not the transcript.
+`walkthrough/rules/journey.md` § Recording what already exists is the long form.
+
+1. Name the scope you will inspect, and say it back in one line: the install scripts, the checks, the
+   skill's own routes, the changelog — or, in a consumer project, the areas the person named.
+2. Read what can be checked. A function is something a person can do; the file that implements it is
+   not a function.
+3. Write one need per function, with `@when`, `@then`, `@source` naming the path, command or
+   observation, and `@ship` with the release the changelog or the tags attribute it to.
+4. Where the code and the evidence disagree — the code exists, nobody has run it — write `@open` or
+   `@todo`, never `@ship`.
+5. Put the pass in its own moment. The prose says what you inspected and what you did not, so the next
+   reader sees the edge of what is known.
+6. Update `## Roadmap` with the needs now shipped. Never call the inventory complete.
+
+Do not ask what the product does; read it. Ask only when two sources contradict each other, and the
+answer decides `@ship` against `@open`.
 
 ## discover
 

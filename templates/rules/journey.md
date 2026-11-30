@@ -55,6 +55,19 @@ Two more are status rather than content: `@todo <reason>` for behavior nobody ha
 `@ship` and `@plan` are the only two that answer "does this exist yet", and both are optional. A need
 with neither is a need the record has not placed; the roadmap below is where the reader looks first.
 
+## Recording what already exists
+
+The product may run before anyone writes it down. Then the record's first job is inventory, not
+conversation.
+
+- Read what can be checked: the code, the tests, the documents, the running product, and the releases.
+- Write what a person can do today with `@ship`, and give `@source` the path, command or observation it
+  came from. A function the code implies still belongs here; the file it lives in does not.
+- A behavior you could not confirm — the code exists, nobody has run it — keeps `@open` or `@todo`.
+  `@ship` is a claim about availability, not about a merge.
+- Never let one pass read as a complete inventory. Say in the moment's prose what you inspected and
+  what you did not, so the next reader can see the edge of what is known.
+
 ## Six rules
 
 1. **One person, one pass.** "The admin can also" is a second journey file, not a second voice here.

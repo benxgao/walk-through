@@ -11,14 +11,23 @@ writes it, and offers the line back; it asks only at a fork a later diff cannot 
 
 A sentence belongs in this folder only if all three hold:
 
-1. It changes what the next session understands or builds. A restatement of the code is a defect.
+1. It changes what the next session understands. A sentence nobody would act on is a defect.
 2. It carries a source or a way to check it. A claim nobody can trace is an opinion with better formatting.
-3. It is about the product, not the implementation. The code says the rest, and says it verifiably.
+3. It describes what a person can do with the product, not how it is built. A behavior the code already
+   implements belongs here when a reader needs to know it is available; a file name, a flag or an
+   internal step does not.
 
-## Four routes
+Two kinds of sentence share the file, and neither may read as the other: what the product does today
+(`@ship`, written from the code, the tests, the documents or the product itself) and what someone hopes
+it will do (`@plan`). A function whose availability you could not confirm keeps `@open` or `@todo`
+rather than borrowing `@ship`. A pass over a product is never a complete inventory; say what you
+inspected and what you did not.
+
+## Five routes
 
 | Route    | A person says                          | Reads                      | Writes                          |
 | -------- | -------------------------------------- | -------------------------- | ------------------------------- |
+| record   | "record what this actually does today" | the product, `journey.md`  | `journey.md`, needs with `@ship` |
 | discover | "help me work out what this should do" | `journey.md`, `rules/`     | `journey.md`, prose and markers  |
 | answer   | "why is US-4 there?"                   | `journey.md`, `decisions/` | nothing                          |
 | review   | "what is still unclear?"               | `journey.md`               | `@open` lines, prose             |
