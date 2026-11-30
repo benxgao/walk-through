@@ -9,7 +9,7 @@ phases:
   - { id: R1b, name: "No runtime; install copies flow-trail", code: "[x]", verified: "[x]" }
   - { id: R2, name: "Discovery and fresh-session continuity pilot", code: "[ ]", verified: "[ ]" }
   - { id: CL, name: "Close", code: "[ ]", verified: "[ ]" }
-next: "Tag and push v0.4.0 (Ben), then R2 — one real conversation and a fresh-session continuation"
+next: "R2 — one real conversation and a fresh-session continuation from the saved record"
 ---
 
 # Progress: walkthrough
@@ -407,6 +407,7 @@ ln -sfn ~/.agents/skills/walkthrough ~/.workbuddy-ai/skills/walkthrough
   to the repository root and `~/.agents/skills/walkthrough/SKILL.md` reads.
 - **Removed**: the two harness links into `walkthrough/skill`, which broke when that folder was deleted;
   `install.sh` repaired them.
-- **Not done**: no tag and no push. The bootstrap paste needs `v0.4.0` on the remote; until then it
-  prints `no release tag found; following main`.
+- **Released**: `v0.4.0` tagged and pushed (`8ae4a7f`). The README paste was run end to end from the
+  remote: it cloned the tag into `~/.walkthrough`, wrote five files into a fresh `git init` project and
+  ended on `walkthrough 0.4.0`; the installed linter reported `0 error`.
 
