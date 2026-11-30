@@ -144,9 +144,11 @@ for app in .claude .codex .copilot .gemini .dsh .workbuddy-ai .codebuddy; do
   link_skill "$HOME/$app/skills"
 done
 
-# 2. Pointer. AGENTS.md is read by most harnesses; the other two only if the repo has them.
+# 2. Pointer. AGENTS.md is read by most harnesses; the rest only if the repo already uses them.
+# Copilot is the odd one: a skill link alone leaves the record invisible at session start, so its
+# instructions file is a pointer target rather than a new file this script invents.
 add_pointer AGENTS.md
-for f in CLAUDE.md GEMINI.md; do
+for f in CLAUDE.md GEMINI.md .github/copilot-instructions.md; do
   [ -f "$ROOT/$f" ] && add_pointer "$f"
 done
 
@@ -174,6 +176,57 @@ if git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1; then
   done
 fi
 
+SEEK=()
+
+# The pair, in one direction. flow-trail's own installer runs the same test for walkthrough/journey.md
+# and writes the mirror of this line; neither script ships the other's folder as a precondition.
+seek_flow_trail() {
+  local board="$ROOT/flow-trail" readme="$ROOT/flow-trail/README.md" usage="$ROOT/flow-trail/usage.md"
+  local body="$ROOT/walkthrough/AGENTS.md" before
+  if [ ! -d "$board" ]; then
+    SEEK+=("no flow-trail here; the pointer is the only hook")
+    return 0
+  fi
+  # A folder without its README is a half-made board. Hooking it would write into a shape nobody runs.
+  if [ ! -f "$readme" ] || [ ! -f "$usage" ]; then
+    SEEK+=("flow-trail/ has no README.md or usage.md; not linked, fix it with flow-trail's installer")
+    return 0
+  fi
+  # The edge ships commented out in the template; the uncommented line is what marks the pair joined.
+  if grep -qsE '^flow-trail@card\.close' "$body"; then
+    SEEK+=("flow-trail/ found (edge already declared, no second row)")
+    return 0
+  fi
+  if [ "$DRY" -eq 1 ]; then
+    SEEK+=("flow-trail/ found (would uncomment the edge, would log one usage row)")
+    return 0
+  fi
+  before=$(wc -c < "$body" 2>/dev/null || printf 0)
+  # In place, never appended: two Edges sections is the defect this replaced.
+  awk '
+    /^<!-- flow-trail@card\.close/ { print substr($0, 6); inside = 1; next }
+    inside && / -->$/ { print substr($0, 1, length($0) - 4); inside = 0; next }
+    { print }
+  ' "$body" > "$body.tmp"
+  if grep -qsE '^flow-trail@card\.close' "$body.tmp"; then
+    mv "$body.tmp" "$body"
+  else
+    rm -f "$body.tmp"
+    SEEK+=("flow-trail/ found but walkthrough/AGENTS.md has no commented edge; nothing joined")
+    return 0
+  fi
+  # Seven cells: an event with no ref is not an event, so the ref names the file the hook wrote.
+  if grep -qs 'card.close' "$usage"; then
+    SEEK+=("flow-trail/ found (edge declared, the usage row was already there)")
+    return 0
+  fi
+  printf '| %s | %s | %s | %s | %s | %s | %s |\n' "$(date -u +%Y-%m-%d)" "walkthrough-trigger" "F3" \
+    "applied" "hook" "test:walkthrough/AGENTS.md" \
+    "the first install that found flow-trail uncommented the card.close edge instead of a hand-made one" \
+    >> "$usage" 2>/dev/null
+  SEEK+=("flow-trail/ found (edge declared in walkthrough/AGENTS.md, one row in flow-trail/usage.md)")
+}
+
 # 4. The record. Copy only what is missing: an edited need is the person's, not ours.
 put() {
   local src="$SKILL_DIR/templates/$1" dest="$ROOT/walkthrough/$1"
@@ -198,14 +251,18 @@ put journey.md
 put rules/journey.md
 
 printf '\n'
+# The seek runs last, so it can report on a record that now exists. It is the only step that looks
+# outside walkthrough/, and it writes nothing when flow-trail is absent.
+seek_flow_trail
 for line in "${LINKED[@]}";    do [ -n "$line" ] && printf '  linked   %s\n' "$line"; done
 for line in "${SKIPPED[@]}";   do [ -n "$line" ] && printf '  kept     %s\n' "$line"; done
 for line in "${POINTER[@]}";   do [ -n "$line" ] && printf '  pointer  %s\n' "$line"; done
 for line in "${IGNORE[@]}";    do [ -n "$line" ] && printf '  ignore   %s\n' "$line"; done
 for line in "${KEPT_FILES[@]}"; do [ -n "$line" ] && printf '  kept     %s\n' "$line"; done
 for line in "${FOLDER[@]}";    do [ -n "$line" ] && printf '  wrote    %s\n' "$line"; done
+for line in "${SEEK[@]}";      do [ -n "$line" ] && printf '  seek     %s\n' "$line"; done
 
-printf '\n  next     say "help me work out what this should do" — one question at a time\n'
+printf '\n  next     keep working — needs are recorded as the work happens, no interview\n'
 printf '  read     walkthrough/AGENTS.md, then walkthrough/rules/journey.md\n'
 printf '  check    bash %s/scripts/walkthrough-lint.sh %s/walkthrough (optional)\n' "$SKILL_DIR" "$ROOT"
 printf '\n  walkthrough %s\n' "$VERSION"

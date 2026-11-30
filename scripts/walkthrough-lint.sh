@@ -68,10 +68,41 @@ while read -r id; do
 done < "$blank"
 rm -f "$blank"
 
+# --- a need that moved without a card or a decision -----------------------------
+# The one silent change this can name: journey.md differs from HEAD, and neither a card nor a decision
+# names the need that moved. It never says which card should have owned it; that is judgement, and the
+# line it prints is a question for the owner, not a patch.
+if [ -f "$JOURNEY" ] && command -v git >/dev/null 2>&1 &&
+   git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1; then
+  # -C "$ROOT" scopes every git call to the folder, so the path is its basename, not the repo's.
+  rel="journey.md"
+  # An untracked journey.md is all-new, so no existing need moved and there is nothing to report.
+  if git -C "$ROOT" ls-files --error-unmatch -- "$rel" >/dev/null 2>&1; then
+    moved=$(git -C "$ROOT" diff --unified=0 HEAD -- "$rel" 2>/dev/null |
+      grep -E '^[+-]{1}### US-[0-9]+' | grep -oE 'US-[0-9]+' | sort -u | paste -sd'|' - || true)
+    if [ -n "$moved" ]; then
+      receipt=0
+      for card in "$ROOT"/../flow-trail/*/*/README.md; do
+        [ -f "$card" ] && grep -qsE "$moved" "$card" && { receipt=1; break; }
+      done
+      if [ "$receipt" -eq 0 ]; then
+        for f in "$ROOT"/decisions/*.md; do
+          [ -f "$f" ] && grep -qsE "$moved" "$f" && { receipt=1; break; }
+        done
+      fi
+      if [ "$receipt" -eq 0 ]; then
+        warn "journey.md changed ($(printf '%s' "$moved" | tr '|' ' ')) with no card or decision naming it"
+      fi
+    fi
+  fi
+elif [ -f "$JOURNEY" ]; then
+  printf 'note    nogit — the silent-change rule needs a repository and a git binary\n'
+fi
+
 # --- markers -----------------------------------------------------------------
 unknown=$(grep -oE '^@[a-z]+' "$JOURNEY" | sort -u |
-  grep -vE '^@(person|state|when|then|source|open|todo|refuse)$' | tr '\n' ' ' || true)
-[ -n "$unknown" ] && err "unknown marker(s): $unknown—the eight are in $RULES"
+  grep -vE '^@(person|state|when|then|source|open|todo|refuse|ship|plan)$' | tr '\n' ' ' || true)
+[ -n "$unknown" ] && err "unknown marker(s): $unknown—the ten are in $RULES"
 
 # --- the copy is the product --------------------------------------------------
 if [ -d "$SKILL_DIR/templates" ]; then
@@ -80,6 +111,15 @@ if [ -d "$SKILL_DIR/templates" ]; then
     c="$ROOT/$f"
     [ -f "$t" ] && [ -f "$c" ] || continue
     if [ "$f" = "journey.md" ]; then continue; fi
+    # One drift is the design: the install joins the pair by uncommenting the edge in AGENTS.md, so the
+    # template is read as if it were joined. Anything beyond those two comment characters still warns.
+    if [ "$f" = "AGENTS.md" ] && grep -qsE '^flow-trail@card\.close' "$c" &&
+       ! grep -qsE '^flow-trail@card\.close' "$t" &&
+       diff -q <(sed -e 's/^<!-- flow-trail@card\.close/flow-trail@card.close/' \
+                    -e 's/^change, or did it change none? A `none` belongs in `decisions\/`\. -->$/change, or did it change none? A `none` belongs in `decisions\/`./' "$t") \
+                "$c" >/dev/null 2>&1; then
+      continue
+    fi
     cmp -s "$t" "$c" || warn "$ROOT/$f differs from templates/$f; a consumer's copy is drifting"
   done
 fi
@@ -90,10 +130,12 @@ open=$(grep -c '^@open' "$JOURNEY" || true)
 sources=$(grep -c '^@source' "$JOURNEY" || true)
 todo=$(grep -c '^@todo' "$JOURNEY" || true)
 refused=$(grep -c '^@refuse' "$JOURNEY" || true)
+shipped=$(grep -c '^@ship' "$JOURNEY" || true)
+planned=$(grep -c '^@plan' "$JOURNEY" || true)
 decisions=$(find "$ROOT/decisions" -name '*.md' 2>/dev/null | wc -l | tr -d ' ')
 
-printf '\n  needs %s · open %s · sources %s · todo %s · refused %s · decisions %s\n' \
-  "$stories" "$open" "$sources" "$todo" "$refused" "$decisions"
+printf '\n  needs %s · shipped %s · planned %s · open %s · sources %s · todo %s · refused %s · decisions %s\n' \
+  "$stories" "$shipped" "$planned" "$open" "$sources" "$todo" "$refused" "$decisions"
 printf '  %d error, %d warning\n' "$errors" "$warnings"
 
 [ "$errors" -eq 0 ]

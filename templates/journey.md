@@ -27,5 +27,15 @@ page should not feel overwhelming" is a real outcome and does not need a count i
 
 @when replace this with what the person does
 @then replace this with what should happen, in the words they used
+@ship replace this with the release it is in, once it exists — or use @plan below instead
+@plan replace this with what would build it — or use @ship above once it ships
 @open replace this with what nobody has decided yet
 @todo replace this line once a real need exists — a placeholder is a prompt, not a scenario
+
+## Roadmap
+
+Fill this in as needs gain `@ship` or `@plan`. IDs only: the behaviour is written beside the need.
+
+- **Shipped** — 
+- **Planned** — 
+- **Turned down** — 

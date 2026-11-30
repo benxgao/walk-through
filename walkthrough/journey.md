@@ -28,6 +28,7 @@ loses the only thing they actually know.
 @when reads walkthrough/journey.md
 @then the need is on the page before it is complete
 @then an outcome is allowed to stay in words
+@ship 0.4.0
 
 ### US-2 · Wants to know what a machine reads before writing a word
 
@@ -37,6 +38,7 @@ the line between the two has to be visible before the first need is written.
 @when reads walkthrough/rules/journey.md
 @then every marker they may write is named
 @then the line between prose and markers is visible
+@ship 0.4.0
 
 ## 2 · Being asked the question they had not answered
 
@@ -53,6 +55,7 @@ version of it; it is a smaller, different claim that happens to be checkable.
 @when looks again at what was recorded after that answer
 @then the first page does not feel overwhelming to someone opening it for the first time
 @todo judged by reading the record and the page with the owner; no step implements a feeling
+@ship 0.4.0 — the record keeps an outcome in words; whether the page is calm is still read by a person
 
 ### US-4 · Wants to see what is still undecided without hunting for it
 
@@ -61,6 +64,7 @@ An open question that lives only in the transcript is lost by the next session.
 @when reads walkthrough/journey.md
 @then every open question is visible without the chat
 @open whether a count of topics is the right first move, or just the easiest one to measure
+@ship 0.4.0 — `@open` lines survive a session; the topic count is still undecided
 
 ## 3 · Coming back with a different agent
 
@@ -77,6 +81,7 @@ A need with no reason is re-litigated every time someone reads it.
 @when reads walkthrough/journey.md
 @then the need's source is on the page beside it
 @then a refusal keeps the reason it was refused
+@ship 0.4.0
 
 ### US-6 · Wants an unfinished need to be usable, not blocked
 
@@ -85,6 +90,7 @@ Three sessions writing the same idea must land on the same numbers, or every re-
 @when reads walkthrough/journey.md
 @then no two needs share a number
 @then the numbers rise in the order the needs appear
+@ship 0.4.0 — `scripts/walkthrough-lint.sh` reports both
 
 ## 4 · Deciding what this is not
 
@@ -105,3 +111,13 @@ A teammate clones the repository with an agent on their machine and no package m
 @when reads walkthrough/AGENTS.md
 @then nothing in the folder needs installing
 @then a copy of the folder is a working install
+@ship 0.4.0
+
+## Roadmap
+
+Need IDs only: the behaviour and its reason are written beside the need.
+
+- **Shipped** — US-1, US-2, US-3, US-4, US-5, US-6, US-8: all of it in 0.4.0.
+- **Planned** — none placed yet. `walkthrough-trigger` P0 adds `@ship` and `@plan` to the format; the
+  trigger that fires without a package is `flow-trail/doing/walkthrough-trigger/`.
+- **Turned down** — US-7: planning, tracking and tests stay with the tools the person already uses.

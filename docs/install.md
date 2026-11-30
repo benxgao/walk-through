@@ -12,7 +12,7 @@ Install walkthrough in this repository:
   bash -c "$(curl -fsSL https://raw.githubusercontent.com/benxgao/walk-through/HEAD/scripts/bootstrap.sh)"
 Show me the output, and the version it prints last.
 Do not edit AGENTS.md or .gitignore yourself.
-Then ask me what this product should do, one moment at a time.
+Then keep working. Record needs as the work happens; do not interview me.
 ```
 
 The script reads the newest release tag, puts the checkout in `~/.walkthrough`, then installs from it.
@@ -26,9 +26,13 @@ Nothing is written outside `~/.walkthrough`, `walkthrough/`, `AGENTS.md` and one
   wrote    walkthrough/AGENTS.md (added)
   wrote    walkthrough/journey.md (added)
   wrote    walkthrough/rules/journey.md (added)
+  seek     flow-trail/ found (edge declared in walkthrough/AGENTS.md, one row in flow-trail/usage.md)
 
   walkthrough 0.4.0
 ```
+
+The `seek` line is the handshake described below. Without a board it reads
+`no flow-trail here; the pointer is the only hook`, and nothing else changes.
 
 ## 2. By hand, from a clone
 
@@ -69,13 +73,38 @@ Read `walkthrough/AGENTS.md` before adding a need; change the journey, not a sum
 | --- | --- |
 | `walkthrough/AGENTS.md` | the rule a session reads before it writes |
 | `walkthrough/journey.md` | a placeholder your conversation replaces |
-| `walkthrough/rules/journey.md` | the format: eight markers, six rules |
+| `walkthrough/rules/journey.md` | the format: ten markers, seven rules |
 | `walkthrough/decisions/` | where a refusal lands |
 | `AGENTS.md` | one section pointing at the folder |
 | `.gitignore` | `.agents/skills/`, because the skill's source is not your code |
 
 No `package.json`, no `cucumber.mjs`, no `tests/`. A second install writes nothing and says
 `(already there)` for every path.
+
+## Installed next to flow-trail
+
+Two products, one handshake, no dependency in either direction. Whichever is installed second looks
+for the first and joins the pair; whichever is alone says so and stays complete on its own.
+
+| Step | walkthrough finds `flow-trail/` | walkthrough alone |
+| --- | --- | --- |
+| What it does | uncomments the `card.close` edge in `walkthrough/AGENTS.md`, logs one `usage.md` row | writes its own pointer and nothing else |
+| What it prints | `seek flow-trail/ found (edge declared …)` | `seek no flow-trail here; the pointer is the only hook` |
+| What it creates | nothing new: the edge and the board were already there | no pending file, no queue, no placeholder |
+
+The mirror runs from flow-trail's installer, which calls `scripts/seek-walkthrough.sh` when it finds
+`walkthrough/journey.md`. That script logs the same row with a different ref, so the two directions
+never count each other as a duplicate. Installing flow-trail into a project that already has the record
+is therefore enough; you never edit the edge by hand.
+
+Both directions are idempotent: a second run reports `already declared` and adds no row.
+
+## Native hooks are optional
+
+`scripts/install.sh` writes no `settings.json`, for any harness. A session-start hook can make the
+record harder to miss, but it is per-CLI syntax that changes between releases, and a project that
+pasted one line to install should not inherit a file it cannot read. If you want one, add it yourself
+and keep `compact` in the matcher so a long session does not forget after the context is compressed.
 
 ## Upgrade
 

@@ -1,11 +1,11 @@
 ---
 name: walkthrough
-description: Use when someone is working out what a product should do before it is built — "help me work out what this should do", "install walkthrough here", "add a need", "what is still unclear", "why is this here", "we are not doing that". Operates on walkthrough/ in the current repository. Needs no runner, package manager or test framework.
+description: Use when someone is working out what a product should do before it is built — "help me work out what this should do", "install walkthrough here", "add a need", "what is still unclear", "why is this here", "what is built and what is next", "we are not doing that". Records needs from the work already happening, without interviewing anyone. Operates on walkthrough/ in the current repository. Needs no runner, package manager or test framework.
 ---
 
 # walkthrough
 
-Requirements discovery for agents. Five verbs, none of them a command. Read
+Requirements discovery for agents. Six verbs, none of them a command. Read
 `walkthrough/AGENTS.md` in the project before you write; none of these restates a rule found there.
 
 ## install
@@ -27,29 +27,41 @@ Write the record into the project root and nothing else:
    Read `walkthrough/AGENTS.md` before adding a need; change the journey, not a summary of it.
    ```
 
-4. Report the four paths you wrote. Write no `package.json`, no test file, no config: the record is
-   Markdown and needs nothing installed.
+4. Seek the other product before reporting: if `flow-trail/README.md` and `flow-trail/usage.md` exist,
+   uncomment the `flow-trail@card.close → walkthrough@review` line in `walkthrough/AGENTS.md` in place
+   and append one `flow-trail/usage.md` row with `via: hook`. If they do not, write nothing and say
+   `no flow-trail here; the pointer is the only hook`. Never create a file naming an absent product.
+5. Report the four paths you wrote and the one `seek` line. Write no `package.json`, no test file, no
+   `settings.json`: the record is Markdown and needs nothing installed.
 
 If `scripts/install.sh` is reachable on this machine, run it instead — it does the same four steps and
 also links this skill into the harness folders. Do not invent a fifth step.
 
 ## discover
 
-The person has an idea, a complaint, or half a flow. Ask about one moment at a time:
+The person has an idea, a complaint, or half a flow. Infer first, then offer the line back — the
+record is written without stopping them. Ask one question at a time, and only at a fork a later diff
+cannot fix. `walkthrough/rules/journey.md` § Unobserved by default is the long form.
 
-1. Who is this for, and what do they do today instead?
-2. Walk through one attempt: where they start, what they do, what should happen, what comes next.
-3. Ask only the next question that would change the record. Failure, cancellation, coming back,
-   permission, data — one at a time, and only when the answer changes something.
-4. Write the answer in their words, with `@source` naming where it came from.
-5. Keep what is undecided: `@open` in the sentence it was asked in. Never fill it with plausible behavior.
+1. Read the change in front of you: the diff, the card, the transcript. Say what it looks like in one
+   line, and which need it is.
+2. Who is this for, and what do they do today instead — answer it from what you already have; ask
+   only if the answer decides whether the need exists at all.
+3. Walk through one attempt: where they start, what they do, what should happen, what comes next.
+4. Ask only the next question that would change the record, and say why the diff cannot fix it.
+   Failure, cancellation, coming back, permission, data — one at a time.
+5. Write what you inferred in their words, with `@source` naming where it came from — a conversation,
+   a code path, a closed card.
+6. Keep what is undecided: `@open` in the sentence it was asked in. Never fill it with plausible behavior.
 
-Edit `walkthrough/journey.md` only. A need may stay incomplete; save it anyway and say what is missing.
+Edit `walkthrough/journey.md` only. A need may stay incomplete; save it anyway and say what is missing
+in one line, not as a question list.
 
 ## review
 
 Read the whole file and name what is still open: every `@open`, every `@todo`, and every need that has
-prose but no `@when`. Ask which of them the person wants to settle now. Never answer them yourself.
+prose but no `@when`. In one paragraph, not a checklist. Ask which of them the person wants to settle
+now, once; never answer them yourself.
 
 ## answer
 
@@ -60,10 +72,18 @@ source or decision behind it — three lines. Do not summarize the folder back a
 ## decide
 
 The person says a need is out. Add one row to `walkthrough/decisions/` and turn the need into
-`@refuse <reason>` in place. Never delete the need: the number stays and the reason stays.
+`@refuse <reason>` in place. Never delete the need: the number stays and the reason stays. This is the
+one route to ask a confirming question, because a `@refuse` never gets undone by a diff.
+
+## roadmap
+
+Send this when the person asks what is built, what is next, or what was dropped — not on every
+session. Read the `@ship` and `@plan` lines plus `## Roadmap` at the end of `journey.md`, and reply
+with the three lists, need ID and one clause each. Never restate an outcome; point at the need.
 
 ## Checking the record
 
 `scripts/walkthrough-lint.sh [walkthrough]` reports duplicate IDs, needs that fell out of order, needs
-with no status and no content, and a copy that drifted from `templates/`. It is a report, not a gate,
-and it is optional. Never rewrite a need to make it pass.
+with no status and no content, and a copy that drifted from `templates/`. One drift is allowed and
+expected: a copy the install has joined to a board carries the uncommented edge. It is a report, not a
+gate, and it is optional. Never rewrite a need to make it pass.
