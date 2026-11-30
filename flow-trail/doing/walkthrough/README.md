@@ -1,20 +1,149 @@
-# Card: walkthrough — a journey you write, a suite you compile
+# Card: walkthrough — product requirements discovery for agents
 
-The reasoning behind the product died with each session: which directions lost and why, what a model
-said last week, which stack options were already ruled out. Re-defined 2026-11-24: `journey.md` is the
-product as one person walks through it, written and argued with as prose; `specs/` is compiled from it
-on command, one scenario per story, and re-compiled whenever the journey changes.
+Product intent died with each session: what the owner meant, why a need mattered, which directions
+lost, and what remained undecided. Ben's latest clarification on 2026-11-30 narrows the product to
+helping agents discover and understand product requirements. Testing, implementation planning and
+delivery are not additional product jobs. BDD and flow-trail remain possible future consumers only.
+The plan below follows that scope; it does not describe implemented capabilities.
 
-The card moved house on 2026-11-24. It was opened in `small-talk-agents`; the product now lives in
-`walk-through`, its own repository, and `small-talk-agents` is the first consumer.
+The card moved from `small-talk-agents` on 2026-11-24. The product lives in `walk-through`; the former
+repository is a consumer. The earlier Outcome, Contract, Decisions, Lessons and Residual sections
+record the 0.2.0 design and its historical experiments, not acceptance gates for the new direction.
 
-Detail behind these conclusions: [`findings.md`](./findings.md).
+Detail behind these conclusions: [`findings.md`](./findings.md), especially F9. F8 retains the earlier
+brief and technical observations; its broader delivery/test roadmap is superseded by this plan.
+
+## Requirements-first direction — 2026-11-30
+
+### Position and boundaries
+
+**Help agents discover what a product needs to do, why it matters, and what is still unknown.**
+
+- User: a product owner working with agents, including projects with no chosen stack.
+- Job: ask useful questions, clarify intent, retain reasons and boundaries, and preserve enough
+  context for another agent to continue the discussion without the original chat.
+- Core: plain Markdown plus an agent skill. Reading, interviewing, recording and reviewing require
+  no npm, Node, Python, BDD syntax, testing environment, or workflow tool.
+- Main output: an evolving product journey, with confirmed needs, assumptions and open questions.
+  It is a product record, not a task plan, test specification or delivery checklist.
+- Out of scope: implementation planning, task tracking, test generation/execution and delivery
+  management. Do not add a second workflow, a universal test language or automatic source generation.
+- An installer or CLI may remain a convenience; it must not be the entry condition for discovery.
+
+### The conversation is the first feature
+
+Use an interview loop, not a mandatory form or a request to write valid Gherkin:
+
+1. Establish who is using the product, what problem they have, and what success would change.
+2. Walk through one concrete attempt: entry, action, expected response, and next action.
+3. Probe only relevant gaps: first use, failure, cancellation, return, permissions, data loss,
+   external services, and constraints such as privacy or accessibility.
+4. Separate the owner's statements, existing evidence, and the agent's proposed assumptions.
+   Ask about contradictions; never silently choose one answer or invent a quota or behavior.
+5. Save a small draft while talking. Review the changed requirements and unanswered questions,
+   rather than asking the owner to approve an entire document after every answer.
+6. Review what is understood, correct it with the owner, and record what to ask next. Unanswered
+   questions do not prevent saving a useful draft or continuing in a later session.
+
+The checklist is a questioning aid, not a requirement to create a story for every category.
+An agent may interpret narrative and suggest product behavior; a suggestion is not an agreed
+requirement until reviewed. Do not turn discovery into implementation planning.
+
+### Minimal product record
+
+Keep `journey.md` as the entry and source of intent; keep the existing rules, skill and decisions.
+Put the product purpose, people, current scope, non-goals and shared constraints in a short preface.
+Split journeys by person or scenario only when needed; qualify story references by file plus ID.
+Do not add an overview, backlog, handoff store or mandatory fixed form for the first pilot.
+
+For a story, record only what is known:
+
+- A stable story ID and the person's need, with the reason it matters.
+- Relevant starting conditions, actions and expected behavior, in ordinary language.
+- Requirement disposition: draft, confirmed, deferred, or refused; refusals retain their reason.
+- A short source reference or owner-confirmation note that a later session can understand without
+  private chat access; unresolved questions and assumptions remain visible next to the story.
+- Concrete usage examples when they help the owner explain a need. Do not require acceptance cases,
+  numeric criteria, verification notes or test readiness to record a legitimate requirement.
+
+Keep existing story IDs and readable condition/action/outcome descriptions where useful. Existing
+markers may remain compatible with old journeys, but new discovery does not require them. `@then`,
+when used, describes an expected outcome rather than an implemented assertion. Settle the smallest
+useful status/source convention during the pilot; do not add a marker for every concern.
+Do not reinterpret an old `@todo` as a rejected or deferred product need merely because it lacks
+executable steps.
+
+Owner confirmation means agreement about product intent, not that anything has been built or tested.
+A qualitative need such as 'the first page should not feel overwhelming' stays valid. Ask for an
+example if useful; never invent a count of buttons to make the statement look precise.
+
+### Future reuse, not current features
+
+Keep stable story references and explicit conditions, actions and outcomes when known. This leaves
+room for future BDD use and for flow-trail to read or invoke the discovery tool if a real need arises.
+Neither is a dependency, default action, release gate or promised roadmap phase. No adapters, export
+formats, invocation API, handoff command or extra metadata are required now; design them only in
+response to a real request. Other tools may consume the record without changing its product purpose.
+
+### Roadmap and release gates
+
+Version labels are proposed milestones, not a release or promised date.
+
+| Phase | Concrete work | Exit evidence |
+| --- | --- | --- |
+| R1: discovery core, candidate 0.3 | Rewrite this product's journey first; align rules, README, skill and source templates around discover, record, review and answer. Allow incomplete and qualitative needs, preserve reasons/sources/open questions, and provide a core usable without npm. Stop default initialization from adding test files, a manifest or runner config. | The owner can develop a rough idea through conversation and save a useful journey without learning a syntax; a fresh agent can explain its intent, boundaries and uncertainty without a runtime. |
+| R2: discovery and continuity pilot, candidate 0.3 | Use one real product discussion, including an unclear need, a disagreement or changed answer, and a qualitative goal. Start a fresh session from the saved record and continue the conversation. Add a second pilot only if a specific gap needs checking. | Review against the owner's statements: no invented commitments, no lost essential intent, explicit uncertainty, and correct answers about purpose, people, scope and exclusions. A later session asks the next useful question rather than restarting the interview. |
+| R3: simplify after use | Improve questioning, record shape and entry instructions from pilot feedback. Add small optional consistency checks only if duplicate IDs or broken references repeatedly cause problems. | The record stays lightweight and useful; fewer repeated explanations or corrections, without new mandatory fields or tools. |
+
+R1 and R2 are the minimum useful product. No implementation slice, flow-trail integration or BDD
+export is needed to complete them. R3 is driven by observed discovery problems, not a platform roadmap.
+
+### Safe migration from 0.2.0
+
+- Preserve existing journeys, IDs, decisions and consumer-owned files. No destructive cleanup.
+- Existing `compile` and `spec` can remain legacy paths during transition; do not expand them or
+  advertise them as part of the discovery loop. Core use must work when those commands are absent.
+- Remove Cucumber as a prerequisite for discovery; if the convenience CLI remains, isolate legacy
+  imports so help/init do not resolve the runner. Do not rewrite a runner or promise a new exporter.
+- Change package templates as the source; generate the consumer folder from them. Never maintain
+  two independent copies. The two existing skill-template locations also need one authority.
+- Check old behavior only where compatibility is promised; existing scenario counts do not prove
+  the discovery product is useful. A plan-only update does not change legacy files or runtime.
+- Current docs, stories and accepted historical decisions disagree in places. Reconcile those during
+  R1 rather than silently treating this planning card as the implemented runtime contract.
+
+### Success and stop conditions
+
+- Essential intent from the reviewed conversation is represented or explicitly unresolved; proposed
+  assumptions are distinguishable from owner-confirmed requirements. Check this with the owner.
+- A fresh session correctly answers purpose, people, current scope, non-goals and open questions,
+  and continues discovery without repeating already settled questions. Record corrections and
+  repeated clarification rather than counting pages or scenarios.
+- Changed answers update the relevant story and its reason without silently deleting other intent.
+- Evaluate after R2. If the owner needs a second requirements document, the record hides uncertainty,
+  or agents still need the original chat, improve questioning and simplify the record first.
+- Replace the old red-then-green `kill_if`: better requirements discovery and agent understanding
+  are sufficient product value. Completed implementation, tests or integrations are not conditions.
 
 ## Outcome
 
-Measured 2026-11-24, after the hand compile. One sentence: a person reads the journey and knows what
-the product will feel like; the stories it carries are already scenarios a runner collects, and the
-one that is red is the part nobody has built.
+**0.4.0 — 2026-11-30.** No runtime. The repository root is the skill, `templates/` is the four files a
+project receives, and installing is one pasted line that ends by printing `walkthrough 0.4.0`.
+
+| Metric | Before (0.2.0) | After (0.4.0) | Command | Verify |
+| --- | --- | --- | --- | --- |
+| Languages a consumer needs | Node + npm | none | `ls package.json` in a fresh install | nothing to install |
+| Files an install writes | 10, including a manifest | 5 Markdown + 2 ignore/pointer lines | `find . -path ./.git -prune -o -type f -print \| wc -l` | no `package.json`, no `cucumber.mjs`, no `tests/` |
+| Install steps a person types | `npm install -g`, `init`, `skill` | one pasted `bash -c "$(curl …)"` | `scripts/bootstrap.sh --dry-run .` | plan printed, nothing written |
+| Second install run | rewrites files | writes nothing | `scripts/install.sh .` twice | no `added` on the second |
+| Recorded needs | 7, every one numeric | 8, one qualitative | `grep -c '^### US-' walkthrough/journey.md` | one `@then` in words, one `@todo` |
+| Provenance lines | 0 | 2 `@source` | `grep -c '^@source' walkthrough/journey.md` | beside the need they explain |
+| Checks | a Node suite | one `bash` script | `scripts/walkthrough-lint.sh walkthrough` | 0 error, 0 warning |
+| A copied file that drifts | nothing noticed | a warning | edit a copied `AGENTS.md`, re-lint | `differs from templates/AGENTS.md` |
+
+Earlier, 2026-11-24, after the hand compile: a person reads the journey and knows what the product
+will feel like; the stories it carries are already scenarios a runner collects, and the one that is
+red is the part nobody has built.
 
 | Metric | Before | After | Command | Verify |
 | --- | --- | --- | --- | --- |
@@ -26,6 +155,8 @@ one that is red is the part nobody has built.
 | Step phrasings a person must learn | n/a | 6 | `sed -n '/^## Step glossary/,/^## What/p' walkthrough/tech.md \| grep -c '^\| \`'` | `<= 10` |
 | A consumer collects its suite after installing | n/a | 5 scenarios, 20 undefined steps | `npx cucumber-js --dry-run` in `small-talk-agents` | collected; the undefined list is the worklist |
 | Change one `@then`, recompile | n/a | 2 lines, one scenario | `diff` the two specs | no other story moves |
+
+
 
 ## Contract
 

@@ -1,7 +1,7 @@
 # Contributing
 
-This repository is a format, not a framework. A rule change is a change to what every consumer's
-copy means, so it starts as a story and ends as a diff — not as a patch to `walkthrough/specs/`.
+This repository is a format, not a framework. A rule change is a change to what every consumer's copy
+means, so it starts as a need in `walkthrough/journey.md` and ends as a diff.
 
 ## Before the first edit
 
@@ -10,39 +10,48 @@ npx sddio start          # the entries that constrain this work
 ```
 
 Then read, in this order: [`walkthrough/AGENTS.md`](walkthrough/AGENTS.md) (the admission test, under
-sixty lines), [`walkthrough/rules/journey.md`](walkthrough/rules/journey.md) (the format), and
+sixty lines), [`templates/rules/journey.md`](templates/rules/journey.md) (the format), and
 [`flow-trail/README.md`](flow-trail/README.md) (work larger than one commit is a card, and a card
 records the option that lost).
 
-## Run the suite
+## Check the record
+
+There is nothing to install and nothing to build. One script, no dependencies:
 
 ```bash
-npm install
-npm run spec              # 5 scenarios, 5 passed
-npx cucumber-js --dry-run # what the runner would collect, steps included
+bash scripts/walkthrough-lint.sh walkthrough     # 0 error, 0 warning
+bash scripts/install.sh --dry-run .              # what an install would write, without writing it
 ```
 
-A scenario needs a step definition in `tests/steps/`. A new `@then` phrasing is a new implementation
-there, and a new metric is a new function in `tests/steps/metrics.js` — the vocabulary is short on
-purpose, so adding to it is an argument, not a convenience.
+`walkthrough-lint.sh` is the only check. It reports duplicate IDs, IDs out of order, a need with no
+status and no content, an unknown marker, and a copy that drifted from `templates/`. It reads and never
+rewrites: a failing line is a question for the owner, not a patch.
+
+Adding a check is adding a `grep` or a `test -f`. A rule that cannot be written as one does not belong
+in the script — it belongs to `review`, which is the skill reading the record.
 
 ## What a change looks like
 
-- **Change the journey before the spec.** `/walkthrough compile` writes `walkthrough/specs/`; a hand
-  edit there is a defect, because the next compile overwrites it silently.
-- **A `@then` names a count, a comparison, or a string.** "Feels natural" cannot compile, and prose is
-  never parsed.
+- **Templates first.** `templates/` is the only copy of what a consumer receives. Edit it, then copy the
+  file into `walkthrough/`; the linter warns when the two disagree. Never the other way round.
+- **Change the journey before the rule.** A rule exists because a need asked for it, not the reverse.
+- **A need may stay incomplete.** Missing `@then` is not a defect, and `@then` may be words. Inventing a
+  number so a sentence looks checkable is the failure the format exists to stop.
+- **Keep the source and the open question.** A need without `@source` is re-litigated; an `@open` that
+  the agent quietly answers is worse than an unanswered one.
 - **Every decision gets a row with the rejected alternative** — in `flow-trail/…/README.md` while the
   work is open, and in `walkthrough/decisions/` when it changes what the product is.
 - **Files are English.** Commit messages too. The conversation around them can be in any language.
 
 ## What gets refused
 
-- A build step, a `compile` script, or anything that turns the compile into a program. The compile is
-  a skill verb, and that is what keeps the repository free of a second implementation.
+- A package, a build step, a bundler or a runtime of any kind. `install.sh`, `bootstrap.sh` and
+  `walkthrough-lint.sh` are `bash`; adding a second language to this repository is the defect.
 - A second place that restates `journey.md` — a summary, a checklist, a "product spec" beside it.
-- A scenario that asserts what prose says.
-- A new front-matter field without a story that needs it.
+- A second copy of a template file — including a skill inside a project folder, now that the repository
+  root is the skill.
+- A marker or front-matter field without a need that uses it.
+- A lint rule that needs a parser. If it does, it is `review`, not lint.
 
 ## Reporting
 

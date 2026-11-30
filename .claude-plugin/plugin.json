@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "walkthrough",
+  "displayName": "walkthrough",
+  "version": "0.4.0",
+  "description": "Product requirements discovery for agents: what the product needs, why, and what nobody has decided. Markdown, one skill, nothing running.",
+  "author": {
+    "name": "Ben Gao",
+    "url": "https://github.com/benxgao"
+  },
+  "homepage": "https://github.com/benxgao/walk-through",
+  "repository": "https://github.com/benxgao/walk-through",
+  "license": "MIT",
+  "keywords": [
+    "requirements",
+    "product-discovery",
+    "session-memory",
+    "markdown",
+    "coding-agents"
+  ],
+  "skills": [
+    "./"
+  ]
+}

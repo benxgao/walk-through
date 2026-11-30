@@ -1,89 +1,107 @@
 ---
 approved: # a date, or empty. Empty compiles to @draft: nothing counts it until someone approves.
-person: someone who can say what the product is out loud, and cannot find it in the repository
+person: someone with a product idea, a coding agent, and no requirement anyone can read
 ---
 
-# Someone who can say what the product is out loud, and cannot find it in the repository
+# Someone with a product idea, a coding agent, and no requirement anyone can read
 
-They have the code that will exist and a board that says what is next. Neither says what the product
-is for, so every session re-derives it — in a different mood, from a different half of the chat — and
-the answer comes back different each time. This is the pass they make through the folder before
-anything is built.
+They can talk about the product for ten minutes and still fail the next question. The idea lives in a
+conversation that ended, so every session starts by re-deriving it — in a different mood, from a
+different half of the chat — and the answer comes back different each time. This is the pass they make
+before anything is built, and it is allowed to end unfinished.
 
-## 1 · Standing in the repository
+## 1 · Starting from a feeling
 
-The first minute decides the rest. A folder that opens with a template produces a filled-in template.
+The first minute decides the rest. A folder that opens with a form produces a filled-in form.
 
-@state the repository has a walkthrough folder
+@state an idea exists in a conversation that has ended
+@person someone who has node, and nothing installed in this repository
 
-### US-1 · Wants to know what belongs here before being told what to type
+### US-1 · Wants to start from what they can already say
 
-Four ways in, and each one writes something different. Without that table the only route anyone finds
-is the one they happened to arrive by.
+They do not have a specification. They have two sentences about a first page and a feeling that the
+tool people use today makes them give up. A record that demands a number before it accepts the feeling
+loses the only thing they actually know.
 
-@when reads walkthrough/AGENTS.md
-@then routes = 4
-@then lines <= 60
-
-### US-2 · Wants the product as one person meets it, in the order it happens
-
-Not a feature list with headings. A pass through the product, in their voice, where the order carries
-as much as the sentences do.
+@source 2026-11-30 — Ben, on what this tool is for
 
 @when reads walkthrough/journey.md
-@then stories >= 6
-@then unaccounted = 0
+@then the need is on the page before it is complete
+@then an outcome is allowed to stay in words
 
-## 2 · Reading what the format allows
+### US-2 · Wants to know what a machine reads before writing a word
 
-They write prose freely. The markers are the part a machine reads, and the line between the two has to
-be visible before they write the first story.
-
-@state the repository has a walkthrough folder
-
-### US-3 · Wants a number that will still mean the same story next month
-
-Deleting a story is how a product loses weight. If the numbers move up to fill the hole, every
-re-compile is a rewrite and every step definition that named an ID breaks with it.
-
-@when reads walkthrough/journey.md
-@then duplicated_ids = 0
-@then ids_ascending = true
-
-### US-4 · Wants to see what a machine may read before writing a word of it
+Prose is free and nothing parses it. The markers are the part that survives a different session, so
+the line between the two has to be visible before the first need is written.
 
 @when reads walkthrough/rules/journey.md
-@then markers = 4
-@then rules = 6
+@then every marker they may write is named
+@then the line between prose and markers is visible
 
-## 3 · Handing the suite to a runner
+## 2 · Being asked the question they had not answered
 
-The journey is prose; something has to collect it. One runner, one language, one glossary — and the
-suite has to be the journey, not a copy of it that someone keeps in step by hand.
+The useful question is the one they had not asked themselves, and it arrives one at a time.
 
-@state the repository has specs compiled once
+@state the first pass through the idea is written down
+@person the same person, one day later, with the same idea
 
-### US-5 · Wants the suite the runner collects to be the journey itself
+### US-3 · Wants a vague worry to stay a worry, not become a fake number
 
-@when reads walkthrough/tech.md
-@then runner = 1
-@then phrasings <= 10
-@then spec_scenarios = stories
+"The first page should not feel overwhelming" is the requirement. A count of buttons is not a better
+version of it; it is a smaller, different claim that happens to be checkable.
 
-### US-6 · Wants the journey to write the code as well
+@when looks again at what was recorded after that answer
+@then the first page does not feel overwhelming to someone opening it for the first time
+@todo judged by reading the record and the page with the owner; no step implements a feeling
 
-@refuse the folder writes specs, not source: a journey that emits code turns the journey into a request the machine fulfils, and nobody has to agree with it first. The compile stops at a scenario.
+### US-4 · Wants to see what is still undecided without hunting for it
 
-## 4 · Coming back to it
+An open question that lives only in the transcript is lost by the next session.
 
-A week later nothing has changed. The compile runs again, and the answer has to be identical to the
-last one — or the diff is noise, and a diff nobody reads cannot be a review.
+@when reads walkthrough/journey.md
+@then every open question is visible without the chat
+@open whether a count of topics is the right first move, or just the easiest one to measure
 
-Nothing in this suite can run the compile twice: the compile is a skill, not a program. The check is
-a drill instead, and its number is in `decisions/`.
+## 3 · Coming back with a different agent
 
-@state the journey has not changed since the last compile
+A week later the conversation is gone. What remains is the folder.
 
-### US-7 · Wants the second compile to cost nothing to read
+@state the record was written in an earlier session
 
-@refuse the compile has no program behind it — it is a skill a person or a model performs, so no step definition can run it a second time and diff the result. The check is the drill recorded in decisions/: emit, emit again unchanged, change one @then, emit a third time. Measured there: 0 scenario lines moved, 15 header comment lines gone. A compiled scenario would be a green that proves nothing.
+### US-5 · Wants the next session to know why a need exists
+
+A need with no reason is re-litigated every time someone reads it.
+
+@source 2026-11-30 — the same conversation, second pass
+
+@when reads walkthrough/journey.md
+@then the need's source is on the page beside it
+@then a refusal keeps the reason it was refused
+
+### US-6 · Wants an unfinished need to be usable, not blocked
+
+Three sessions writing the same idea must land on the same numbers, or every re-read is a rewrite.
+
+@when reads walkthrough/journey.md
+@then no two needs share a number
+@then the numbers rise in the order the needs appear
+
+## 4 · Deciding what this is not
+
+### US-7 · Wants the folder to plan, test and track the work as well
+
+@refuse a record that also plans and tests becomes a second workflow, and the first thing that rots is the sentence nobody was allowed to leave vague. Planning, tasks and execution stay where the person already does them; this folder answers what the product is for.
+
+## 5 · Keeping the door open without promising anything
+
+One stable number and one plain sentence per need is enough for a later tool to read.
+
+@state the record has been read by a tool other than the one that wrote it
+
+### US-8 · Wants the record to work on a machine with nothing installed
+
+A teammate clones the repository with an agent on their machine and no package manager.
+
+@when reads walkthrough/AGENTS.md
+@then nothing in the folder needs installing
+@then a copy of the folder is a working install

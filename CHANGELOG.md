@@ -5,20 +5,135 @@ where a rule change is a `MAJOR` for every consumer copy already in the wild.
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-11-30
+
+The package is gone. `walkthrough` is a skill, four Markdown templates and three `bash` scripts, and
+the install is the one flow-trail uses: paste a line at your agent.
+
+### Added
+
+- `scripts/bootstrap.sh` — asks the remote for its newest tag, puts the checkout in `~/.walkthrough`,
+  then runs `install.sh`. `--dry-run` prints the plan, `--main` follows the branch.
+- `scripts/install.sh` — link the skill into every harness folder, append the pointer to `AGENTS.md`,
+  ignore `.agents/skills/`, copy `templates/` into `walkthrough/`. Idempotent; `--relink` replaces an
+  older copy; a broken link into a moved checkout is repaired rather than reported.
+- `scripts/walkthrough-lint.sh` — duplicate IDs, IDs out of order, a need with no status and no
+  content, an unknown marker, and template drift. A report, never a rewrite.
+- `.claude-plugin/plugin.json` — the one file that carries a version.
+- `SKILL.md` at the repository root, with an `install` verb, so the root is the skill.
+
+### Changed
+
+- **No runtime.** `packages/walkthrough/`, `tests/`, `cucumber.mjs` and the compiled `specs/` are
+  removed. Nothing in this repository needs npm, Node, Python or a test framework, and nothing writes
+  a `package.json` into a consumer's repository.
+- `walkthrough/skill/SKILL.md` moved to the repository root; `templates/` is the only copy of the four
+  files a project receives. `init`, `compile`, `spec`, `explain` and the npm install are gone.
+- The journey's `@then` lines are outcomes in words, not metric names: there is no runner left to
+  disagree with them, and `walkthrough-lint.sh` reports structure instead.
+
+## [0.3.0] — 2026-11-30
+
+Superseded before publication by 0.4.0: the npm package described below was built and installed
+locally, then removed along with the runtime it needed. Kept for the record.
+
+
+The product is discovery. The folder records what a product needs, why, and what is still undecided;
+compiling that record into scenarios stays possible and stops being the front door.
+
+### Added
+
+- `@source` and `@open` — where a need came from, and what nobody has decided yet. Both are recorded
+  and never compiled, so a later session reads them first.
+- `walkthrough init --with-tests` — the explicit path to the old setup. Without it, `init` writes no
+  test file, no manifest and no runner config.
+- **A zero-install path.** `templates/folder/` holds exactly the record, so
+  `cp -r packages/walkthrough/templates/folder/. walkthrough/` is a complete install with no npm and
+  no Node. The optional `tech.md` moved to `templates/tests/` so a copy cannot pick up the runner.
+- Metrics `qualitative`, `open_questions`, `sources`, `decisions` and `template_drift`, so a record can
+  assert that a qualitative need survived and that a copy has not drifted from the shipped templates.
+- `walkthrough` as a skill with four verbs: discover, review, answer, decide.
+
+### Changed
+
+- **`init` writes the record and nothing else.** `AGENTS.md`, `rules/journey.md`, a journey
+  placeholder, `decisions/`, `skill/`, and one section in the consumer's `AGENTS.md`.
+- **A `@state` compiles to a comment, not a `Given`.** It is context rather than an assertion, so a
+  runner is never asked for a step definition for a sentence nobody claimed. This changes compiled
+  output: recompile, and the `Given` lines become comments.
+- **`@then` is words.** A count or comparison is welcome when the owner gave one; a qualitative
+  outcome is a real outcome. `@todo` now also covers "nobody has pinned this down yet".
+- The default step glossary is two phrasings (`When reads <path>`, `Then <metric> <op> <value>`),
+  because `Given` is no longer emitted.
+- `--help`, `--version`, `init` and `skill` no longer load the compiler or the runner, so discovery
+  works on a machine where the optional suite was never installed. `parseArgs` moved to
+  `src/args.js`.
+- `assertFolder` checks `AGENTS.md` and `journey.md`. `specs/` belongs to the optional suite, so a
+  folder with no compiled scenario is a working folder.
+
+### Removed
+
+- `templates/folder/skill/SKILL.md` — a second copy of the skill template. `templates/skill/SKILL.md`
+  is the only authority; `init` copies it into the folder.
+- `templates/folder/tech.md` moved to `templates/tests/tech.md`, so `templates/folder/` is the record
+  and nothing else. `init --with-tests` reads the new location.
+
+## [0.2.0] — 2026-11-24
+
+The install moved out of the repository and onto the machine. A consumer now needs Node and nothing
+else: no `package.json`, no lockfile, no `node_modules`, no `scripts.spec`.
+
+### Added
+
+- `npm install -g walkthrough` — one package, one dependency it carries itself
+  (`@cucumber/cucumber`), resolved through `import.meta.resolve` so it works from the global prefix.
+- `walkthrough init`, which writes the folder, `tests/steps/{steps,metrics}.js`, `cucumber.mjs`, a
+  minimal `{private, type:"module"}` manifest when none exists, and the `AGENTS.md` pointer. Existing
+  files are reported as `kept`, never overwritten, unless `--force`.
+- `walkthrough compile` — idle writes nothing and prints `diff     no diff`; a change prints
+  `added`/`changed`/`not run` lists. `pretty(parse(x)) === x` holds, so an unchanged story is
+  byte-identical between compiles.
+- `walkthrough spec` — the runner, in-process, with `--dry-run`, `--tags` and the rest passed through.
+  Exit codes: `0` no drift / green, `1` drift or a failed scenario, `2` could not run.
+- `walkthrough skill [--agents|--claude|--workbuddy|--print]` — links `SKILL.md` into a skill directory.
+- `@person` as a fifth marker, scoped to one step, for the case where the person doing it is not the
+  front-matter person.
+- Metrics `drift` and `dependencies`, so a repository can assert "the specs match the journey" and
+  "this repository has no dependencies" as stories of its own.
+
+### Changed
+
+- **A repository no longer installs anything.** The copy-the-folder install is gone; `walkthrough init`
+  generates the same files from the package's `templates/`, which is now the only copy of each.
+- Steps import from `walkthrough`, not `@cucumber/cucumber`: a `resolve` hook binds the bare specifier
+  to the package's own root, so `tests/steps/*.js` names no path it does not control.
+- `cucumber.mjs` is read by the CLI rather than by cucumber, so a host `package.json` without `"type"`
+  no longer produces `MODULE_TYPELESS_PACKAGE_JSON` noise on every run.
+- `compile` and `spec` are CLI verbs, not skill verbs: a skill can be missing, a binary on `PATH`
+  cannot be silently absent in a way that still looks like a working folder.
+
 ### Fixed
 
 - The install's `cucumber.mjs` was missing `import: ['tests/steps/**/*.js']`, so a consumer who
   followed it wrote step definitions cucumber never loaded and every step stayed undefined forever.
-  Verified: with the line removed, a repository with four working steps reports `4 undefined`.
-- The install assumed a sibling checkout and a `spec` script that `npm init` does not create. Both are
-  now commands in step 1 and 2.
+- `walkthrough init` wrote an inline copy of `steps.js` that had drifted from
+  `templates/steps/steps.js`: it imported `@cucumber/cucumber` (unresolvable without a local install)
+  and declared `When(/^reads (.+)$/, () => …)` with a capture group and no parameter, which cucumber 13
+  rejects outright. `init` now copies both template files, so the two cannot drift again. Verified on a
+  fresh `git init`: `1 scenario (1 passed)`, 3 steps, no `node_modules`.
+- `approved: # a date…` was read as the approval value instead of being treated as empty, because the
+  trailing comment was not stripped.
+- `@skip` was concatenated onto the end of a `Scenario:` name, producing `Scenario: US-6 … @skip`.
+- Node 22's `ExperimentalWarning` for `stripTypeScriptTypes` is silenced for the length of the call and
+  passed through for every other warning.
 
-### Changed
+### Known limits
 
-- `README.md` reordered as the path a stranger walks: what it is with one story and its scenario,
-  `npm run spec` in this repository, five install steps with a "you are done when" table, then the
-  day-to-day verbs and the format. The skill link moved into step 2, where `/walkthrough compile` is
-  first used, and now names the skill directories agents actually read.
+- Published as `@benxgao/walk-through`: unscoped `walkthrough` on npm is an unrelated 2013 package.
+  The installed command is plain `walkthrough`, so the scope never appears in what a person types.
+- No CI. `walkthrough spec` is the whole loop.
+- Windows is untested. The self-binding uses `pathToFileURL`, but the `require` hook assumes POSIX
+  paths in one place (`/node_modules/`).
 
 ## [0.1.0] — 2026-11-24
 
@@ -58,4 +173,5 @@ their reasons, `npm run spec` green.
 - One consumer has installed this (`small-talk-agents`); its journey is still a draft, so the "a
   person writes one before reading the rules" experiment is unproven.
 
+[0.2.0]: https://github.com/benxgao/walk-through/releases/tag/v0.2.0
 [0.1.0]: https://github.com/benxgao/walk-through/releases/tag/v0.1.0
