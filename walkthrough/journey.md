@@ -213,11 +213,8 @@ They want one useful record, not a claim that every possible feature has been fo
 @when a person or agent examines a product and its available evidence
 @then the record describes as much of its current user-facing behavior as can be established
 @then each current function can be traced to a source or observation
-@when a person or agent examines a product and its available evidence
-@then the record describes as much of its current user-facing behavior as can be established
-@then each current function can be traced to a source or observation
 @open How should the record show a function whose code exists but whose availability or behavior cannot yet be confirmed?
-@ship 0.6.0 — the `record` route; this repository's own passes are § 6, § 9 and § 10 of this file
+@ship 0.6.0 — the `record` route; this repository's own passes are § 6, § 9, § 10, § 11 and § 12
 @open whether one pass over one repository is enough, and whether a consumer's product has been recorded at all
 
 ### US-15 · Wants future functions recorded alongside current ones
@@ -394,6 +391,76 @@ this pass copied `templates/` over it; nothing had reported the difference
 @open how a copy learns which release it installed; no file in `walkthrough/` records one
 @open the check cannot see the difference: it reports a difference in bytes, not a difference in a rule, and here it reports none
 
+## 12 · The front page and the first thing a copy is told
+
+0.7.0 shipped with nothing in this file saying so: a rewritten front page, and an upgrade whose one
+visible gain is a warning that did not exist before. Both are things a person meets before writing a
+need, so they are recorded here first.
+
+What this pass inspected: `README.md`, `docs/install.md` § Upgrade, `CHANGELOG.md` § 0.7.0,
+`scripts/bootstrap.sh` and `scripts/walkthrough-lint.sh`, plus a lint run, an install `--dry-run` and a
+bootstrap `--dry-run` in this repository. What it did not: the rendering of the README on GitHub, a
+consumer copy receiving the upgrade, and the drift warning firing on a real stale copy.
+
+@state the product is at 0.7.0 and the person is reading the front page, or upgrading a copy
+
+### US-27 · Wants the product explained before its file layout
+
+A stranger arriving at the front page met a repository map first and a reason second. The reason is the
+part they came for: every session re-derives a product the chat no longer holds.
+
+@source 2026-12-02 — `CHANGELOG.md` :: `## [0.7.0]` → `README.md` rewritten around the two jobs
+@source 2026-12-02 — `README.md` :: `## The problem, in one file`, `## Two jobs, one file`, `## Where it fits`
+
+@when opens the front page with no prior knowledge of the product
+@then the problem is stated before the folder structure
+@then two uses are shown as sessions — one before anything is built, one after the first release
+@then where the product sits beside `AGENTS.md`, flow-trail and sddio is named in one place
+@ship 0.7.0
+
+### US-28 · Wants to be told that a copy of the rule is older than the release
+
+An upgrade moves the skill and never the person's needs, so the rule a session reads in their project can
+be the one an older release shipped. Nothing in `walkthrough/` records which release installed it, so the
+check compares the file's bytes against each published template instead.
+
+@source 2026-12-02 — `scripts/walkthrough-lint.sh` :: the drift rule, matched by `hash-object`, not `mtime`
+@source 2026-12-02 — `CHANGELOG.md` § 0.7.0 names the old copy as the defect it fixes
+@source 2026-12-02 — this repository: the 0.5.0 rules warned `it is the v0.5.0 text and
+templates/rules/journey.md has changed since`, and restoring them from `templates/` printed nothing
+
+@when a rule file copied from an older release still sits in the project
+@then the check prints a warning naming that release and saying the template has changed since
+@then the needs in `journey.md` are not reported as part of the drift
+@ship 0.7.0 — the warning fires; what a copy does about it is the open part
+
+### US-29 · Wants to know which release an upgrade would install before it runs
+
+The upgrade asks the remote for its newest tag, and the plan prints that tag first, so a person who asked
+to see the plan has a version to check. A dry run reports what is installed now without moving anything.
+
+@source 2026-12-02 — `scripts/bootstrap.sh` :: `newest_ref()`, the `release` line under `--dry-run`
+@source 2026-12-02 — `bash scripts/bootstrap.sh --dry-run .` here: `release  v0.7.0`, `remote   0.6.0`
+
+@when runs the bootstrap with `--dry-run`
+@then the first line names the release that would be installed
+@then a second line names the release currently in `~/.walkthrough`, or `not installed`
+@then nothing is written and no clone is fetched
+@ship 0.7.0
+
+### US-30 · Wants an upgrade to stop at the rule an older copy keeps, not at the needs
+
+Both written documents say the same thing to the person: replace two rule files from the newest
+`templates/` and leave the journey alone. The product does not perform that replacement.
+
+@source 2026-12-02 — `docs/install.md` :: `## Upgrade`
+@source 2026-12-02 — `CHANGELOG.md` § 0.7.0 :: "upgrade only if you want the drift warning and the new README"
+
+@when reads what an upgrade does and does not move
+@then the two rule files are named as the ones a person replaces by hand
+@then `journey.md` is stated as never touched
+@open replacement is documentation, not a step: `install.sh` still writes only a missing file, so an upgrade alone leaves the old rule in place
+
 ## Roadmap
 
 Need IDs only: the behaviour and its reason are written beside the need.
@@ -401,7 +468,9 @@ Need IDs only: the behaviour and its reason are written beside the need.
 - **Shipped** — US-1, US-2, US-3, US-4, US-5, US-6, US-8: all of it in 0.4.0. US-22: the decide
   route, in 0.4.0. US-18, US-19, US-20, US-21: recorded 2026-11-30 from the 0.5.0 release. US-14:
   the `record` route. US-23, US-24, US-25: the install and its checks. US-17: the warning it asks
-  for, not the review — a warning nobody reads is not a review.
+  for, not the review — a warning nobody reads is not a review. US-27, US-29: the front page and the
+  release line a plan prints, recorded 2026-12-02 from 0.7.0. US-28: the drift warning naming a
+  release. US-30: what the upgrade document says — the installer still performs none of it.
 - **Planned** — US-15, US-16: the markers exist, the moment was never written under them. US-26: a
   copy that fell behind, which nothing currently tells it.
 - **Turned down** — US-7: planning, tracking and tests stay with the tools the person already uses.
