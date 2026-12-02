@@ -246,9 +246,12 @@ put() {
 if [ "$DRY" -eq 0 ]; then
   mkdir -p "$ROOT/walkthrough/decisions" 2>/dev/null
 fi
-put AGENTS.md
-put journey.md
-put rules/journey.md
+# Every page under templates/ is a page a project receives, in the same place. The list is read from
+# the folder rather than written here: a page added to the install must not need a second edit, and a
+# page renamed here would be a page that silently stopped landing.
+while IFS= read -r page; do put "$page"; done < <(
+  cd "$SKILL_DIR/templates" && find . -type f | sed 's|^\./||' | sort
+)
 
 printf '\n'
 # The seek runs last, so it can report on a record that now exists. It is the only step that looks

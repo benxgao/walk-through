@@ -40,7 +40,7 @@ in the script — it belongs to `review`, which is the skill reading the record.
 - **Keep the source and the open question.** A need without `@source` is re-litigated; an `@open` that
   the agent quietly answers is worse than an unanswered one.
 - **Every decision gets a row with the rejected alternative** — in `flow-trail/…/README.md` while the
-  work is open, and in `walkthrough/decisions/` when it changes what the product is.
+  work is open, and one row in `walkthrough/decisions/README.md` when a need is refused.
 - **Files are English.** Commit messages too. The conversation around them can be in any language.
 
 ## What gets refused

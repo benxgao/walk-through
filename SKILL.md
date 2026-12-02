@@ -5,18 +5,20 @@ description: Use when someone wants their product written down — what it does 
 
 # walkthrough
 
-A product written down while it is still an idea, and kept honest after it ships. Seven verbs, none
-of them a command. Read `walkthrough/AGENTS.md` in the project before you write; none of these
-restates a rule found there.
+A product written down while it is still an idea, and kept honest after it ships. The routes below
+are the whole skill, and none of them is a command. Read `walkthrough/AGENTS.md` in the project
+before you write: it says which page to load for what, and none of the routes here restates a rule
+found there.
 
 ## install
 
 The person says "install walkthrough here", or the repository has no `walkthrough/` folder yet.
 Write the record into the project root and nothing else:
 
-1. Copy `templates/AGENTS.md`, `templates/journey.md` and `templates/rules/journey.md` from this
-   skill into `walkthrough/`, keeping the paths.
-2. `mkdir -p walkthrough/decisions`.
+1. Copy everything under `templates/` from this skill into `walkthrough/`, keeping the paths: eight
+   files, of which `AGENTS.md`, `journey.md`, `Timeline.md`, `decisions/README.md` and four under
+   `rules/`. Do not copy only the three you remember — the load table names all of them.
+2. `mkdir -p walkthrough/decisions` if the copy did not create it.
 3. Append the pointer below to the project's `AGENTS.md` unless it already names
    `walkthrough/journey.md`:
 
@@ -32,7 +34,7 @@ Write the record into the project root and nothing else:
    uncomment the `flow-trail@card.close → walkthrough@review` line in `walkthrough/AGENTS.md` in place
    and append one `flow-trail/usage.md` row with `via: hook`. If they do not, write nothing and say
    `no flow-trail here; the pointer is the only hook`. Never create a file naming an absent product.
-5. Report the four paths you wrote and the one `seek` line. Write no `package.json`, no test file, no
+5. Report the paths you wrote and the one `seek` line. Write no `package.json`, no test file, no
    `settings.json`: the record is Markdown and needs nothing installed.
 
 If `scripts/install.sh` is reachable on this machine, run it instead — it does the same four steps and
@@ -42,19 +44,22 @@ also links this skill into the harness folders. Do not invent a fifth step.
 
 The person wants what exists written down: "record what this actually does", "catch the record up",
 or a release that shipped with nothing saying so. The product is the source, not the transcript.
-`walkthrough/rules/journey.md` § Recording what already exists is the long form.
+`walkthrough/rules/writing.md` § Recording what already exists is the long form.
 
 1. Name the scope you will inspect, and say it back in one line: the install scripts, the checks, the
    skill's own routes, the changelog — or, in a consumer project, the areas the person named.
 2. Read what can be checked. A function is something a person can do; the file that implements it is
    not a function.
 3. Write one need per function, with `@when`, `@then`, `@source` naming the path, command or
-   observation, and `@ship` with the release the changelog or the tags attribute it to.
+   observation, and `@ship` with the release it landed in plus an anchor: the release, a path, and a
+   string still in that file. `walkthrough/rules/writing.md` § An anchor names a string.
 4. Where the code and the evidence disagree — the code exists, nobody has run it — write `@open` or
-   `@todo`, never `@ship`.
+   `@todo`, never `@ship`, and give every `@open` its `@ask`.
 5. Put the pass in its own moment. The prose says what you inspected and what you did not, so the next
    reader sees the edge of what is known.
-6. Update `## Roadmap` with the needs now shipped. Never call the inventory complete.
+6. Finish the record, not just the needs: recompute the summary block at the top of `journey.md`, set
+   `cursor:` to today, the release and the commit, and ask for `roadmap` so `Timeline.md` matches.
+   Never call the inventory complete.
 
 Do not ask what the product does; read it. Ask only when two sources contradict each other, and the
 answer decides `@ship` against `@open`.
@@ -63,7 +68,7 @@ answer decides `@ship` against `@open`.
 
 The person has an idea, a complaint, or half a flow. Infer first, then offer the line back — the
 record is written without stopping them. Ask one question at a time, and only at a fork a later diff
-cannot fix. `walkthrough/rules/journey.md` § Unobserved by default is the long form.
+cannot fix. `walkthrough/rules/writing.md` § Writing it is unobserved work is the long form.
 
 1. Read the change in front of you: the diff, the card, the transcript. Say what it looks like in one
    line, and which need it is.
@@ -74,39 +79,51 @@ cannot fix. `walkthrough/rules/journey.md` § Unobserved by default is the long 
    Failure, cancellation, coming back, permission, data — one at a time.
 5. Write what you inferred in their words, with `@source` naming where it came from — a conversation,
    a code path, a closed card.
-6. Keep what is undecided: `@open` in the sentence it was asked in. Never fill it with plausible behavior.
+6. Keep what is undecided: `@open` in the sentence it was asked in, and one `@ask` under it saying
+   whether a person or a command settles it. Never fill it with plausible behavior.
 
 Edit `walkthrough/journey.md` only. A need may stay incomplete; save it anyway and say what is missing
-in one line, not as a question list.
+in one line, not as a question list. An empty record is what `walkthrough/rules/bootstrap.md` is for.
 
 ## review
 
-Read the whole file and name what is still open: every `@open`, every `@todo`, and every need that has
-prose but no `@when`. In one paragraph, not a checklist. Ask which of them the person wants to settle
-now, once; never answer them yourself.
+Read the whole file and name what is still open, split by who is blocking it: the `@open` questions
+tagged `@ask decide` are the ones to put in front of the person, and the `@ask verify` ones are work for a
+command. Also name every `@todo` and every need that has prose but no `@when`. In one paragraph, not a
+checklist. Ask which of the person's questions they want to settle now, once; never answer them
+yourself.
 
 ## answer
 
 The person asks what the product is, why a need exists, or what was turned down. Read
-`walkthrough/journey.md` and `walkthrough/decisions/`. Reply with the moment, the need ID and the
-source or decision behind it — three lines. Do not summarize the folder back at them.
+`walkthrough/journey.md`, `walkthrough/Timeline.md` and `walkthrough/decisions/README.md`. Reply with
+the moment, the need ID and the source or decision behind it — three lines. Do not summarize the folder
+back at them.
 
 ## decide
 
-The person says a need is out. Add one row to `walkthrough/decisions/` and turn the need into
-`@refuse <reason>` in place. Never delete the need: the number stays and the reason stays. This is the
-one route to ask a confirming question, because a `@refuse` never gets undone by a diff.
+The person says a need is out. Turn the need into `@refuse <reason>` in place, add `@reopen
+<condition>` when something specific would bring it back, and add one row to
+`walkthrough/decisions/README.md`. Never delete the need: the number stays and the reason stays.
+This is the one route to ask a confirming question, because a `@refuse` never gets undone by a diff.
 
 ## roadmap
 
 Send this when the person asks what is built, what is next, or what was dropped — not on every
-session. Read the `@ship` and `@plan` lines plus `## Roadmap` at the end of `journey.md`, and reply
-with the three lists, need ID and one clause each. Never restate an outcome; point at the need.
+session. Read the `@ship`, `@plan` and `@refuse` lines, then rewrite `walkthrough/Timeline.md` whole
+from them: one row per need with its status, release, anchor and the date it last moved, and the first
+line saying it is generated. Reply with the three lists, need ID and one clause each. Never restate an
+outcome; point at the need.
 
 ## Checking the record
 
-`scripts/walkthrough-lint.sh [walkthrough]` reports duplicate IDs, needs that fell out of order, needs
-with no status and no content, and a copy that drifted from `templates/`. When a copy's text is exactly
-a release's template and the template has changed since, the warning names that release. One drift is
-allowed and expected: a copy the install has joined to a board carries the uncommented edge. It is a
-report, not a gate, and it is optional. Never rewrite a need to make it pass.
+`scripts/walkthrough-lint.sh [walkthrough]` reports duplicate IDs, numbers out of order, needs with no
+status and no content, an unknown marker, an `@open` with no `@ask`, an `@ship` with no anchor or an
+anchor whose string is gone, a summary block whose counts are stale, a refusal the index does not
+carry, a promise rewritten under an unchanged heading, and a copy that drifted from `templates/`. When
+a copy's text is exactly a release's template and the template has changed since, the warning names
+that release. One drift is allowed and expected: a copy the install has joined to a board carries the
+uncommented edge.
+
+It is a report, not a gate, and it is optional. `walkthrough/rules/checking.md` says what each line
+means and which question a person can answer without it. Never rewrite a need to make it pass.

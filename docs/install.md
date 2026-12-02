@@ -1,7 +1,7 @@
 # Install
 
-Three ways in. All of them end with the same four files in `walkthrough/`, and none of them needs npm,
-Node or a test framework.
+Three ways in. All of them end with the same eight files in `walkthrough/` — seven pages and a generated
+table — and none of them needs npm, Node or a test framework.
 
 ## 1. Let the agent do it
 
@@ -19,16 +19,21 @@ The script reads the newest release tag, puts the checkout in `~/.walkthrough`, 
 Nothing is written outside `~/.walkthrough`, `walkthrough/`, `AGENTS.md` and one line of `.gitignore`.
 
 ```text
-  clone    https://github.com/benxgao/walk-through at v0.6.0
+  clone    https://github.com/benxgao/walk-through at v0.8.0
   linked   ~/.agents/skills
   pointer  AGENTS.md (added)
   ignore   .agents/skills/ (added)
   wrote    walkthrough/AGENTS.md (added)
+  wrote    walkthrough/Timeline.md (added)
+  wrote    walkthrough/decisions/README.md (added)
   wrote    walkthrough/journey.md (added)
+  wrote    walkthrough/rules/bootstrap.md (added)
+  wrote    walkthrough/rules/checking.md (added)
   wrote    walkthrough/rules/journey.md (added)
+  wrote    walkthrough/rules/writing.md (added)
   seek     flow-trail/ found (edge declared in walkthrough/AGENTS.md, one row in flow-trail/usage.md)
 
-  walkthrough 0.6.0
+  walkthrough 0.8.0
 ```
 
 The `seek` line is the handshake described below. Without a board it reads
@@ -47,14 +52,15 @@ somewhere other than the current directory.
 
 ## 3. Copy only, no script, no network
 
-The record is four files. If you would rather not run anything:
+The record is Markdown. If you would rather not run anything:
 
 ```bash
-mkdir -p walkthrough/rules walkthrough/decisions
-base=https://raw.githubusercontent.com/benxgao/walk-through/v0.6.0/templates
-curl -fsSL "$base/AGENTS.md"        -o walkthrough/AGENTS.md
-curl -fsSL "$base/journey.md"       -o walkthrough/journey.md
-curl -fsSL "$base/rules/journey.md" -o walkthrough/rules/journey.md
+base=https://raw.githubusercontent.com/benxgao/walk-through/v0.8.0/templates
+for f in AGENTS.md journey.md Timeline.md decisions/README.md \
+         rules/journey.md rules/writing.md rules/checking.md rules/bootstrap.md; do
+  mkdir -p "walkthrough/$(dirname "$f")"
+  curl -fsSL "$base/$f" -o "walkthrough/$f"
+done
 ```
 
 Add this to `AGENTS.md` so the next session finds it:
@@ -71,10 +77,14 @@ Read `walkthrough/AGENTS.md` before adding a need; change the journey, not a sum
 
 | Path | Why |
 | --- | --- |
-| `walkthrough/AGENTS.md` | the rule a session reads before it writes |
-| `walkthrough/journey.md` | a placeholder your conversation replaces |
-| `walkthrough/rules/journey.md` | the format: ten markers, seven rules |
-| `walkthrough/decisions/` | where a refusal lands |
+| `walkthrough/AGENTS.md` | the start-up page: what to read, and what the folder never does |
+| `walkthrough/journey.md` | one person, one question — your first need replaces it |
+| `walkthrough/Timeline.md` | what is built; rewritten by the roadmap, never edited |
+| `walkthrough/rules/journey.md` | the format: markers, rules, the shape |
+| `walkthrough/rules/writing.md` | what may be written where, and when it is read |
+| `walkthrough/rules/checking.md` | what a report means, and the greps that answer without an agent |
+| `walkthrough/rules/bootstrap.md` | the first pass: three questions, one example each |
+| `walkthrough/decisions/README.md` | one row per refused need |
 | `AGENTS.md` | one section pointing at the folder |
 | `.gitignore` | `.agents/skills/`, because the skill's source is not your code |
 
@@ -109,7 +119,9 @@ and keep `compact` in the matcher so a long session does not forget after the co
 ## Upgrade
 
 The same paste. It reads the newest tag, moves `~/.walkthrough` to it, and leaves your `walkthrough/`
-alone — your needs are yours, and the installer only writes a file that is missing.
+alone — your needs are yours, and the installer only writes a file that is missing. A page the release
+added, or one your copy never had, is written on that run; a page you edited stays exactly as you left
+it.
 
 What does move is the skill and the two rule files' templates, and that is where a copy can fall behind:
 a `walkthrough/AGENTS.md` or `rules/journey.md` copied from an older release keeps the older admission

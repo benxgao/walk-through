@@ -5,6 +5,7 @@
 | The walkthrough product  | —    | ADR-001 | Why `walkthrough/` is a separate layer, what it may read, and what keeps it copyable. |
 | Why this repository      | —    | ADR-002 | Why the product's home is its own repository, and why a consumer copies the folder.   |
 | Both of the above, today | —    | ADR-003 | Supersedes both: the separation stands, the paths they named are gone since 0.4.0.    |
+| What dates a decision    | —    | ADR-004 | Corrects ADR-003's consequence: refusals and the record carry a date since 0.8.0.     |
 | Open: the first slice    | —    | —       | DISC-001 — which came first, the journey or the rules it is written in.         |
 
 - No SPEC yet. The folder's contract is in `templates/AGENTS.md`; its structure is reported by
