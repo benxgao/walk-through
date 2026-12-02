@@ -5,6 +5,74 @@ where a rule change is a `MAJOR` for every consumer copy already in the wild.
 
 ## [Unreleased]
 
+### Changed
+
+- **The marker keywords are English.** `@ask` now takes `decide` or `verify` instead of the Chinese words
+  for them, and the summary block is `## At a glance` with the counts `shipped / planned / unverified /
+  open`. The lint matched those strings literally, so this is a `MAJOR` for a consumer copy: a
+  `journey.md` that still says `@ask 决定` fails with one error per line, and one that still opens with the
+  Chinese heading fails with "has no block at the top". The repair is a one-pass find-and-replace on two
+  strings in `journey.md`; no need changes meaning.
+- **`templates/`, this repository's `walkthrough/`, the lint, `README.md` and `SKILL.md`** all moved
+  together, so the template and its own instance still agree. `scripts/walkthrough-lint.sh walkthrough`
+  reports 0 error, 0 warning after the change.
+
+## [0.8.0] — 2026-12-03
+
+The record now says in its first ten lines where the product stands, every open question says who is
+blocking it, and "shipped" points at a string a later session can check. The rule page was split into
+four, so a session reads one page at start-up instead of five files that disagreed about how many rules
+there were.
+
+A consumer copy gains the new pages on its next install and keeps every need it wrote. Two files are
+worth replacing by hand: `walkthrough/AGENTS.md` and `walkthrough/rules/*.md`. `journey.md` is never
+touched — but a copy that never adds a `## At a glance` block will see one error from the lint, because
+that block is now how a reader enters the file.
+
+### Added
+
+- **`## At a glance`** — ten lines at the top of `journey.md`: the person, four counts, and the three
+  questions to settle next. Recomputed at the end of a pass; the lint checks the IDs it names and warns
+  when the counts go stale.
+- **`@ask`** — one under every `@open`, `decide` or `verify`. The lint counts both, so a review can name the
+  questions waiting on a person instead of all nineteen.
+- **`@ship` anchors** — `@ship 0.8.0 :: path :: a string still in that file`, never a line number.
+  `(anchor pending) :: path` is the honest debt. The lint reports an anchor whose string is gone.
+- **`rules/writing.md`, `rules/checking.md`, `rules/bootstrap.md`** — the write-time page, the
+  read-back page, and three questions with one example each for a record that holds no need yet.
+- **`Timeline.md`** — `Need｜Status｜Release｜Anchor｜Since`, rewritten whole by `roadmap`. It replaces
+  the hand-kept `## Roadmap` section, which is gone from the template.
+- **`cursor:`** in the frontmatter: the date, the release and the commit the record was last
+  reconciled against. `rules/reconcile.md` is named in the load table and not written.
+- **`docs/example-journey.md`** — a first pass written badly on purpose, with what each defect costs.
+- **A second volume** — `journey-2.md` is read as the same ID space, so a record past about twenty
+  needs can split without an ID meaning two things.
+
+### Changed
+
+- **`walkthrough/AGENTS.md` is a start-up page**, not a rule file: one entry line, three prohibitions, a
+  table saying which page is read when. The admission test, the write tiers and the unobserved-work
+  rules moved to `rules/writing.md`.
+- **`@refuse` is one clause on the need**, plus `@reopen <condition>` when something specific would
+  bring it back. `decisions/` is a one-row-per-refusal index, not a folder of diaries.
+- **`decisions/` holds refusals only.** The four pass journals and two earlier decision documents were
+  moved to `flow-trail/done/walkthrough/findings.md` § Archive, where a dated log belongs.
+- **The silent-change rule watches promises, not just headings.** A `@then` or `@ship` rewritten under
+  an unchanged heading is named unless a card, a decision, or `[need:US-<n>]` / `[need:none]` in the
+  commit message explains it. A new need is not a change and stays quiet.
+- **`install.sh` reads the page list from `templates/`** instead of naming three files, so a page added
+  to the template lands without a second edit.
+- `README.md` and `docs/install.md` name the format instead of restating it; the marker table now lives
+  in one file.
+
+### Fixed
+
+- **`refused` counted marker lines, not needs** — a refusal whose reason sat on the next line read as a
+  draft. It is counted on the need now, and `decisions/README.md` is checked against it.
+- **The lint's first release-read of a volume** resolved `journey.md` against the repository root
+  instead of the folder, so the silent-change rule could not read the previous version of a nested
+  record.
+
 ## [0.7.0] — 2026-12-02
 
 The front page now says what the product is for: a product written down while it is still an idea,

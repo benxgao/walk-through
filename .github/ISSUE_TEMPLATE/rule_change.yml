@@ -6,8 +6,9 @@ body:
     attributes:
       value: |
         A rule change is a change to what every consumer's copy means, so it needs a story, not a
-        patch. Read `walkthrough/AGENTS.md` (the admission test) and `walkthrough/rules/journey.md`
-        (the six rules) first — most proposals fail the first one.
+        patch. Read `walkthrough/AGENTS.md` (which page to load for what), `walkthrough/rules/journey.md`
+        (the format) and `walkthrough/rules/writing.md` (the admission test) first — most proposals
+        fail the admission test.
   - type: textarea
     id: want
     attributes:

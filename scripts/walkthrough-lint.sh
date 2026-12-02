@@ -18,11 +18,19 @@ SKILL_DIR=$(cd "$SCRIPT_DIR/.." && pwd -P)
 JOURNEY="$ROOT/journey.md"
 RULES="$ROOT/rules/journey.md"
 
+# One ID space, one or more files. A second volume past ~20 needs is allowed and is read here, so
+# a need can never hold two meanings across the pair (rules/journey.md § Roadmap).
+VOLUMES=("$JOURNEY")
+[ -f "$ROOT/journey-2.md" ] && VOLUMES+=("$ROOT/journey-2.md")
+
 errors=0
 warnings=0
 
 err() { printf 'error   %s\n' "$*"; errors=$((errors + 1)); }
 warn() { printf 'warning %s\n' "$*"; warnings=$((warnings + 1)); }
+
+TMP=$(mktemp -t walkthrough-lint) || exit 1
+trap 'rm -f "$TMP" "$TMP".*' EXIT
 
 if [ ! -d "$ROOT" ]; then
   printf '%s/ not found — nothing to check\n' "$ROOT"
@@ -32,87 +40,237 @@ fi
 [ -f "$ROOT/AGENTS.md" ] || err "$ROOT/AGENTS.md is missing"
 [ -f "$JOURNEY" ] || { err "$JOURNEY is missing"; printf '\n%d error, %d warning\n' "$errors" "$warnings"; exit 1; }
 [ -f "$RULES" ] || err "$RULES is missing"
+for f in writing.md checking.md bootstrap.md; do
+  [ -f "$ROOT/rules/$f" ] ||
+    warn "$ROOT/rules/$f is missing; the load table in AGENTS.md names a page that is not here"
+done
 [ -d "$ROOT/decisions" ] || warn "$ROOT/decisions/ is missing; a refusal has nowhere to go"
 
 # --- ids -------------------------------------------------------------------
-ids=$(grep -oE '^### US-[0-9]+' "$JOURNEY" | grep -oE '[0-9]+' || true)
-total=$(printf '%s\n' "$ids" | grep -c . || true)
-unique=$(printf '%s\n' "$ids" | sort -u | grep -c . || true)
+# Read every volume into one list, then check duplicates across the pair and rising order in each.
+: > "$TMP.ids"
+for f in "${VOLUMES[@]}"; do
+  grep -oE '^### US-[0-9]+' "$f" | grep -oE '[0-9]+' >> "$TMP.ids" || true
+done
+total=$(grep -c . "$TMP.ids" || true)
+unique=$(sort -u "$TMP.ids" | grep -c . || true)
 
 if [ "$total" -gt 0 ] && [ "$total" -ne "$unique" ]; then
-  dup=$(printf '%s\n' "$ids" | sort | uniq -d | tr '\n' ' ')
-  err "two needs share an id: US-$dup—an id is assigned once"
+  dup=$(sort "$TMP.ids" | uniq -d | tr '\n' ' ')
+  err "two needs share an id: US-${dup}—an id is assigned once, in one ID space across every volume"
 fi
 
-prev=0
-for id in $ids; do
-  if [ "$id" -le "$prev" ]; then
-    err "US-$id comes after US-$prev; ids rise in the order the needs appear"
-    break
-  fi
-  prev=$id
+for f in "${VOLUMES[@]}"; do
+  prev=0
+  for id in $(grep -oE '^### US-[0-9]+' "$f" | grep -oE '[0-9]+' || true); do
+    if [ "$id" -le "$prev" ]; then
+      err "US-$id comes after US-$prev in $(basename "$f"); ids rise in the order the needs appear"
+      break
+    fi
+    prev=$id
+  done
 done
 
 # --- needs with nothing -----------------------------------------------------
 # A need is accountable when it has an outcome, a status, or a refusal. A heading and prose is a
 # draft, and a draft is allowed — so this is a warning, not an error.
-blank="$ROOT/.lint-blank"
-: > "$blank"
-awk -v out="$blank" '
-  /^### US-[0-9]+/ { if (id != "" && body !~ /@(when|then|todo|refuse)/) print id; id = $2; body = ""; next }
-  id != "" { body = body "\n" $0 }
-  END { if (id != "" && body !~ /@(when|then|todo|refuse)/) print id }
-' "$JOURNEY" >> "$blank"
-while read -r id; do
-  [ -n "$id" ] && warn "$id has no @when, @then, @todo or @refuse — a draft, fine to keep, worth a question"
-done < "$blank"
-rm -f "$blank"
+# The marker must begin the line: prose that mentions `@refuse` is not a refusal, and a block quote
+# that shows a marker is an example.
+: > "$TMP.needs"
+for f in "${VOLUMES[@]}"; do
+  awk '
+    function emit() {
+      if (id == "") return
+      if (!status)  print id "\tblank"
+      if (!placed)  print id "\tunplaced"
+      if (refused)  print id "\trefused"
+    }
+    /^### US-[0-9]+/ { emit(); id = $2; status = 0; placed = 0; refused = 0; next }
+    id != "" && /^@(when|then|todo|refuse)([ \t]|$)/ { status = 1 }
+    id != "" && /^@(ship|plan|refuse)([ \t]|$)/     { placed = 1 }
+    id != "" && /^@refuse([ \t]|$)/                 { refused = 1 }
+    END { emit() }
+  ' "$f" >> "$TMP.needs"
+done
+while IFS=$'\t' read -r id what; do
+  case "$what" in
+    blank) warn "$id has no @when, @then, @todo or @refuse — a draft, fine to keep, worth a question" ;;
+  esac
+done < "$TMP.needs"
+unplaced=$(grep -c 'unplaced$' "$TMP.needs" || true)
+# A refusal is counted on the need, not on the marker: two reasons for one need is one refusal.
+refused=$(grep -c 'refused$' "$TMP.needs" || true)
 
-# --- a need that moved without a card or a decision -----------------------------
-# The one silent change this can name: journey.md differs from HEAD, and neither a card nor a decision
-# names the need that moved. It never says which card should have owned it; that is judgement, and the
-# line it prints is a question for the owner, not a patch.
-if [ -f "$JOURNEY" ] && command -v git >/dev/null 2>&1 &&
-   git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1; then
-  # -C "$ROOT" scopes every git call to the folder, so the path is its basename, not the repo's.
-  rel="journey.md"
-  # An untracked journey.md is all-new, so no existing need moved and there is nothing to report.
-  if git -C "$ROOT" ls-files --error-unmatch -- "$rel" >/dev/null 2>&1; then
-    moved=$(git -C "$ROOT" diff --unified=0 HEAD -- "$rel" 2>/dev/null |
-      grep -E '^[+-]{1}### US-[0-9]+' | grep -oE 'US-[0-9]+' | sort -u | paste -sd'|' - || true)
-    if [ -n "$moved" ]; then
-      receipt=0
-      for card in "$ROOT"/../flow-trail/*/*/README.md; do
-        [ -f "$card" ] && grep -qsE "$moved" "$card" && { receipt=1; break; }
+# --- a need that moved or changed its promise without a receipt ---------------
+# Two silent changes: a need heading that moved, and a @then or @ship rewritten under an unchanged
+# heading. Neither is wrong; both are invisible in a diff a week later. The receipt is a card, a
+# decision, or the tag a commit message carries.
+promises() {
+  awk '/^### US-[0-9]+/ { id = $2; next }
+       id != "" && /^@then/ { print id " | " $0; next }
+       id != "" && /^@ship/ {
+         # The claim is the release; an anchor or a trailing clause is how it is cited.
+         line = $0; sub(/ :: .*/, "", line); sub(/ — .*/, "", line)
+         print id " | " line
+       }' "$1"
+}
+
+report_change() {
+  local ids="$1" rel="$2" what="$3" card f msg receipt id
+  receipt=0
+  for card in "$ROOT"/../flow-trail/*/*/README.md "$ROOT"/decisions/*.md; do
+    [ -f "$card" ] && grep -qsE "$ids" "$card" && { receipt=1; break; }
+  done
+  if [ "$receipt" -eq 0 ]; then
+    msg=$(git -C "$ROOT" log -1 --format=%B 2>/dev/null || true)
+    if [ -n "$msg" ]; then
+      for id in $(printf '%s' "$ids" | tr '|' ' '); do
+        printf '%s' "$msg" | grep -qE "\[need:(none|$id)\]" && { receipt=1; break; }
       done
-      if [ "$receipt" -eq 0 ]; then
-        for f in "$ROOT"/decisions/*.md; do
-          [ -f "$f" ] && grep -qsE "$moved" "$f" && { receipt=1; break; }
-        done
-      fi
-      if [ "$receipt" -eq 0 ]; then
-        warn "journey.md changed ($(printf '%s' "$moved" | tr '|' ' ')) with no card or decision naming it"
-      fi
     fi
   fi
-elif [ -f "$JOURNEY" ]; then
-  printf 'note    nogit — the silent-change rule needs a repository and a git binary\n'
+  [ "$receipt" -eq 1 ] && return 0
+  warn "$rel — $(printf '%s' "$ids" | tr '|' ' ') $what; no card, no decision and no [need:] tag says why"
+}
+
+if command -v git >/dev/null 2>&1 && git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1; then
+  for f in "${VOLUMES[@]}"; do
+    rel=$(basename "$f")
+    # An untracked volume is all-new, so no existing need moved and there is nothing to report.
+    git -C "$ROOT" ls-files --error-unmatch -- "$rel" >/dev/null 2>&1 || continue
+    # -C "$ROOT" scopes every git call to the folder, so the path is its basename, not the repo's.
+    base="HEAD"
+    if [ -z "$(git -C "$ROOT" status --porcelain -- "$rel" 2>/dev/null)" ]; then
+      git -C "$ROOT" rev-parse --verify -q "HEAD^" >/dev/null 2>&1 && base="HEAD^"
+    fi
+    # git diff --unified=0 HEAD is the pending half of this rule; HEAD^ is the commit that landed.
+    git -C "$ROOT" diff --unified=0 "$base" -- "$rel" > "$TMP.diff" 2>/dev/null || continue
+
+    # The ID space on both sides. A brand-new need is neither moved nor rewritten: adding one is the
+    # normal result of a pass, and it needs no receipt. Everything below is filtered by these two.
+    : > "$TMP.old.ids"
+    if git -C "$ROOT" cat-file -e "$base:./$rel" 2>/dev/null; then
+      git -C "$ROOT" show "$base:./$rel" > "$TMP.old" 2>/dev/null || true
+      grep -oE '^### US-[0-9]+' "$TMP.old" | grep -oE '[0-9]+' | sort -u > "$TMP.old.ids"
+    fi
+    grep -oE '^### US-[0-9]+' "$f" | grep -oE '[0-9]+' | sort -u > "$TMP.new.ids"
+
+    touched=$(grep -E '^[+-]{1}### US-[0-9]+' "$TMP.diff" | grep -oE 'US-[0-9]+' | sort -u || true)
+    moved=""
+    removed=""
+    for id in $(printf '%s\n' "$touched" | grep -oE '[0-9]+'); do
+      grep -qx "$id" "$TMP.old.ids" || continue
+      if grep -qx "$id" "$TMP.new.ids"; then moved="$moved US-$id"; else removed="$removed US-$id"; fi
+    done
+    [ -n "$moved" ] && report_change "$(printf '%s\n' $moved | paste -sd'|' -)" "$rel" "moved"
+    [ -n "$removed" ] && report_change "$(printf '%s\n' $removed | paste -sd'|' -)" "$rel" "is gone"
+
+    if [ -s "$TMP.old.ids" ]; then
+      promises "$TMP.old" > "$TMP.old.p"
+      promises "$f" > "$TMP.new.p"
+      rewritten=""
+      for id in $(diff "$TMP.old.p" "$TMP.new.p" 2>/dev/null | grep -E '^[<>]' |
+                    sed -E 's/^[<>] (US-[0-9]+).*/\1/' | sort -u); do
+        grep -qx "${id#US-}" "$TMP.old.ids" && grep -qx "${id#US-}" "$TMP.new.ids" &&
+          rewritten="$rewritten $id"
+      done
+      [ -n "$rewritten" ] &&
+        report_change "$(printf '%s\n' $rewritten | paste -sd'|' -)" "$rel" "changed a @then or a @ship"
+    fi
+  done
+else
+  [ -f "$JOURNEY" ] &&
+    printf 'note    nogit — the silent-change rule needs a repository and a git binary\n'
 fi
 
 # --- markers -----------------------------------------------------------------
 unknown=$(grep -oE '^@[a-z]+' "$JOURNEY" | sort -u |
-  grep -vE '^@(person|state|when|then|source|open|todo|refuse|ship|plan)$' | tr '\n' ' ' || true)
-[ -n "$unknown" ] && err "unknown marker(s): $unknown—the ten are in $RULES"
+  grep -vE '^@(person|state|when|then|source|open|ask|todo|refuse|reopen|ship|plan)$' |
+  tr '\n' ' ' || true)
+[ -n "$unknown" ] && err "unknown marker(s): $unknown—the markers are in $RULES"
+
+# @ask says who is blocking: a person decides, a command verifies. There is no third answer.
+bad_ask=$(grep -E '^@ask' "$JOURNEY" | grep -vcE '^@ask[[:space:]]+(decide|verify)[[:space:]]*$' || true)
+[ "${bad_ask:-0}" -gt 0 ] && err "$bad_ask @ask line(s) name neither decide nor verify"
+
+open=$(grep -c '^@open' "$JOURNEY" || true)
+asks=$(grep -c '^@ask' "$JOURNEY" || true)
+ask_decide=$(grep -cE '^@ask[[:space:]]+decide' "$JOURNEY" || true)
+ask_verify=$(grep -cE '^@ask[[:space:]]+verify' "$JOURNEY" || true)
+if [ "${open:-0}" -ne "${asks:-0}" ]; then
+  warn "$open open question(s) and $asks @ask line(s) — one @ask per @open, or the next review triages the wrong list"
+fi
+
+# --- an anchor a person can re-check -----------------------------------------
+# @ship names a release, a path and a string still in that file. The tag is matched for presence,
+# not for meaning: a string that survived a refactor says the claim still has somewhere to point.
+# A path is read from the project the folder sits in, not from wherever the reader is standing.
+PROJ=$(cd "$(dirname "$ROOT")" 2>/dev/null && pwd)
+PROJ=${PROJ:-.}
+awk '/^@ship/ { print NR "\t" $0 }' "$JOURNEY" > "$TMP.ship"
+pending=0
+unanchored=0
+while IFS=$'\t' read -r ln line; do
+  [ -n "$line" ] || continue
+  case "$line" in
+    *"::"*) ;;
+    *) unanchored=$((unanchored + 1)) ;;
+  esac
+done < "$TMP.ship"
+[ "$unanchored" -gt 0 ] &&
+  warn "$unanchored @ship line(s) name a release but no anchor — '@ship <release> :: <path> :: <string>'"
+
+awk -F'::' '/^@ship/ && NF >= 3 {
+  p = $2; s = $3
+  gsub(/^[ \t]+|[ \t]+$/, "", p); gsub(/^[ \t]+|[ \t]+$/, "", s)
+  if (s ~ /^\(anchor pending\)/) { print "pending\t" p; next }
+  print p "\t" s
+}' "$JOURNEY" > "$TMP.anchors"
+while IFS=$'\t' read -r path string; do
+  [ -n "$path" ] || continue
+  if [ "$path" = "pending" ]; then
+    pending=$((pending + 1))
+    continue
+  fi
+  if [ ! -f "$PROJ/$path" ]; then
+    warn "anchor points at $path, which does not exist in this project"
+    continue
+  fi
+  grep -qsF -- "$string" "$PROJ/$path" ||
+    warn "anchor '$string' is no longer in $path — repair it or move the @ship"
+done < "$TMP.anchors"
+
+# --- the summary at the top --------------------------------------------------
+# Recomputed by the session at the end of a pass, never hand-kept. The IDs are checked strictly,
+# because a summary naming a need that does not exist is a wrong answer read first.
+if [ "$total" -eq 0 ]; then
+  : # an empty record is the state rules/bootstrap.md exists for, and it has nothing to summarise
+elif ! grep -qs '^## At a glance' "$JOURNEY"; then
+  err "$JOURNEY has no '## At a glance' block at the top — a reader meets every need and no answer"
+else
+  awk '/^## At a glance/ { f = 1; next } /^## / { f = 0 } f' "$JOURNEY" > "$TMP.summary"
+  for id in $(grep -oE 'US-[0-9]+' "$TMP.summary" | sort -u || true); do
+    grep -qx "${id#US-}" "$TMP.ids" || err "the summary names $id, which is not a need in this folder"
+  done
+
+  shipped=$(grep -c '^@ship' "$JOURNEY" || true)
+  planned=$(grep -c '^@plan' "$JOURNEY" || true)
+  counts="shipped $shipped / planned $planned / unverified $unplaced / open $open"
+  grep -qsF -- "$counts" "$TMP.summary" ||
+    warn "the summary's counts are stale — it should read '$counts'"
+fi
 
 # --- the copy is the product --------------------------------------------------
+# Rule pages are a copy of templates/: a consumer's page that fell behind is a rule that silently
+# differs. Data is not checked — journey.md, decisions/ and Timeline.md are the project's own.
 if [ -d "$SKILL_DIR/templates" ]; then
-  for f in AGENTS.md journey.md rules/journey.md; do
-    t="$SKILL_DIR/templates/$f"
+  for t in "$SKILL_DIR"/templates/AGENTS.md "$SKILL_DIR"/templates/rules/*.md; do
+    [ -f "$t" ] || continue
+    f="${t#"$SKILL_DIR"/templates/}"
     c="$ROOT/$f"
-    [ -f "$t" ] && [ -f "$c" ] || continue
-    if [ "$f" = "journey.md" ]; then continue; fi
-    # One drift is the design: the install joins the pair by uncommenting the edge in AGENTS.md, so the
-    # template is read as if it were joined. Anything beyond those two comment characters still warns.
+    [ -f "$c" ] || continue
+    # One drift is the design: the install joins the pair by uncommenting the edge in AGENTS.md, so
+    # the template is read as if it were joined. Anything beyond those two comment characters warns.
     joined=0
     if [ "$f" = "AGENTS.md" ] && grep -qsE '^flow-trail@card\.close' "$c" &&
        ! grep -qsE '^flow-trail@card\.close' "$t"; then
@@ -146,17 +304,19 @@ if [ -d "$SKILL_DIR/templates" ]; then
 fi
 
 # --- what the record holds ----------------------------------------------------
-stories=$(grep -c '^### US-' "$JOURNEY" || true)
-open=$(grep -c '^@open' "$JOURNEY" || true)
+stories=$total
 sources=$(grep -c '^@source' "$JOURNEY" || true)
 todo=$(grep -c '^@todo' "$JOURNEY" || true)
-refused=$(grep -c '^@refuse' "$JOURNEY" || true)
-shipped=$(grep -c '^@ship' "$JOURNEY" || true)
-planned=$(grep -c '^@plan' "$JOURNEY" || true)
-decisions=$(find "$ROOT/decisions" -name '*.md' 2>/dev/null | wc -l | tr -d ' ')
+rows=$(grep -cE '^\| [0-9]{4}-[0-9]{2}-[0-9]{2} \|' "$ROOT/decisions/README.md" 2>/dev/null || true)
+rows=${rows:-0}
+if [ "${refused:-0}" -ne "$rows" ]; then
+  warn "$refused refused need(s) and $rows row(s) in decisions/README.md — the index drifted from the needs"
+fi
 
-printf '\n  needs %s · shipped %s · planned %s · open %s · sources %s · todo %s · refused %s · decisions %s\n' \
-  "$stories" "$shipped" "$planned" "$open" "$sources" "$todo" "$refused" "$decisions"
+printf '\n  needs %s · shipped %s · planned %s · unplaced %s · open %s (decide %s, verify %s)\n' \
+  "$stories" "${shipped:-0}" "${planned:-0}" "${unplaced:-0}" "${open:-0}" "${ask_decide:-0}" "${ask_verify:-0}"
+printf '  sources %s · todo %s · refused %s · decision rows %s · anchored %s, pending %s\n' \
+  "${sources:-0}" "${todo:-0}" "${refused:-0}" "$rows" "$(( ${shipped:-0} - unanchored ))" "$pending"
 printf '  %d error, %d warning\n' "$errors" "$warnings"
 
 [ "$errors" -eq 0 ]

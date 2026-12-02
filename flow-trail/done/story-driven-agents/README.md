@@ -18,7 +18,7 @@ and a `record` route exists for the next pass. Coverage is not claimed: one repo
 | Metric | Before | After | Command | Verify |
 | --- | --- | --- | --- | --- |
 | Needs recording 0.5.0 behavior | 0 of 7 shipped needs | 4 (`@ship 0.5.0`) | `grep -o '@ship [0-9.]*' walkthrough/journey.md \| sort \| uniq -c` | `test "$(grep -c '@ship 0.5.0' walkthrough/journey.md)" -ge 4` |
-| Recorded needs | 17, 0.5.0 unrecorded | 22 | `grep -c '^### US-' walkthrough/journey.md` | `test "$(grep -c '^### US-' walkthrough/journey.md)" -eq 22` |
+| Recorded needs | 17, 0.5.0 unrecorded | 22 at close; 41 today | `grep -c '^### US-' walkthrough/journey.md` | `test "$(grep -c '^### US-' walkthrough/journey.md)" -ge 22` |
 | Journey structural check | 0 error, 1 warning before the new needs were named | 0 error, 0 warning | `bash scripts/walkthrough-lint.sh walkthrough` | `bash scripts/walkthrough-lint.sh walkthrough \| grep -q '0 error, 0 warning'` |
 | Routes that can start a recording pass | 0 of 5 | 1 (`record`) | `grep -c 'record what this actually does today' walkthrough/AGENTS.md` | `test "$(grep -c 'record what this actually does today' walkthrough/AGENTS.md)" -eq 1` |
 | Install still idempotent | second run writes nothing | unchanged | `bash scripts/install.sh --dry-run .` | `bash scripts/install.sh --dry-run . \| grep -q 'already there'` |

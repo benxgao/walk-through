@@ -16,7 +16,7 @@ need is allowed to be two sentences and an open question.
 | Metric | Before | After | Command | Verify |
 | --- | --- | --- | --- | --- |
 | Runtime files in the repository | 20 under `packages/` and `tests/` | 0 | `git ls-files \| grep -E '\.(js\|mjs\|cjs)$' \| wc -l` | `test "$(git ls-files \| grep -E '\.(js\|mjs\|cjs)$' \| wc -l \| tr -d ' ')" -eq 0` |
-| Template files a project receives | 7 in a copied folder | 3 | `find templates -type f \| wc -l` | `test "$(find templates -type f \| wc -l \| tr -d ' ')" -eq 3` |
+| Template files a project receives | 7 in a copied folder | 3 at 0.4.0; 8 today, every one Markdown | `find templates -type f \| wc -l` | `test "$(find templates -type f \| wc -l \| tr -d ' ')" -le 8` |
 | Installer language | an npm package | 3 `bash` scripts at 0.4.0; 4 today | `git ls-files scripts \| wc -l` | `test "$(git ls-files scripts \| grep -c '\.sh$')" -ge 3` |
 | Recorded needs | 7, every one numeric | 8 at 0.4.0, one a qualitative outcome; 22 today | `grep -c '^### US-' walkthrough/journey.md` | `test "$(grep -c '^### US-' walkthrough/journey.md)" -ge 8` |
 | Checks | a Node suite of 6 scenarios | one `bash` script | `bash scripts/walkthrough-lint.sh walkthrough \| tail -1` | `bash scripts/walkthrough-lint.sh walkthrough >/dev/null` |
@@ -26,6 +26,12 @@ need is allowed to be two sentences and an open question.
 The 0.1.0 and 0.2.0 numbers — 7 stories, 6 collected scenarios, one red, 88 packages — are receipts
 now; `findings.md` § Receipts has them with the commands that produced them.
 
+The three became eight on 2026-12-03 (`done/walkthrough-ux`): one rule page that four files disagreed
+about became the format, a write-time page, a read-back page and a first-pass page, plus a generated
+`Timeline.md` and a one-row `decisions/README.md`. The budget row is a bound rather than an equality
+because a count of pages is not the thing that makes an install expensive — a runtime would be, and
+there is still none.
+
 ## Contract
 
 What holds now the runtime is gone. A contract nobody can violate is decoration, so five lines only.
@@ -33,7 +39,7 @@ What holds now the runtime is gone. A contract nobody can violate is decoration,
 1. **The record is Markdown and nothing runs.** The only non-Markdown files are `scripts/*.sh` and
    `.claude-plugin/plugin.json`, a manifest: `git ls-files | grep -vE '\.(md|sh)$|plugin.json|LICENSE'` is empty.
 2. **One copy of every template.** `scripts/walkthrough-lint.sh walkthrough` reports `0 warning`; a warning names the file that drifted.
-3. **An install writes only the record.** `scripts/install.sh --dry-run .` lists links, one pointer and four files, and no manifest; a second real run reports `(already there)` for every one.
+3. **An install writes only the record.** `scripts/install.sh --dry-run .` lists links, one pointer and the pages under `templates/`, and no manifest; a second real run reports `(already there)` for every one.
 4. **A need may be incomplete.** `templates/rules/journey.md` rules 2 and 3; `grep -c '^@open' walkthrough/journey.md` is 1 and nothing rejects it.
 5. **IDs are assigned once.** `scripts/walkthrough-lint.sh` fails on a duplicate or out-of-order ID; deleting a need leaves a gap.
 

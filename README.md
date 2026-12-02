@@ -6,31 +6,59 @@ Every new conversation with your agent starts by guessing again: what this produ
 for, what was decided, and what nobody has answered. The guess is plausible, confident and different
 each time. `walkthrough/journey.md` is the file that ends the guessing.
 
-It is one Markdown file. It holds what the product actually does today, what you want it to do, and the
-questions you have not answered yet — in your words, in the order a person meets them. Your agent writes
+It is one Markdown file in your repository: what the product does today, what you want it to do, and
+the questions nobody has answered — in your words, in the order a person meets them. Your agent writes
 it while you work. The next session reads it instead of asking you to start over.
+
+Since 0.8.0 the record also answers the four questions a reader asks in the first thirty seconds: where
+the product stands, which question is waiting on **you**, whether a feature is really there, and how
+old the record is. Each has one place in the file and one way for the check to verify it.
+
+## The first minute
+
+Someone opening the record after a week is not reading it, they are checking it. So it answers first.
+
+```markdown
+## At a glance
+
+Ben — someone with a product idea, a coding agent, and no requirement anyone can read.
+shipped 29 / planned 2 / unverified 10 / open 19
+Next: US-11 (what an agent may do alone), US-36 (does anyone read a warning), US-39 (how old the record is)
+```
+
+Who it is for, how much of it exists, and the three questions to settle next — four lines above forty
+needs. The counts are recomputed at the end of every pass and the check says when they have gone stale.
+The heading and the four count words are English keywords: the check matches them literally.
+
+Above that block, the frontmatter carries one more line:
+
+```yaml
+cursor: 2026-12-03 · 0.8.0 · b12b7c1
+```
+
+The date, the release and the commit the record was last reconciled against — so "how out of date is
+this?" is a diff, not a feeling.
 
 ## The problem, in one file
 
-You describe a product for ten minutes and still cannot answer the next question. That answer lives in
-a conversation that ended. So the next session re-derives it, and the answer comes back different.
-
-Write it down once and the conversation changes shape:
+You describe the product for ten minutes and still cannot answer the next question — because that answer
+lives in a conversation that ended. Write it down once and the conversation changes shape:
 
 | Without a record | With `journey.md` |
 | --- | --- |
 | "What are we building again?" | the agent opens `AGENTS.md`, finds the journey, reads it |
-| A decision is re-argued every session | it is a line in `decisions/` with the reason it was made |
+| A decision is re-argued every session | one dated row in `decisions/`, with the condition that would bring it back |
 | A vague worry becomes a fake number | "the first page should not feel overwhelming" stays the outcome |
-| Nobody knows if a feature shipped | `@ship 0.6.0` beside the need; `## Roadmap` names the rest |
-| A re-design erases the old one | a refused need keeps its number and its reason |
+| Nobody knows if a feature shipped | `@ship 0.8.0 :: path :: a string still in that file` — the claim has somewhere to point |
+| You cannot tell which questions need you | `@ask` names who blocks each one: `decide` for you, `verify` for a command |
+| A re-design erases the old one | a refused need keeps its number, its reason and its reopen condition |
 
 ## Two jobs, one file
 
 **Record what exists.** Say "record what this actually does" and the agent inspects the code, the
 scripts, the changelog and the releases, and writes one need per thing a person can do — each with where
-it came from and the release it landed in. A behaviour the code has but nobody has run does not get to
-say `@ship`; it stays `@open` or `@todo`.
+it came from, the release it landed in, and a string a later session can check. A behaviour the code
+has but nobody has run does not get to say `@ship`; it stays `@open` or `@todo`.
 
 **Work out what should exist.** Say "help me work out what this should do" and the agent asks one
 question at a time — who it is for, what they do today, what should happen next — and writes the answer
@@ -58,40 +86,33 @@ git clone https://github.com/benxgao/walk-through ~/.walkthrough
 bash ~/.walkthrough/scripts/install.sh .
 ```
 
-**Or copy four files** and skip the script entirely — `AGENTS.md`, `journey.md`, `rules/journey.md`,
-plus one paragraph in your `AGENTS.md`. Exact commands, upgrade and uninstall are in
-[`docs/install.md`](docs/install.md).
+**Or copy the pages** and skip the script entirely — every file under `templates/`, plus one paragraph
+in your `AGENTS.md`. Exact commands, upgrade and uninstall are in [`docs/install.md`](docs/install.md).
 
-Either path writes the same three Markdown files, adds one section to `AGENTS.md` and ignores one
-folder. It needs no npm, no Node, no Python, no test framework, and it never chooses your stack:
+All three write the same folder, add one section to `AGENTS.md` and ignore one folder. It needs no npm,
+no Node, no Python, no test framework, and it never chooses your stack:
 
 ```
 walkthrough/
-  AGENTS.md          the rule a session reads before it writes
+  AGENTS.md          the start-up page: which rule page to read, and when
   journey.md         the product, one person, in order
-  rules/journey.md   the format: ten markers, seven rules
-  decisions/         what was turned down, and why
+  Timeline.md        what is built, generated by asking for the roadmap
+  rules/             journey.md   — the format, and what a marker means
+                     writing.md   — the page read while writing a need
+                     checking.md  — the page read when the record is doubted
+                     bootstrap.md — three questions for a record with no needs yet
+  decisions/         what was turned down, one row each
 ```
 
-Run the same paste again to upgrade. Your needs are never touched — the installer only writes a file
-that is missing — and the lint tells you when your rule files are older than the release you are on.
+`AGENTS.md` is a start-up page, not a rule file: a session reads it, learns which page to open for the
+job in front of it, and reads only that page. 0.8.0 split the rules into separate pages for exactly
+this reason — the old single page restated its own counts in four places and disagreed with itself.
 
-## Use it
+Run the same paste again to upgrade. The installer writes only a file that is missing, so your needs
+and your wording are never touched, and the check tells you when a rule page is older than the release
+you are on.
 
-Say what you want in your own words. The agent writes `journey.md`; you correct it.
-
-| You say | What comes back |
-| --- | --- |
-| "record what this actually does" | needs for the functions the product has today, each with a source and the release it landed in |
-| "catch the record up" | the same pass over what changed since the record was last written |
-| "help me work out what this should do" | one question at a time: who it is for, what they do today, what should happen next |
-| "add US-9: after a failed upload, they can retry without re-entering the file" | the need, where it came from, and the question nobody has answered |
-| "we are not doing notifications" | a row in `decisions/` and `@refuse` on the need, with the reason |
-| "what is still unclear?" | every `@open` and `@todo`, named back to you — nothing invented |
-| "why is US-4 there?" | the need, its source, and the decision behind it, in three lines |
-| "what is built and what is next?" | three lists by need ID: shipped, planned, turned down |
-
-### What one need looks like
+## What one need looks like
 
 ```markdown
 ## 1 · Opening a conversation with nothing to say
@@ -108,72 +129,86 @@ They freeze at an empty box. A prompt that says "type something" is not an answe
 @then three topics are already there to click
 @then the first page does not feel like an empty form
 @open whether three is the right number, or just the easiest one to show
+@ask decide
+@ship 0.8.0 :: walkthrough/rules/journey.md :: A need may be incomplete
 ```
 
-Four things to notice. The moment comes first, so a reader meets the person before the feature. An
+Five things to notice. The moment comes first, so a reader meets the person before the feature. An
 outcome in words (`does not feel like an empty form`) sits beside a countable one and neither is dressed
 up as the other. `@source` says where the need came from, so it can be argued with rather than
-re-litigated. And `@open` keeps the unanswered question instead of inventing an answer.
+re-litigated. `@open` keeps the unanswered question instead of inventing an answer, and `@ask` says
+whether it blocks a person or a command. `@ship` names a release **and** a string still in the file —
+so "this exists" is a claim the next session can check, not one it has to believe.
+
+## Use it
+
+Say what you want in your own words. The agent writes `journey.md`; you correct it.
+
+| You say | What comes back |
+| --- | --- |
+| "record what this actually does" | needs for today's functions, each with a source, a release and an anchor |
+| "catch the record up" | the same pass over what changed since `cursor:` last moved |
+| "help me work out what this should do" | one question at a time: who it is for, what they do today, what happens next |
+| "add US-9: after a failed upload, they can retry without re-entering the file" | the need, its source, and the question nobody has answered |
+| "we are not doing notifications" | `@refuse <reason>`, `@reopen <condition>` under it, and one row in `decisions/README.md` |
+| "what is still unclear?" | the open questions split by `@ask`: what waits on you, what a command can settle |
+| "why is US-4 there?" | the need, its source, and the decision behind it, in three lines |
+| "what is built and what is next?" | three lists by need ID, and `Timeline.md` rewritten as one table you can send on |
 
 ### A session, start to finish
 
 1. **Ask.** "Help me work out what this should do." The agent asks who it is for and what they do today.
-2. **Answer in sentences.** "It is for someone opening a chat app with nothing to say; today they stare
-   at an empty box and close it."
-3. **Watch it land.** The agent writes the moment and the need in your wording, and marks what is still
-   undecided.
-4. **Correct.** "Three topics was a guess — ask me later." It becomes `@open` instead of a fake number.
+2. **Answer in sentences.** "For someone opening a chat app with nothing to say; today they stare at an
+   empty box and close it."
+3. **Watch it land.** Your wording becomes the moment and the need; what is undecided is marked.
+4. **Correct.** "Three topics was a guess — ask me later." It becomes `@open` with `@ask decide`, not a
+   fake number.
 5. **Stop when you are tired.** The record is useful unfinished; the next session starts from it.
 
-### Later, when the product has shipped
+Later, when the product has shipped, the same pass runs backwards: "record what this actually does"
+reads the repository rather than your memory, and keeps `@open` on anything nobody has run.
 
-1. **Ask.** "Record what this actually does." The agent reads the repository, not your memory.
-2. **Get needs, not a file list.** "US-23 · Wants to upgrade a copy without deleting anything —
-   `@source scripts/bootstrap.sh`, `@ship 0.5.0`." A function, its evidence, its release.
-3. **See what it could not confirm.** A behaviour nobody has run keeps `@open` or `@todo`, so the record
-   never claims more than it knows.
-4. **Keep going.** The next pass starts from what changed, not from the beginning.
+A record that outgrows one file splits: `journey-2.md` is read as the same ID space, so a need keeps its
+number wherever it lives.
 
 ## What a machine reads
 
-Prose is for the reader and is never parsed. Ten markers are the part a later session reads.
+Prose is for the reader and is never parsed. The markers are the part a later session reads — a small
+set of lines, each meaning one thing, listed once in
+[`templates/rules/journey.md`](templates/rules/journey.md) § Markers. Nothing here repeats that table:
+a second copy is how two files start disagreeing.
 
-| Marker | Where | Means |
-| --- | --- | --- |
-| `## N · <moment>` | journey | one moment in the person's pass, in order |
-| `### US-<n> · <need>` | need | one need; the ID is fixed for life |
-| `@person` | once per step, or on a need | whose need it is; recorded, never compiled |
-| `@state` | once per step | what is already true when the moment starts; optional |
-| `@when` | inside a need | what the person does; optional while the need is still forming |
-| `@then` | inside a need | an expected outcome, in words; optional, and not necessarily a number |
-| `@source` | inside a need | where this came from — a conversation, a document, an observation |
-| `@open` | inside a need | what is still undecided, in the words it was asked in |
+Two are worth knowing before you install, because they decide whether the record can be trusted later:
+`@open` carries an `@ask`, and `@ship` carries an anchor. The rules are in
+[`templates/rules/journey.md`](templates/rules/journey.md), what may be written where in
+[`templates/rules/writing.md`](templates/rules/writing.md). The two that matter most: a need may be
+incomplete, and `@then` is words, not necessarily a measurement.
 
-Two more are status rather than content: `@todo <reason>` for behaviour nobody has pinned down yet, and
-`@refuse <reason>` for a need decided against. Both stay in the file with their reason.
-
-The last two answer what is built and what is next, without a second document: `@ship <version>` on a
-need that ships today, `@plan <phase>` on one that does not yet, and a `## Roadmap` section at the end
-of the journey that names both lists by need ID.
-
-The seven rules are in [`templates/rules/journey.md`](templates/rules/journey.md). The two that matter
-most: a need may be incomplete, and `@then` is words, not necessarily a measurement. And writing the
-record is unobserved work — a session infers from the work in front of it, and asks only when a wrong
-entry could not be undone by a later diff.
+First pass, with the gaps left in? [`docs/example-journey.md`](docs/example-journey.md) is a real one,
+written badly on purpose.
 
 ## Check it
 
 ```bash
 bash ~/.walkthrough/scripts/walkthrough-lint.sh walkthrough
-#   needs 26 · shipped 14 · planned 2 · open 16 · sources 25 · todo 7 · refused 1 · decisions 5
+#   needs 41 · shipped 29 · planned 2 · unplaced 10 · open 19 (decide 13, verify 6)
+#   sources 47 · todo 7 · refused 1 · decision rows 1 · anchored 29, pending 0
 #   0 error, 0 warning
 ```
 
-It reports duplicate numbers, numbers out of order, a need with no status and no content, an unknown
-marker, a copy that drifted from the templates — naming the release a copy fell behind — and, the one
-rule that watches the work rather than the file, a `journey.md` edited in a commit that neither a card
-nor `decisions/` mentions. It reads; it never rewrites, and a repo without git skips that last rule
-instead of guessing.
+It reads; it never rewrites, and a repo without git skips the last rule instead of guessing. What it
+catches, in the order it costs you:
+
+- **A promise that quietly changed** — a `@then` or a `@ship` rewritten under an unchanged heading, in a
+  commit that no card, no decision and no `[need:US-7]` explains.
+- **An anchor that stopped being true** — the string an `@ship` names is gone from the file it points
+  at, so the claim needs repair or the line needs moving.
+- **A summary that drifted** — the four counts at the top no longer match the needs below them.
+- **A question nobody owns** — an `@open` with no `@ask`, a refusal `decisions/` does not carry.
+- **A copy that fell behind** — a rule page older than the release it came from, named by that release.
+
+What each line means, and the three `grep`s that answer a question without an agent, are in
+[`templates/rules/checking.md`](templates/rules/checking.md).
 
 ## What it will not do
 
@@ -181,7 +216,7 @@ instead of guessing.
   if you use it, whatever you already read if you do not. This folder answers what the product is for.
 - **No invented precision.** A count is welcome when you actually gave one. A number invented to make a
   sentence look checkable is the defect, not the fix.
-- **No runtime.** No npm, no Node, no Python, no runner. Four `bash` scripts, everything else Markdown.
+- **No runtime.** No npm, no Node, no Python, no runner. A few `bash` scripts, everything else Markdown.
 - **No silent loss.** Every need keeps a visible status: draft, `@todo` or `@refuse`. A need that
   quietly disappears between sessions is the failure this folder exists to prevent.
 - **No claim of complete coverage.** A pass records what was inspected and says what it did not reach;
@@ -204,14 +239,15 @@ instead of guessing.
 
 | Path | Holds | Read it when |
 | --- | --- | --- |
-| [`SKILL.md`](SKILL.md) | the seven verbs: install, record, discover, review, answer, decide, roadmap | you are the agent |
+| [`SKILL.md`](SKILL.md) | the routes: install, record, discover, review, answer, decide, roadmap | you are the agent |
 | [`docs/install.md`](docs/install.md) | three ways in, upgrade, uninstall, the handshake | you are installing |
-| [`templates/`](templates/) | the four files a project receives — the only copy | you change what lands |
+| [`templates/`](templates/) | the pages a project receives — the only copy | you change what lands |
 | [`scripts/install.sh`](scripts/install.sh) | link, pointer, ignore, copy, seek — idempotent | install by hand |
 | [`scripts/bootstrap.sh`](scripts/bootstrap.sh) | the paste: newest tag, checkout, install | install from a chat |
 | [`scripts/seek-walkthrough.sh`](scripts/seek-walkthrough.sh) | flow-trail's side of the handshake | you installed flow-trail second |
-| [`scripts/walkthrough-lint.sh`](scripts/walkthrough-lint.sh) | structure, drift, silent changes | you want the numbers |
+| [`scripts/walkthrough-lint.sh`](scripts/walkthrough-lint.sh) | structure, anchors, drift, silent changes | you want the numbers |
 | [`walkthrough/`](walkthrough/) | this product's own record, with its open questions | you want an example |
+| [`docs/example-journey.md`](docs/example-journey.md) | a first pass, kept unfinished on purpose | you are writing your first need |
 | [`flow-trail/`](flow-trail/) | the board: what shipped, what is parked | you are resuming work |
 | [`sddio_docs/`](sddio_docs/) | why the folder is separate, and why it lives here | you question the shape |
 
