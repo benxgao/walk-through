@@ -113,14 +113,35 @@ if [ -d "$SKILL_DIR/templates" ]; then
     if [ "$f" = "journey.md" ]; then continue; fi
     # One drift is the design: the install joins the pair by uncommenting the edge in AGENTS.md, so the
     # template is read as if it were joined. Anything beyond those two comment characters still warns.
+    joined=0
     if [ "$f" = "AGENTS.md" ] && grep -qsE '^flow-trail@card\.close' "$c" &&
-       ! grep -qsE '^flow-trail@card\.close' "$t" &&
-       diff -q <(sed -e 's/^<!-- flow-trail@card\.close/flow-trail@card.close/' \
+       ! grep -qsE '^flow-trail@card\.close' "$t"; then
+      joined=1
+      diff -q <(sed -e 's/^<!-- flow-trail@card\.close/flow-trail@card.close/' \
                     -e 's/^change, or did it change none? A `none` belongs in `decisions\/`\. -->$/change, or did it change none? A `none` belongs in `decisions\/`./' "$t") \
-                "$c" >/dev/null 2>&1; then
-      continue
+                "$c" >/dev/null 2>&1 && continue
     fi
-    cmp -s "$t" "$c" || warn "$ROOT/$f differs from templates/$f; a consumer's copy is drifting"
+    cmp -s "$t" "$c" && continue
+    # Matched by byte, not by mtime: `cp` stamps the copy with the time it was copied, so a stale copy
+    # looks new. If the copy's bytes are a shipped template's bytes and the template has moved on since
+    # that release, the copy fell behind and says which one (journey US-26).
+    newer=""
+    if git -C "$SKILL_DIR" rev-parse --git-dir >/dev/null 2>&1; then
+      seen=$(git -C "$SKILL_DIR" hash-object "$c" 2>/dev/null || true)
+      for tag in $(git -C "$SKILL_DIR" tag --sort=-creatordate 2>/dev/null); do
+        base=$(git -C "$SKILL_DIR" rev-parse "${tag}:templates/$f" 2>/dev/null || true)
+        [ "$base" = "$seen" ] || continue
+        if ! git -C "$SKILL_DIR" diff --quiet "$tag" HEAD -- "templates/$f" 2>/dev/null; then
+          newer="; it is the $tag text and templates/$f has changed since"
+        fi
+        break
+      done
+    fi
+    if [ "$joined" -eq 1 ]; then
+      warn "$ROOT/$f differs from templates/$f beyond the joined edge$newer"
+    else
+      warn "$ROOT/$f differs from templates/$f; a consumer's copy is drifting$newer"
+    fi
   done
 fi
 

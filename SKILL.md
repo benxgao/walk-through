@@ -1,12 +1,13 @@
 ---
 name: walkthrough
-description: Use when someone wants a product's functions written down, or is working out what it should do before it is built — "record what this actually does", "catch the record up", "what does this do today", "help me work out what this should do", "install walkthrough here", "add a need", "what is still unclear", "why is this here", "what is built and what is next", "we are not doing that". Records current and desired needs from the product itself and from the work already happening, without interviewing anyone. Operates on walkthrough/ in the current repository. Needs no runner, package manager or test framework.
+description: Use when someone wants their product written down — what it does today, what it should do, and what nobody has decided yet — or is working out what to build before building it — "record what this actually does", "catch the record up", "what does this do today", "help me work out what this should do", "install walkthrough here", "add a need", "what is still unclear", "why is this here", "what is built and what is next", "we are not doing that". Records current and desired needs from the product itself and from the work already happening, without interviewing anyone. Operates on walkthrough/ in the current repository. Needs no runner, package manager or test framework.
 ---
 
 # walkthrough
 
-Requirements discovery and inventory for agents. Seven verbs, none of them a command. Read
-`walkthrough/AGENTS.md` in the project before you write; none of these restates a rule found there.
+A product written down while it is still an idea, and kept honest after it ships. Seven verbs, none
+of them a command. Read `walkthrough/AGENTS.md` in the project before you write; none of these
+restates a rule found there.
 
 ## install
 
@@ -105,6 +106,7 @@ with the three lists, need ID and one clause each. Never restate an outcome; poi
 ## Checking the record
 
 `scripts/walkthrough-lint.sh [walkthrough]` reports duplicate IDs, needs that fell out of order, needs
-with no status and no content, and a copy that drifted from `templates/`. One drift is allowed and
-expected: a copy the install has joined to a board carries the uncommented edge. It is a report, not a
-gate, and it is optional. Never rewrite a need to make it pass.
+with no status and no content, and a copy that drifted from `templates/`. When a copy's text is exactly
+a release's template and the template has changed since, the warning names that release. One drift is
+allowed and expected: a copy the install has joined to a board carries the uncommented edge. It is a
+report, not a gate, and it is optional. Never rewrite a need to make it pass.

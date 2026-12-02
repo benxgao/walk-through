@@ -56,6 +56,9 @@ if [ -z "${REF:-}" ]; then
   REF="main"
   printf '  note     no release tag found; following main\n'
 fi
+# The plan says which release it will install; printing it only in the non-dry path leaves the person
+# who asked "show me the plan" with no version to check.
+[ "$DRY" -eq 1 ] && printf '  release  %s\n' "$REF"
 
 if [ "$DRY" -eq 1 ]; then
   printf '  plan     clone %s at %s into %s, then run its scripts/install.sh in %s\n' "$URL" "$REF" "$DEST" "$ROOT"

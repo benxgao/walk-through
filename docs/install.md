@@ -111,6 +111,18 @@ and keep `compact` in the matcher so a long session does not forget after the co
 The same paste. It reads the newest tag, moves `~/.walkthrough` to it, and leaves your `walkthrough/`
 alone — your needs are yours, and the installer only writes a file that is missing.
 
+What does move is the skill and the two rule files' templates, and that is where a copy can fall behind:
+a `walkthrough/AGENTS.md` or `rules/journey.md` copied from an older release keeps the older admission
+test until someone replaces it. Run the lint and it says so, naming the release your copy holds:
+
+```text
+warning walkthrough/rules/journey.md differs from templates/rules/journey.md; a consumer's copy is
+drifting; it is the v0.5.0 text and templates/rules/journey.md has changed since
+```
+
+Replace `walkthrough/AGENTS.md` and `walkthrough/rules/journey.md` from `~/.walkthrough/templates/`.
+The needs in `journey.md` are never touched.
+
 A harness link that points at another checkout is left alone with a note. Replace it deliberately:
 
 ```bash

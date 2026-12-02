@@ -5,6 +5,49 @@ where a rule change is a `MAJOR` for every consumer copy already in the wild.
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-02
+
+The front page now says what the product is for: a product written down while it is still an idea,
+and kept honest after it ships. Nothing in `templates/` moved, so a consumer copy needs no action —
+upgrade only if you want the drift warning and the new README.
+
+### Changed
+
+- **`README.md` rewritten around the two jobs** — recording what exists and working out what should
+  exist — instead of around the file layout. It opens with the problem (every session re-derives the
+  product), shows a before/after table, and walks two sessions: one before anything is built, one after
+  the first release. Two sections are new: `## The problem, in one file` and `## Where it fits`
+  (`AGENTS.md`, flow-trail, sddio). The stale `needs 22` sample and a duplicated sentence in the marker
+  paragraph were fixed.
+- `docs/install.md` § Upgrade now says what an upgrade does **not** move: a `walkthrough/AGENTS.md` or
+  `rules/journey.md` copied from an older release keeps the older admission test, and shows the warning
+  the lint prints for it.
+
+### Added
+
+- **`walkthrough-lint.sh` names the release a copy fell behind.** If a copy's bytes equal a published
+  template's bytes and the template has changed since, the warning reads `it is the v0.5.0 text and
+  templates/rules/journey.md has changed since`. Matched by blob, not mtime, because `cp` stamps a stale
+  copy with the time it was copied.
+- `bootstrap.sh --dry-run` prints `release  vX.Y.Z` first, so the plan names the version it would install.
+- `sddio_docs/adr/adr_300.md` — supersedes ADR-001 and ADR-002, which still described `specs/`, `tech.md`
+  and the compiled suite deleted in 0.4.0.
+- `walkthrough/decisions/2026-12-02-three-needs-recorded-and-none-invented-away.md` — the reason US-23
+  to US-26 exist, in the form the silent-change rule reads.
+- `walkthrough/journey.md` § 10 and § 11 — US-23 to US-26, recorded from the install rather than from a
+  conversation: upgrading a copy, the pointer a session finds, a need that moved being named, and a copy
+  that fell behind.
+
+### Fixed
+
+- This repository's own `walkthrough/AGENTS.md` and `walkthrough/rules/journey.md` were the 0.5.0 text
+  while the release was 0.6.0, and the drift check could not see it. Both now come from `templates/`,
+  with the joined edge restored the way `install.sh` restores it.
+- The README's lint sample said `needs 22 · shipped 12` with a second copy of the last rule sentence;
+  it now matches what `walkthrough-lint.sh` prints for this folder.
+- `README.md` said an install writes "three Markdown files" and, four lines above, "copy four files".
+  One of the four is `decisions/`, a folder the install creates empty.
+
 ## [0.6.0] — 2026-11-30
 
 The record can now be filled from the product itself, not only from a conversation. A seventh verb,

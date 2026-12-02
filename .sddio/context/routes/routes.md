@@ -24,3 +24,4 @@ Work in progress is not routed here. sddio stores knowledge, not plans; a rollou
 - `SPEC-*` → `spec/`
 - `ADR-*` → `adr/`
 - `DISC-*` → `discussions/`
+- One entry per file: `ADR-003` is `adr/adr_300.md`, `DISC-001` is `discussions/discussions_100.md`

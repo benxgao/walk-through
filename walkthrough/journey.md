@@ -213,9 +213,12 @@ They want one useful record, not a claim that every possible feature has been fo
 @when a person or agent examines a product and its available evidence
 @then the record describes as much of its current user-facing behavior as can be established
 @then each current function can be traced to a source or observation
+@when a person or agent examines a product and its available evidence
+@then the record describes as much of its current user-facing behavior as can be established
+@then each current function can be traced to a source or observation
 @open How should the record show a function whose code exists but whose availability or behavior cannot yet be confirmed?
-@plan the first product-function recorder milestone
-@todo recording an existing product's functions has not been demonstrated end to end
+@ship 0.6.0 — the `record` route; this repository's own passes are § 6, § 9 and § 10 of this file
+@open whether one pass over one repository is enough, and whether a consumer's product has been recorded at all
 
 ### US-15 · Wants future functions recorded alongside current ones
 
@@ -240,7 +243,9 @@ They want one useful record, not a claim that every possible feature has been fo
 @when a current function changes or the owner adds information about a future function
 @then the relevant record can be updated without losing its context or confusing future plans with current behavior
 @open How should changes be detected and reviewed without claiming the record is automatically complete?
-@plan the first product-function recorder milestone
+@ship 0.6.0 — the lint warns when a need moved in a commit nothing names, and the § 10 pass
+@open A warning is not a review: whether anyone reads one, or repairs the record it points at, is untested
+@open Nothing dates a decision here: a `decisions/` row is still true when the code it describes is deleted
 
 ## 9 · What the product already does
 
@@ -311,11 +316,92 @@ need keeps its number so the gap stays visible.
 @then a row is added to `decisions/` and the need becomes `@refuse` with its reason in place
 @ship 0.4.0
 
+## 10 · Taking the install that is already there
+
+A copy installed three releases ago should come up to the newest one without anyone deleting a folder.
+The second install should also be able to see the first: a project that already holds a board, or a
+record, gets the pair rather than two neighbours and a note.
+
+What this pass inspected: `scripts/bootstrap.sh`, `scripts/install.sh`, `scripts/walkthrough-lint.sh`,
+`CHANGELOG.md` and a dry run of the install in this repository. What it did not: a real bootstrap
+against a remote, a second consumer's copy, and any git tree where the silent-change rule could fire.
+
+@state walkthrough is installed at an older release, or a second install arrives in a project that
+already holds a board or a record
+
+### US-23 · Wants to upgrade a copy without deleting anything
+
+The newest release is found by asking the remote, not by typing a version, and the version printed at
+the end is read back from the checkout that answered — not from the downloader. Nothing in the upgrade
+touches a need the person already wrote.
+
+@source 2026-12-02 — `scripts/bootstrap.sh` :: `newest_ref()`, `version_at()`
+@source 2026-12-02 — `scripts/install.sh` :: `put()`
+
+@when runs the bootstrap again in a project that already has a record
+@then the newest release tag is detected, and `~/.walkthrough` moves to it
+@then the skills are relinked, the pointer is found already there, and every existing need is kept
+@then a `--dry-run` prints the release it would move to and writes nothing
+
+### US-24 · Wants the agent to find the record without being told where it is
+
+A person installs once and keeps working. The next session in that project opens `AGENTS.md`, finds one
+line naming `walkthrough/journey.md`, and starts from the record instead of from the conversation that
+ended.
+
+@source 2026-12-02 — `scripts/install.sh` :: `link_skill()`, `add_pointer()`
+@source 2026-12-02 — a dry run in this repository: seven harness folders kept, one pointer already there
+
+@when a new session opens the project
+@then each harness folder on the machine holds a link to the skill
+@then `AGENTS.md` names the journey exactly once, and a second install adds no second line
+
+### US-25 · Wants a need that moved without a reason to be named
+
+A commit that edits a need and names neither a card nor a decision leaves nothing to read afterwards.
+The check prints the IDs that moved and exits zero: it names the change, it does not block it.
+
+@source 2026-12-02 — `scripts/walkthrough-lint.sh` :: the silent-change rule
+@source 2026-12-02 — a dry run in this repository, which is clean, so the warning was not seen firing
+
+@when a need heading changes in a commit that no card and no decision names
+@then the check prints the needs that moved, with the commit's own diff as the evidence
+@then a tree without git prints `nogit` and exits zero instead of guessing
+@open whether anyone reads the warning; no session has been observed repairing a record because of it
+@todo the rule has not been seen firing on a real commit
+
+## 11 · Running a copy that fell behind
+
+Two copies of the same folder now disagree, and nothing said so: the rule a session reads in this
+repository is one release behind the rule a new project receives.
+
+@state the record is installed in a project that has not upgraded
+
+### US-26 · Wants a record written under an older copy to be told it is behind
+
+The admission test changed in 0.6.0, and a copy that keeps the old one silently skips the behaviours it
+could most easily verify. The check already knows how to report a copy that drifted from `templates/`.
+Nobody has run it on a copy that receives updates.
+
+@source 2026-12-02 — `scripts/walkthrough-lint.sh` :: the drift rule, a `cmp` against `templates/`
+@source 2026-12-02 — `walkthrough/rules/journey.md` in this repository carried the 0.5.0 text until
+this pass copied `templates/` over it; nothing had reported the difference
+@source 2026-12-02 — `.claude-plugin/plugin.json` → `0.6.0`; `flow-trail/usage.md` → last row 2026-11-30
+
+@when compares a record installed at an older release with the one that ships now
+@then a rule that changed since the copy's install is named, with the release that changed it
+@then the needs the person wrote are left alone
+@open how a copy learns which release it installed; no file in `walkthrough/` records one
+@open the check cannot see the difference: it reports a difference in bytes, not a difference in a rule, and here it reports none
+
 ## Roadmap
 
 Need IDs only: the behaviour and its reason are written beside the need.
 
 - **Shipped** — US-1, US-2, US-3, US-4, US-5, US-6, US-8: all of it in 0.4.0. US-22: the decide
-  route, in 0.4.0. US-18, US-19, US-20, US-21: recorded 2026-11-30 from the 0.5.0 release.
-- **Planned** — US-14, US-15, US-16, US-17: first product-function recorder milestone.
+  route, in 0.4.0. US-18, US-19, US-20, US-21: recorded 2026-11-30 from the 0.5.0 release. US-14:
+  the `record` route. US-23, US-24, US-25: the install and its checks. US-17: the warning it asks
+  for, not the review — a warning nobody reads is not a review.
+- **Planned** — US-15, US-16: the markers exist, the moment was never written under them. US-26: a
+  copy that fell behind, which nothing currently tells it.
 - **Turned down** — US-7: planning, tracking and tests stay with the tools the person already uses.
