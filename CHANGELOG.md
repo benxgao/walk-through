@@ -5,18 +5,6 @@ where a rule change is a `MAJOR` for every consumer copy already in the wild.
 
 ## [Unreleased]
 
-### Changed
-
-- **The marker keywords are English.** `@ask` now takes `decide` or `verify` instead of the Chinese words
-  for them, and the summary block is `## At a glance` with the counts `shipped / planned / unverified /
-  open`. The lint matched those strings literally, so this is a `MAJOR` for a consumer copy: a
-  `journey.md` that still says `@ask 决定` fails with one error per line, and one that still opens with the
-  Chinese heading fails with "has no block at the top". The repair is a one-pass find-and-replace on two
-  strings in `journey.md`; no need changes meaning.
-- **`templates/`, this repository's `walkthrough/`, the lint, `README.md` and `SKILL.md`** all moved
-  together, so the template and its own instance still agree. `scripts/walkthrough-lint.sh walkthrough`
-  reports 0 error, 0 warning after the change.
-
 ## [0.8.0] — 2026-12-03
 
 The record now says in its first ten lines where the product stands, every open question says who is
@@ -28,6 +16,10 @@ A consumer copy gains the new pages on its next install and keeps every need it 
 worth replacing by hand: `walkthrough/AGENTS.md` and `walkthrough/rules/*.md`. `journey.md` is never
 touched — but a copy that never adds a `## At a glance` block will see one error from the lint, because
 that block is now how a reader enters the file.
+
+**The markers are English**, including in that one pass: a copy that still writes `@ask 决定` / `@ask 验证`
+or opens with the Chinese summary heading gets one error per line until the two strings are replaced.
+Nothing a need says changes — the repair is a find-and-replace.
 
 ### Added
 
@@ -63,7 +55,8 @@ that block is now how a reader enters the file.
 - **`install.sh` reads the page list from `templates/`** instead of naming three files, so a page added
   to the template lands without a second edit.
 - `README.md` and `docs/install.md` name the format instead of restating it; the marker table now lives
-  in one file.
+  in one file. The front page leads with what a reader checks first — the summary block, the anchor, the
+  `cursor:` line — and the install section lists the four rule pages by name.
 
 ### Fixed
 
