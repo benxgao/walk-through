@@ -8,8 +8,8 @@ cursor: 2026-12-03 · 0.8.0 · b12b7c1
 ## At a glance
 
 A product owner with an idea, a coding agent, and an unfinished record.
-shipped 30 / planned 2 / unverified 10 / open 20
-Next: US-11 (what an agent may do alone), US-36 (does anyone read a warning), US-39 (how old the record is)
+shipped 31 / planned 2 / unverified 10 / open 20
+Questions to settle: US-11 (what an agent may do alone), US-36 (does anyone read a warning), US-39 (how old the record is)
 
 They can talk about the product for ten minutes and still fail the next question. The idea lives in a
 conversation that ended, so every session starts by re-deriving it — in a different mood, from a
@@ -240,7 +240,7 @@ They want one useful record, not a claim that every possible feature has been fo
 @when the owner describes a function they hope the product will have
 @then the record keeps the desired behavior even if its details are incomplete
 @then a reader can tell it is a future desire rather than a function available today
-@plan the first product-function recorder milestone
+@plan_next the first product-function recorder milestone
 
 ### US-16 · Wants the record to be honest about what is known
 
@@ -250,7 +250,7 @@ They want one useful record, not a claim that every possible feature has been fo
 @then a reader can distinguish verified current behavior, future desires and claims not yet verified
 @open What evidence is sufficient to describe a function as available today?
 @ask decide
-@plan the first product-function recorder milestone
+@plan_next the first product-function recorder milestone
 
 ### US-17 · Wants the function record to stay useful as the product changes
 
@@ -677,3 +677,21 @@ The page should sit beside the journey so the next session finds both records in
 @then the page keeps `Model in one line`, `Primary persona`, `Secondary persona`, `Not our persona`, and `Out of scope for this persona`
 @then product usage is described in the existing role prose and bullets, not a new event schema
 @ship 0.9.0 :: SKILL.md :: ## persona
+
+## 15 · Giving future plans a clear horizon
+
+The record needs to say which future needs belong to the next planning pass and which should remain visible
+without being treated as the next commitment. That choice is different from an unanswered question or an
+incomplete record.
+
+@state the journey contains one or more future needs
+
+### US-44 · Wants future plans to say what comes next without hiding what is still unclear
+
+@source 2026-12-24 — request to distinguish the next and later plan horizons
+@when writes a future need into the journey
+@then `@plan_next` means the need is accepted for the next planning pass
+@then `@plan_later` means the need remains a valid future direction but is not the next commitment
+@then `@open` still names an unanswered decision or verification, and `@todo` still names an incomplete record
+@then a bare `@plan` is not used after the upgrade; the writer chooses the horizon or leaves the need unplaced
+@ship 0.10.0 :: templates/rules/journey.md :: `@plan_next`

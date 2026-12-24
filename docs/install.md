@@ -19,7 +19,7 @@ The script reads the newest release tag, puts the checkout in `~/.walkthrough`, 
 Nothing is written outside `~/.walkthrough`, `walkthrough/`, `AGENTS.md` and one line of `.gitignore`.
 
 ```text
-  clone    https://github.com/benxgao/walk-through at v0.8.0
+  clone    https://github.com/benxgao/walk-through at v0.10.0
   linked   ~/.agents/skills
   pointer  AGENTS.md (added)
   ignore   .agents/skills/ (added)
@@ -35,7 +35,7 @@ Nothing is written outside `~/.walkthrough`, `walkthrough/`, `AGENTS.md` and one
   wrote    walkthrough/rules/writing.md (added)
   seek     flow-trail/ found (edge declared in walkthrough/AGENTS.md, one row in flow-trail/usage.md)
 
-  walkthrough 0.8.0
+  walkthrough 0.10.0
 ```
 
 The `seek` line is the handshake described below. Without a board it reads
@@ -57,7 +57,7 @@ somewhere other than the current directory.
 The record is Markdown. If you would rather not run anything:
 
 ```bash
-base=https://raw.githubusercontent.com/benxgao/walk-through/v0.9.1/templates
+base=https://raw.githubusercontent.com/benxgao/walk-through/v0.10.0/templates
 for f in AGENTS.md journey.md persona.md Timeline.md decisions/README.md \
          rules/journey.md rules/writing.md rules/checking.md rules/bootstrap.md rules/persona.md; do
   mkdir -p "walkthrough/$(dirname "$f")"
@@ -138,6 +138,21 @@ drifting; it is the v0.5.0 text and templates/rules/journey.md has changed since
 
 Replace `walkthrough/AGENTS.md` and the relevant files under `~/.walkthrough/templates/rules/` when a
 rule changed. The needs in `journey.md` and the wording in `persona.md` are never touched.
+
+### 0.10.0 plan-marker migration
+
+0.10.0 replaces the ambiguous `@plan` marker with two explicit choices:
+
+```text
+@plan_next <description>    # accepted for the next planning pass
+@plan_later <description>   # a valid future direction, not the next commitment
+```
+
+After replacing the rule pages, search each existing `walkthrough/journey.md` and choose one marker for
+every old `@plan` line. Do not turn `@open` or `@todo` into a plan marker: an open question waits for a
+decision or verification, and a todo explains why the record is incomplete. If the horizon is unknown,
+leave the need without a plan marker until someone decides. A bare `@plan` is an unknown marker after this
+upgrade, so the lint reports it.
 
 A harness link that points at another checkout is left alone with a note. Replace it deliberately:
 

@@ -85,17 +85,21 @@ for f in "${VOLUMES[@]}"; do
       if (!status)  print id "\tblank"
       if (!placed)  print id "\tunplaced"
       if (refused)  print id "\trefused"
+      if (plan_next && plan_later) print id "\tambiguous_plan"
     }
-    /^### US-[0-9]+/ { emit(); id = $2; status = 0; placed = 0; refused = 0; next }
+    /^### US-[0-9]+/ { emit(); id = $2; status = 0; placed = 0; refused = 0; plan_next = 0; plan_later = 0; next }
     id != "" && /^@(when|then|todo|refuse)([ \t]|$)/ { status = 1 }
-    id != "" && /^@(ship|plan|refuse)([ \t]|$)/     { placed = 1 }
-    id != "" && /^@refuse([ \t]|$)/                 { refused = 1 }
+    id != "" && /^@(ship|plan_next|plan_later|refuse)([ \t]|$)/ { placed = 1 }
+    id != "" && /^@plan_next([ \t]|$)/            { plan_next = 1 }
+    id != "" && /^@plan_later([ \t]|$)/           { plan_later = 1 }
+    id != "" && /^@refuse([ \t]|$)/                { refused = 1 }
     END { emit() }
   ' "$f" >> "$TMP.needs"
 done
 while IFS=$'\t' read -r id what; do
   case "$what" in
     blank) warn "$id has no @when, @then, @todo or @refuse — a draft, fine to keep, worth a question" ;;
+    ambiguous_plan) err "$id has both @plan_next and @plan_later — choose one plan horizon" ;;
   esac
 done < "$TMP.needs"
 unplaced=$(grep -c 'unplaced$' "$TMP.needs" || true)
@@ -185,8 +189,8 @@ else
 fi
 
 # --- markers -----------------------------------------------------------------
-unknown=$(grep -oE '^@[a-z]+' "$JOURNEY" | sort -u |
-  grep -vE '^@(person|state|when|then|source|open|ask|todo|refuse|reopen|ship|plan)$' |
+unknown=$(grep -oE '^@[a-z_]+' "$JOURNEY" | sort -u |
+  grep -vE '^@(person|state|when|then|source|open|ask|todo|refuse|reopen|ship|plan_next|plan_later)$' |
   tr '\n' ' ' || true)
 [ -n "$unknown" ] && err "unknown marker(s): $unknown—the markers are in $RULES"
 
@@ -255,7 +259,9 @@ else
   done
 
   shipped=$(grep -c '^@ship' "$JOURNEY" || true)
-  planned=$(grep -c '^@plan' "$JOURNEY" || true)
+  plan_next=$(grep -c '^@plan_next[[:space:]]' "$JOURNEY" || true)
+  plan_later=$(grep -c '^@plan_later[[:space:]]' "$JOURNEY" || true)
+  planned=$((plan_next + plan_later))
   counts="shipped $shipped / planned $planned / unverified $unplaced / open $open"
   grep -qsF -- "$counts" "$TMP.summary" ||
     warn "the summary's counts are stale — it should read '$counts'"
@@ -315,8 +321,8 @@ if [ "${refused:-0}" -ne "$rows" ]; then
   warn "$refused refused need(s) and $rows row(s) in decisions/README.md — the index drifted from the needs"
 fi
 
-printf '\n  needs %s · shipped %s · planned %s · unplaced %s · open %s (decide %s, verify %s)\n' \
-  "$stories" "${shipped:-0}" "${planned:-0}" "${unplaced:-0}" "${open:-0}" "${ask_decide:-0}" "${ask_verify:-0}"
+printf '\n  needs %s · shipped %s · planned %s (next %s, later %s) · unplaced %s · open %s (decide %s, verify %s)\n' \
+  "$stories" "${shipped:-0}" "${planned:-0}" "${plan_next:-0}" "${plan_later:-0}" "${unplaced:-0}" "${open:-0}" "${ask_decide:-0}" "${ask_verify:-0}"
 printf '  sources %s · todo %s · refused %s · decision rows %s · anchored %s, pending %s\n' \
   "${sources:-0}" "${todo:-0}" "${refused:-0}" "$rows" "$(( ${shipped:-0} - unanchored ))" "$pending"
 printf '  %d error, %d warning\n' "$errors" "$warnings"

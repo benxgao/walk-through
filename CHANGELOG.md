@@ -8,6 +8,27 @@ where a rule change is a `MAJOR` for every consumer copy already in the wild.
 - Removed private consumer project names, paths, domains, and conversation-specific examples from
   the public record and archived cards.
 
+## [0.10.0] — 2026-12-24
+
+Future plans now carry an explicit horizon. `@plan_next` means a need is accepted for the next planning
+pass; `@plan_later` keeps a valid future direction visible without making it the next commitment. `@open`
+and `@todo` keep their separate meanings: an unanswered question and an incomplete record.
+
+### Added
+
+- **Plan horizon guidance** in the journey, writing, checking, README and install pages.
+- **Upgrade guidance** that asks an existing consumer to choose `@plan_next` or `@plan_later` for each
+  old `@plan` line instead of guessing.
+- **Installer migration notice** when an existing journey still contains the old bare `@plan` marker.
+
+### Changed
+
+- Renamed the active plan markers from `@plan` to `@plan_next` and `@plan_later`.
+- The roadmap now reports `next` and `later` separately while keeping open questions and incomplete
+  records outside those horizons.
+- The lint counts both plan markers as `planned`, reports their separate counts, and treats bare `@plan`
+  as an unknown marker.
+
 ## [0.9.1] — 2026-12-24
 
 Persona guidance now names only the predefined walkthrough pages. References to an arbitrary external

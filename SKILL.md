@@ -127,11 +127,12 @@ This is the one route to ask a confirming question, because a `@refuse` never ge
 
 ## roadmap
 
-Send this when the person asks what is built, what is next, or what was dropped — not on every
-session. Read the `@ship`, `@plan` and `@refuse` lines, then rewrite `walkthrough/Timeline.md` whole
-from them: one row per need with its status, release, anchor and the date it last moved, and the first
-line saying it is generated. Reply with the three lists, need ID and one clause each. Never restate an
-outcome; point at the need.
+Send this when the person asks what is built, what comes next, what stays later, or what was dropped —
+not on every session. Read the `@ship`, `@plan_next`, `@plan_later` and `@refuse` lines, then rewrite
+`walkthrough/Timeline.md` whole from them: one row per need with its status, plan text or release,
+anchor when one exists, and the date it last moved. The first line says it is generated. Reply with the
+lists by horizon and need ID, plus one clause each. `@open` and `@todo` explain blockers or incomplete
+records; they do not become a plan horizon by themselves. Never restate an outcome; point at the need.
 
 ## Checking the record
 

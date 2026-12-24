@@ -24,6 +24,10 @@ Reasons the counts are counted that way:
 - **An anchor is matched by string, not by line.** A line number is false after the next commit.
 - **A gap in the IDs is information.** It is what a deleted need leaves behind, and it is not an
   error.
+- **The plan count includes both horizons.** `planned` means a need carries `@plan_next` or
+  `@plan_later`; the two markers answer which horizon without changing what `@open` or `@todo` means.
+- **An open question is not a plan horizon.** `@open` waits on a decision or a verification, while
+  `@todo` records an incomplete need. Either may explain why a planned need is blocked, but neither moves it.
 
 ## Fetching one answer without the agent
 
@@ -31,7 +35,9 @@ Three commands a person runs, none of them shipped by this product:
 
 ```bash
 grep -n 'scripts/install.sh' walkthrough/journey.md   # which needs name this path
-awk '/^### US-/{id=$2} /^@ship/{print id, $2}' walkthrough/journey.md   # id and release
+awk '/^### US-/{id=$2} /^@(plan_next|plan_later)/{print id, $0}' walkthrough/journey.md   # future horizons
+grep -c '^@plan_next[[:space:]]' walkthrough/journey.md   # how many are next
+grep -c '^@plan_later[[:space:]]' walkthrough/journey.md   # how many are later
 grep -c '^@ask[[:space:]]*decide' walkthrough/journey.md   # how many wait on a person
 ```
 

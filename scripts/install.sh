@@ -177,6 +177,7 @@ if git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1; then
 fi
 
 SEEK=()
+MIGRATION=()
 
 # The pair, in one direction. flow-trail's own installer runs the same test for walkthrough/journey.md
 # and writes the mirror of this line; neither script ships the other's folder as a precondition.
@@ -227,6 +228,13 @@ seek_flow_trail() {
   SEEK+=("flow-trail/ found (edge declared in walkthrough/AGENTS.md, one row in flow-trail/usage.md)")
 }
 
+plan_migration() {
+  local journey="$ROOT/walkthrough/journey.md"
+  if [ -f "$journey" ] && grep -qsE '^@plan([[:space:]]|$)' "$journey"; then
+    MIGRATION+=("walkthrough/journey.md still uses @plan; choose @plan_next or @plan_later (see docs/install.md)")
+  fi
+}
+
 # 4. The record. Copy only what is missing: an edited need is the person's, not ours.
 put() {
   local src="$SKILL_DIR/templates/$1" dest="$ROOT/walkthrough/$1"
@@ -257,6 +265,7 @@ printf '\n'
 # The seek runs last, so it can report on a record that now exists. It is the only step that looks
 # outside walkthrough/, and it writes nothing when flow-trail is absent.
 seek_flow_trail
+plan_migration
 for line in "${LINKED[@]}";    do [ -n "$line" ] && printf '  linked   %s\n' "$line"; done
 for line in "${SKIPPED[@]}";   do [ -n "$line" ] && printf '  kept     %s\n' "$line"; done
 for line in "${POINTER[@]}";   do [ -n "$line" ] && printf '  pointer  %s\n' "$line"; done
@@ -264,6 +273,7 @@ for line in "${IGNORE[@]}";    do [ -n "$line" ] && printf '  ignore   %s\n' "$l
 for line in "${KEPT_FILES[@]}"; do [ -n "$line" ] && printf '  kept     %s\n' "$line"; done
 for line in "${FOLDER[@]}";    do [ -n "$line" ] && printf '  wrote    %s\n' "$line"; done
 for line in "${SEEK[@]}";      do [ -n "$line" ] && printf '  seek     %s\n' "$line"; done
+for line in "${MIGRATION[@]}"; do [ -n "$line" ] && printf '  migrate  %s\n' "$line"; done
 
 printf '\n  next     keep working — needs are recorded as the work happens, no interview\n'
 printf '  read     walkthrough/AGENTS.md, then rules/journey.md or rules/persona.md for persona work\n'

@@ -23,8 +23,18 @@ that line cannot be written, the need is a citation of a file, and a citation be
    argument is the commit.
 
 Two kinds of sentence share the file and neither may read as the other: what the product does today
-(`@ship`) and what someone hopes it will do (`@plan`). A behaviour nobody has confirmed keeps
-`@open` or `@todo` rather than borrowing `@ship`.
+(`@ship`) and what someone hopes it will do (`@plan_next` or `@plan_later`). A behaviour nobody has
+confirmed keeps `@open` or `@todo` rather than borrowing `@ship`.
+
+## Choosing a plan horizon
+
+Use one plan marker when a future need is ready to place on the roadmap:
+
+- `@plan_next <description>` means the next planning pass should take it up.
+- `@plan_later <description>` means keep it visible, but do not treat it as the next commitment.
+- `@open` is a question still waiting for a decision or a verification; it is not a horizon.
+- `@todo <reason>` says why the record is incomplete; it is not a horizon.
+- A bare `@plan` is not valid. If the horizon is not known, leave the need unplaced instead of guessing.
 
 ## Recording what already exists
 
@@ -35,6 +45,8 @@ The product may run before anyone writes it down. Then the record's first job is
   it came from. A function the code implies still belongs here; the file it lives in does not.
 - A behaviour you could not confirm — the code exists, nobody has run it — keeps `@open` or
   `@todo`. `@ship` is a claim about availability, not about a merge.
+- A future need that is not yet ready for a horizon may remain without either plan marker; do not turn an
+  `@open` or `@todo` line into `@plan_next` just to make the roadmap look full.
 - Never let one pass read as a complete inventory. Say in the moment's prose what you inspected and
   what you did not, so the next reader can see the edge of what is known.
 - Finish by rewriting the summary block at the top of `journey.md`, and by asking for `roadmap` so

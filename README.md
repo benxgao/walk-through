@@ -26,7 +26,7 @@ Someone opening the record after a week is not reading it, they are checking it.
 
 A product owner with an idea, a coding agent, and an unfinished record.
 shipped 29 / planned 2 / unverified 10 / open 19
-Next: US-11 (what an agent may do alone), US-36 (does anyone read a warning), US-39 (how old the record is)
+Questions to settle: US-11 (what an agent may do alone), US-36 (does anyone read a warning), US-39 (how old the record is)
 ```
 
 Who it is for, how much of it exists, and the three questions to settle next — four lines above forty
@@ -159,7 +159,7 @@ Say what you want in your own words. The agent writes `journey.md`; you correct 
 | "what is still unclear?" | the open questions split by `@ask`: what waits on you, what a command can settle |
 | "why is US-4 there?" | the need, its source, and the decision behind it, in three lines |
 | "write the product persona" | `walkthrough/persona.md`, using the compact persona shape and its product-usage bullets |
-| "what is built and what is next?" | three lists by need ID, and `Timeline.md` rewritten as one table you can send on |
+| "what is built, what comes next, and what stays later?" | `Timeline.md` rewritten by horizon, with open questions and incomplete records kept separate |
 
 ### A session, start to finish
 
@@ -184,11 +184,14 @@ set of lines, each meaning one thing, listed once in
 [`templates/rules/journey.md`](templates/rules/journey.md) § Markers. Nothing here repeats that table:
 a second copy is how two files start disagreeing.
 
-Two are worth knowing before you install, because they decide whether the record can be trusted later:
-`@open` carries an `@ask`, and `@ship` carries an anchor. The rules are in
-[`templates/rules/journey.md`](templates/rules/journey.md), what may be written where in
-[`templates/rules/writing.md`](templates/rules/writing.md). The two that matter most: a need may be
-incomplete, and `@then` is words, not necessarily a measurement.
+Three distinctions are worth knowing before you install, because they keep the roadmap honest:
+`@plan_next` means a future need belongs in the next planning pass, `@plan_later` keeps it visible for a
+later pass, and a bare `@plan` is not used. `@open` carries an unanswered decision or verification, while
+`@todo` explains why the record is incomplete; neither one silently means next or later. `@open` carries an
+`@ask`, and `@ship` carries an anchor. The full rules are in
+[`templates/rules/journey.md`](templates/rules/journey.md), and what may be written where is in
+[`templates/rules/writing.md`](templates/rules/writing.md). A need may be incomplete, and `@then` is
+words, not necessarily a measurement.
 
 First pass, with the gaps left in? [`docs/example-journey.md`](docs/example-journey.md) is a real one,
 written badly on purpose.
@@ -197,8 +200,8 @@ written badly on purpose.
 
 ```bash
 bash ~/.walkthrough/scripts/walkthrough-lint.sh walkthrough
-#   needs 41 · shipped 29 · planned 2 · unplaced 10 · open 19 (decide 13, verify 6)
-#   sources 47 · todo 7 · refused 1 · decision rows 1 · anchored 29, pending 0
+#   needs 44 · shipped 31 · planned 2 (next 2, later 0) · unplaced 10 · open 20 (decide 14, verify 6)
+#   sources 49 · todo 7 · refused 1 · decision rows 1 · anchored 31, pending 0
 #   0 error, 0 warning
 ```
 
@@ -218,8 +221,9 @@ What each line means, and the three `grep`s that answer a question without an ag
 
 ## What it will not do
 
-- **No planning, no task tracking, no tests.** What is in flight is your board's business — `flow-trail`
-  if you use it, whatever you already read if you do not. This folder answers what the product is for.
+- **No task management, estimates, schedules or tests.** `@plan_next` and `@plan_later` record only
+  where a future need sits; actual work in flight is your board's business — `flow-trail` if you use it,
+  whatever you already read if you do not. This folder answers what the product is for.
 - **No invented precision.** A count is welcome when you actually gave one. A number invented to make a
   sentence look checkable is the defect, not the fix.
 - **No runtime.** No npm, no Node, no Python, no runner. A few `bash` scripts, everything else Markdown.
