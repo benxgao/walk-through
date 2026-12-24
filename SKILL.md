@@ -53,8 +53,7 @@ those people use it.
 4. Put product usage in the existing role prose and bullets: when the person enters, what they do, what
    they need, and what they do not want. Do not invent an event table, IDs, metadata fields or a second
    persona schema.
-5. Write `walkthrough/persona.md` only. Do not create or update `docs/product/persona.md` for this
-   walkthrough persona.
+5. Write `walkthrough/persona.md`.
 
 A detailed step-by-step use case belongs in `walkthrough/journey.md`; cite the persona there with
 `@source` when a need comes from it.

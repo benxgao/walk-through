@@ -676,5 +676,4 @@ The page should sit beside the journey so the next session finds both records in
 @then the agent reads `walkthrough/rules/persona.md` and writes `walkthrough/persona.md`
 @then the page keeps `Model in one line`, `Primary persona`, `Secondary persona`, `Not our persona`, and `Out of scope for this persona`
 @then product usage is described in the existing role prose and bullets, not a new event schema
-@then walkthrough does not create or update `docs/product/persona.md`
 @ship 0.9.0 :: SKILL.md :: ## persona

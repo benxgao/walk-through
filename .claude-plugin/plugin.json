@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "walkthrough",
   "displayName": "walkthrough",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Your product written down while it is still an idea, and kept honest after it ships: who it serves, how people use it, what it does today, what it needs, why, and what nobody has decided. Markdown, one skill, nothing running.",
   "author": {
     "name": "Ben Gao",

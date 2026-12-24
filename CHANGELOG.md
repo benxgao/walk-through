@@ -8,6 +8,15 @@ where a rule change is a `MAJOR` for every consumer copy already in the wild.
 - Removed private consumer project names, paths, domains, and conversation-specific examples from
   the public record and archived cards.
 
+## [0.9.1] — 2026-12-24
+
+Persona guidance now names only the predefined walkthrough pages. References to an arbitrary external
+persona path were removed from the skill, templates, documentation, and product record.
+
+### Changed
+
+- Removed external persona-path instructions while keeping `walkthrough/persona.md` as the persona home.
+
 ## [0.9.0] — 2026-12-24
 
 Walkthrough now carries a reusable persona page beside the journey. The page keeps the compact
@@ -15,8 +24,7 @@ persona shape: one product model, a primary persona, secondary personas, product
 clear prose and bullets, and explicit exclusions.
 
 A persona request now writes `walkthrough/persona.md` and reads `walkthrough/rules/persona.md`. The
-installer adds both files when they are missing; it never moves or overwrites an existing
-`docs/product/persona.md`.
+installer adds both files when they are missing and leaves existing consumer content untouched.
 
 ### Added
 

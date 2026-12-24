@@ -57,7 +57,7 @@ somewhere other than the current directory.
 The record is Markdown. If you would rather not run anything:
 
 ```bash
-base=https://raw.githubusercontent.com/benxgao/walk-through/v0.9.0/templates
+base=https://raw.githubusercontent.com/benxgao/walk-through/v0.9.1/templates
 for f in AGENTS.md journey.md persona.md Timeline.md decisions/README.md \
          rules/journey.md rules/writing.md rules/checking.md rules/bootstrap.md rules/persona.md; do
   mkdir -p "walkthrough/$(dirname "$f")"
@@ -125,8 +125,7 @@ and keep `compact` in the matcher so a long session does not forget after the co
 The same paste. It reads the newest tag, moves `~/.walkthrough` to it, and leaves your `walkthrough/`
 alone — your needs are yours, and the installer only writes a file that is missing. A page the release
 added, or one your copy never had, is written on that run; a page you edited stays exactly as you left
-it. In this release that includes `walkthrough/persona.md` and `walkthrough/rules/persona.md`; an existing
-`docs/product/persona.md` is never moved or overwritten.
+it. In this release that includes `walkthrough/persona.md` and `walkthrough/rules/persona.md`.
 
 What does move is the skill and the rule-page templates, and that is where a copy can fall behind:
 a `walkthrough/AGENTS.md` or `walkthrough/rules/*.md` copied from an older release keeps the older rule

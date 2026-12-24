@@ -231,8 +231,8 @@ What each line means, and the three `grep`s that answer a question without an ag
   work already happening; a session asks only when a wrong entry cannot be fixed by a later diff.
 - **No second journey home.** Two files that both claim to say what the product journey is will disagree.
   `walkthrough/journey.md` is the only journey.
-- **No second persona home.** A persona written by walkthrough lives in `walkthrough/persona.md`, not in
-  `docs/product/persona.md`.
+- **One persona home.** A persona written by walkthrough lives in the predefined
+  `walkthrough/persona.md` page.
 
 ## Where it fits
 

@@ -7,8 +7,7 @@ work.
 ## The home
 
 When walkthrough is installed, the persona lives at `walkthrough/persona.md`. Create or update that file.
-Do not create `docs/product/persona.md` for a walkthrough persona, and do not create a second persona
-page beside it.
+This is the predefined persona page managed by walkthrough.
 
 `templates/persona.md` is the reusable starting shape. The consumer fills its wording with the product's
 actual audience and usage; the headings stay recognisable so another session can find them.

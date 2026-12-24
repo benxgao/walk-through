@@ -2,8 +2,8 @@
 
 A consumer product already has a compact persona format: one product model, one primary persona,
 secondary personas, product usage expressed as clear bullets, and explicit exclusions. A walkthrough
-consumer should receive that format in `walkthrough/persona.md`, not be told to create a second product
-record under `docs/product/`.
+consumer should receive that format in the predefined `walkthrough/persona.md` page, not be told to
+create a second persona record elsewhere.
 
 The change is a template and a rule, not a new persona data model. It keeps the compact shape readable
 and lets a later journey cite the persona page as its product context.
@@ -32,7 +32,7 @@ https://github.com/benxgao/walk-through/releases/tag/v0.9.0.
    product, what they do, what they need, and what they do not want, while detailed product journeys
    remain in `journey.md`.
 4. **The skill names the new home.** When a person asks for a persona, the agent reads the installed
-   `walkthrough/persona.md` template and writes there rather than creating `docs/product/persona.md`.
+   `walkthrough/persona.md` template and writes to that predefined page.
 5. **The template is the only authority.** The repository's own `walkthrough/persona.md` is copied from
    `templates/persona.md`; the install list and docs name the same path.
 
@@ -40,7 +40,7 @@ https://github.com/benxgao/walk-through/releases/tag/v0.9.0.
 
 | Decision | Why | Rejected alternative |
 | --- | --- | --- |
-| Add `walkthrough/persona.md` as a copied template | Persona is product context and should travel with the walkthrough record | Keep persona only under `docs/product/` |
+| Add `walkthrough/persona.md` as a copied template | Persona is product context and should travel with the walkthrough record | Keep persona in a separate product-document tree |
 | Keep the compact Markdown shape | It is short, readable, and already carries product usage through its bullets | Introduce a new event schema or metadata model |
 | Keep detail in `journey.md` | Persona explains the audience and typical use; journey records observable needs and outcomes | Put full user journeys into persona.md |
 
@@ -56,7 +56,7 @@ https://github.com/benxgao/walk-through/releases/tag/v0.9.0.
 
 ## Residual
 
-- Consumer projects that already keep `docs/product/persona.md` will not be migrated or overwritten.
+- Existing consumer persona pages will not be migrated or overwritten.
 - Existing consumer copies gain the new file on upgrade because the installer is add-only; their agent
   instructions may need the new rule page copied manually if they keep an older `walkthrough/AGENTS.md`.
 

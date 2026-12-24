@@ -17,7 +17,7 @@
   `scripts/install.sh` is the one flow that writes into a project.
 - **Means** — `persona.md` must be a template under `templates/`, copied into `walkthrough/`, and named in
   the startup page and skill route.
-- **Cost if unknown** — the template exists but sessions still create `docs/product/persona.md`, which is
+- **Cost if unknown** — the template exists but sessions still create a second persona page, which is
   exactly the duplicate home the walkthrough rules avoid for the journey.
 - **Cited by** — card contract items 4–5.
 
@@ -28,7 +28,7 @@
 - **Means** — adding `templates/persona.md` is enough for the file copy, but not enough for an agent to
   choose it. The load table, skill route, README and install docs must state the new purpose and path.
 - **Cost if unknown** — a fresh install receives an unexplained blank page, while existing skill behavior
-  still points to `docs/product/persona.md`.
+  still points to an arbitrary external persona page.
 - **Cited by** — implementation checklist and release notes.
 
 ## F4 — Existing consumer persona files must not be migrated automatically
@@ -36,7 +36,7 @@
 - **Saw** — the installer is intentionally add-only: an existing file is kept, and the upgrade section
   says consumer wording is never touched.
 - **Means** — the new release adds `walkthrough/persona.md` to projects that do not have it, but does not
-  move or delete `docs/product/persona.md`.
+  move or delete an existing consumer persona page.
 - **Cost if unknown** — an upgrade could destroy a project's own persona source or create an unwanted
   migration outside the install contract.
 - **Cited by** — card residual and `scripts/install.sh` behavior.
