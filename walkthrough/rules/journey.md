@@ -94,7 +94,7 @@ moment. It is recomputed at the end of a pass, never hand-kept:
 ````markdown
 ## At a glance
 
-Ben — someone with a product idea, a coding agent, and no requirement anyone can read.
+A product owner with an idea, a coding agent, and an unfinished record.
 shipped 25 / planned 2 / unverified 3 / open 18
 Next: US-31 (where the product stands), US-32 (who is blocking), US-38 (what a refusal looks like)
 ````

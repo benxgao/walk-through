@@ -37,19 +37,19 @@ Source: `walkthrough/decisions/2026-11-24-the-home-and-the-first-journey.md` —
 - The card's P1 asks for one scenario failing for the right reason. A journey about a chatbot nobody
   has built produces seven failures and teaches nothing; a journey about a folder that exists
   produces five passes and one honest red where the compile verb is missing.
-- small-talk-agents keeps its own journey. It is written there, during the install test, by the
+- A consumer repository keeps its own journey. It is written there, during the install test, by the
   person who owns that product — which is the only way the journey is in someone's voice.
 
 #### Rejected
 
-- **Keep the journey about small-talk-agents in this repository.** It would be a document about a
+- **Keep the journey about a consumer product in this repository.** It would be a document about a
   product that does not exist yet, checked by a suite with nothing to read. The first journey has to
   be falsifiable in the repository it sits in.
 - **A git submodule from each consumer.** Moves the drift instead of removing it, and a submodule
   makes the folder's paths a repository boundary rather than a folder boundary.
 - **An npm package with `walkthrough init`.** A build step and a version number for four markdown
   files and one skill; the copy is one `cp -r` and the diff is readable.
-- **Leave the card in small-talk-agents and plan here.** Two repositories, one card, and the board
+- **Leave the card in the consumer repository and plan here.** Two repositories, one card, and the board
   stops being the answer to "where were we".
 
 #### What it costs

@@ -40,7 +40,8 @@ fi
 [ -f "$ROOT/AGENTS.md" ] || err "$ROOT/AGENTS.md is missing"
 [ -f "$JOURNEY" ] || { err "$JOURNEY is missing"; printf '\n%d error, %d warning\n' "$errors" "$warnings"; exit 1; }
 [ -f "$RULES" ] || err "$RULES is missing"
-for f in writing.md checking.md bootstrap.md; do
+[ -f "$ROOT/persona.md" ] || warn "$ROOT/persona.md is missing; persona requests have no starting shape"
+for f in writing.md checking.md bootstrap.md persona.md; do
   [ -f "$ROOT/rules/$f" ] ||
     warn "$ROOT/rules/$f is missing; the load table in AGENTS.md names a page that is not here"
 done
@@ -262,7 +263,8 @@ fi
 
 # --- the copy is the product --------------------------------------------------
 # Rule pages are a copy of templates/: a consumer's page that fell behind is a rule that silently
-# differs. Data is not checked — journey.md, decisions/ and Timeline.md are the project's own.
+# differs. Persona content is deliberately not compared: `persona.md` is the project's own wording after
+# it is created from the template. Journey data, decisions/ and Timeline.md are also the project's own.
 if [ -d "$SKILL_DIR/templates" ]; then
   for t in "$SKILL_DIR"/templates/AGENTS.md "$SKILL_DIR"/templates/rules/*.md; do
     [ -f "$t" ] || continue

@@ -84,7 +84,7 @@ What holds now the runtime is gone. A contract nobody can violate is decoration,
 - **`bootstrap.sh` follows `main` when no tag exists** — deliberate and printed as
   `note no release tag found`; that path is what a fork or an untagged clone gets, and it has been run
   against neither.
-- **`small-talk-agents` keeps a compiled suite it can no longer run** — dropped: the suite was optional,
+- **A consumer repository keeps a compiled suite it can no longer run** — dropped: the suite was optional,
   its steps were never the record, and the folder still reads.
 
 ## Where the proof lives

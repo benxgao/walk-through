@@ -15,9 +15,9 @@ found there.
 The person says "install walkthrough here", or the repository has no `walkthrough/` folder yet.
 Write the record into the project root and nothing else:
 
-1. Copy everything under `templates/` from this skill into `walkthrough/`, keeping the paths: eight
-   files, of which `AGENTS.md`, `journey.md`, `Timeline.md`, `decisions/README.md` and four under
-   `rules/`. Do not copy only the three you remember — the load table names all of them.
+1. Copy everything under `templates/` from this skill into `walkthrough/`, keeping the paths: ten
+   files, of which `AGENTS.md`, `journey.md`, `persona.md`, `Timeline.md`, `decisions/README.md` and
+   five under `rules/`. Do not copy only the pages you remember — the load table names all of them.
 2. `mkdir -p walkthrough/decisions` if the copy did not create it.
 3. Append the pointer below to the project's `AGENTS.md` unless it already names
    `walkthrough/journey.md`:
@@ -39,6 +39,25 @@ Write the record into the project root and nothing else:
 
 If `scripts/install.sh` is reachable on this machine, run it instead — it does the same four steps and
 also links this skill into the harness folders. Do not invent a fifth step.
+
+## persona
+
+The person asks to create, write, update or review a persona, or asks who the product serves and how
+those people use it.
+
+1. Read `walkthrough/AGENTS.md`, then `walkthrough/rules/persona.md`.
+2. Read `walkthrough/persona.md` if it exists. If it is missing, create it from the installed
+   `templates/persona.md` shape.
+3. Keep the compact persona format: `Model in one line`, one `Primary persona`, repeatable `Secondary
+   persona` sections, `Not our persona`, and `Out of scope for this persona`.
+4. Put product usage in the existing role prose and bullets: when the person enters, what they do, what
+   they need, and what they do not want. Do not invent an event table, IDs, metadata fields or a second
+   persona schema.
+5. Write `walkthrough/persona.md` only. Do not create or update `docs/product/persona.md` for this
+   walkthrough persona.
+
+A detailed step-by-step use case belongs in `walkthrough/journey.md`; cite the persona there with
+`@source` when a need comes from it.
 
 ## record
 

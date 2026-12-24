@@ -266,6 +266,6 @@ for line in "${FOLDER[@]}";    do [ -n "$line" ] && printf '  wrote    %s\n' "$l
 for line in "${SEEK[@]}";      do [ -n "$line" ] && printf '  seek     %s\n' "$line"; done
 
 printf '\n  next     keep working — needs are recorded as the work happens, no interview\n'
-printf '  read     walkthrough/AGENTS.md, then walkthrough/rules/journey.md\n'
+printf '  read     walkthrough/AGENTS.md, then rules/journey.md or rules/persona.md for persona work\n'
 printf '  check    bash %s/scripts/walkthrough-lint.sh %s/walkthrough (optional)\n' "$SKILL_DIR" "$ROOT"
 printf '\n  walkthrough %s\n' "$VERSION"

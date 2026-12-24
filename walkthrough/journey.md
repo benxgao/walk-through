@@ -7,8 +7,8 @@ cursor: 2026-12-03 · 0.8.0 · b12b7c1
 
 ## At a glance
 
-Ben — someone with a product idea, a coding agent, and no requirement anyone can read.
-shipped 29 / planned 2 / unverified 10 / open 20
+A product owner with an idea, a coding agent, and an unfinished record.
+shipped 30 / planned 2 / unverified 10 / open 20
 Next: US-11 (what an agent may do alone), US-36 (does anyone read a warning), US-39 (how old the record is)
 
 They can talk about the product for ten minutes and still fail the next question. The idea lives in a
@@ -16,7 +16,7 @@ conversation that ended, so every session starts by re-deriving it — in a diff
 different half of the chat — and the answer comes back different each time. This is the pass they make
 as an idea becomes a product, and it is allowed to remain unfinished.
 
-Ben's priority, 2026-11-30: first make walkthrough a recorder of product functions. It should capture
+The current priority, 2026-11-30: first make walkthrough a recorder of product functions. It should capture
 as much as can be established about what a product actually does today and what its owner hopes it
 will do later, without presenting an uncertain or desired function as already available.
 
@@ -38,7 +38,7 @@ They do not have a specification. They have two sentences about a first page and
 tool people use today makes them give up. A record that demands a number before it accepts the feeling
 loses the only thing they actually know.
 
-@source 2026-11-30 — Ben, on what this tool is for
+@source 2026-11-30 — direction for what this tool is for
 
 @when reads walkthrough/journey.md
 @then the need is on the page before it is complete
@@ -143,7 +143,7 @@ are hints, not a form that must be filled before a useful story can be recorded.
 
 ### US-9 · Wants a simple story to start from what is already known
 
-@source 2026-11-30 — Ben, product direction in this conversation
+@source 2026-11-30 — product direction in the original discussion
 @when an agent encounters an idea or prompt with a few useful clues
 @then it records the need in a short story, using the relevant existing fields when known
 @then it preserves where the idea came from and leaves missing details open rather than inventing them
@@ -151,20 +151,20 @@ are hints, not a form that must be filled before a useful story can be recorded.
 @ask decide
 @todo prompt-to-story behavior has not been demonstrated in a real project
 
-For example, Ben's chatbot idea can begin with a few lines, without filling every field:
+For example, a chatbot idea can begin with a few lines, without filling every field:
 
-> Need: Ask the website chatbot a question using Ben's corpus as a source.
-> `@when` Someone asks a question on benxgao.com.
+> Need: Ask a website chatbot a question using a product knowledge base as a source.
+> `@when` Someone asks a question on the product website.
 > `@then` The chatbot draws on information from the corpus.
-> `@source` Ben's chatbot example in this conversation.
+> `@source` A chatbot example in the original discussion.
 > `@open` Who is the chatbot for, and what should happen when the corpus has no answer?
 
-AWS is an implementation preference from the same prompt, not evidence that a particular answer
+A specific implementation preference from the same prompt is not evidence that a particular answer
 behavior has been agreed. These lines are an interpretation to correct, not an approved chatbot spec.
 
 ### US-10 · Wants to add to the product record without starting over
 
-@source 2026-11-30 — Ben, product direction in this conversation
+@source 2026-11-30 — product direction in the original discussion
 @when the owner provides more information about an existing need
 @then the relevant story is updated while its ID, context and source remain understandable
 @then an answered question becomes part of the need instead of remaining falsely open
@@ -183,7 +183,7 @@ pretending that a draft is complete.
 
 ### US-11 · Wants an agent to develop needs as it learns
 
-@source 2026-11-30 — Ben, product direction in this conversation
+@source 2026-11-30 — product direction in the original discussion
 @when an agent or future sub-agent learns something relevant while working
 @then it can add or refine a simple story and keep what is still uncertain visible
 @then a later person or agent can see the source and continue from the updated record
@@ -193,7 +193,7 @@ pretending that a draft is complete.
 
 ### US-12 · Wants implementation to begin from the stories
 
-@source 2026-11-30 — Ben, product direction in this conversation
+@source 2026-11-30 — product direction in the original discussion
 @when a person asks an agent to implement an enriched need, or a future sub-agent proceeds on its own
 @then the agent can use the relevant stories and their context to begin the work
 @then uncertainty that affects the work remains visible instead of silently becoming a requirement
@@ -205,7 +205,7 @@ pretending that a draft is complete.
 
 ### US-13 · Wants the record to reflect what was actually built
 
-@source 2026-11-30 — Ben, product direction in this conversation
+@source 2026-11-30 — product direction in the original discussion
 @when work reveals that a story was met, changed, or remains incomplete
 @then the person or agent can update the same story without presenting an unverified result as shipped
 @then a later session can distinguish what was built from what is still a goal
@@ -223,7 +223,7 @@ They want one useful record, not a claim that every possible feature has been fo
 
 ### US-14 · Wants the product's actual current functions recorded
 
-@source 2026-11-30 — Ben, recorder-first direction in this conversation
+@source 2026-11-30 — recorder-first product direction
 @source 2026-12-03 — this repository's own passes: § 6, § 9, § 10, § 11 and § 12
 @when a person or agent examines a product and its available evidence
 @then the record describes as much of its current user-facing behavior as can be established
@@ -236,7 +236,7 @@ They want one useful record, not a claim that every possible feature has been fo
 
 ### US-15 · Wants future functions recorded alongside current ones
 
-@source 2026-11-30 — Ben, recorder-first direction in this conversation
+@source 2026-11-30 — recorder-first product direction
 @when the owner describes a function they hope the product will have
 @then the record keeps the desired behavior even if its details are incomplete
 @then a reader can tell it is a future desire rather than a function available today
@@ -244,7 +244,7 @@ They want one useful record, not a claim that every possible feature has been fo
 
 ### US-16 · Wants the record to be honest about what is known
 
-@source 2026-11-30 — Ben, recorder-first direction in this conversation
+@source 2026-11-30 — recorder-first product direction
 @when evidence is incomplete, conflicting or out of date
 @then the uncertainty remains visible instead of being presented as a confirmed function
 @then a reader can distinguish verified current behavior, future desires and claims not yet verified
@@ -254,7 +254,7 @@ They want one useful record, not a claim that every possible feature has been fo
 
 ### US-17 · Wants the function record to stay useful as the product changes
 
-@source 2026-11-30 — Ben, recorder-first direction in this conversation
+@source 2026-11-30 — recorder-first product direction
 @when a current function changes or the owner adds information about a future function
 @then the relevant record can be updated without losing its context or confusing future plans with current behavior
 @open How should changes be detected and reviewed without claiming the record is automatically complete?
@@ -645,10 +645,36 @@ Everything a person reads in the product is English, but the two keywords that c
 were Chinese: `@ask 决定` / `@ask 验证`, and the summary heading with its four count words. A consumer
 copy that reads only English still has to type Chinese to satisfy the check.
 
-@source 2026-12-03 — Ben asked for the Chinese characters to be found and replaced
+@source 2026-12-03 — the original discussion requested an English-only keyword vocabulary
 @when reads the rule page for `@ask` or the summary block
 @then the keywords are `decide` / `verify` and `## At a glance`, with `shipped / planned / unverified / open`
 @then the check matches the same strings the rule page writes
 @open whether an upgrading copy is told the two strings to replace, in the install handshake or only in the changelog
 @ask decide
 @ship 0.9.0 :: scripts/walkthrough-lint.sh :: At a glance
+
+## 14 · Giving the product a persona
+
+The journey records what one person meets. A separate one-page persona keeps the product context
+that explains who the product serves and how those people use it, without turning the journey into a
+second product document.
+
+What this pass inspected: an existing consumer persona page and the walkthrough templates,
+startup page, skill route, installer, install docs and lint. What it did not: an existing consumer
+project upgrading to 0.9.0.
+
+@state the project has walkthrough installed and the owner asks who the product serves
+
+### US-43 · Wants the persona to live with the walkthrough record
+
+A person asking for a persona should get the compact format already used by another product: one
+model, one primary persona, secondary personas, product usage in clear bullets, and explicit exclusions.
+The page should sit beside the journey so the next session finds both records in one folder.
+
+@source 2026-12-24 — the original request to extract a compact persona format into walkthrough
+@when asks the agent to create or update a product persona
+@then the agent reads `walkthrough/rules/persona.md` and writes `walkthrough/persona.md`
+@then the page keeps `Model in one line`, `Primary persona`, `Secondary persona`, `Not our persona`, and `Out of scope for this persona`
+@then product usage is described in the existing role prose and bullets, not a new event schema
+@then walkthrough does not create or update `docs/product/persona.md`
+@ship 0.9.0 :: SKILL.md :: ## persona

@@ -52,7 +52,7 @@ has stopped mattering can be found and retired instead of outliving its usefulne
 
 ## F4 — The copy is not the install
 
-- **Saw** (2026-11-24, install into `small-talk-agents`) — `cp -r` landed seven files; four were the
+- **Saw** (2026-11-24, install into a consumer repository) — `cp -r` landed seven files; four were the
   product and three were this repository's own journey, spec and decision. Nothing in the consumer's run
   noticed the difference.
 - **Saw** (2026-11-30) — the same shape reappeared as two template trees, and the fix that held was one
@@ -69,7 +69,7 @@ has stopped mattering can be found and retired instead of outliving its usefulne
 
 ## F9 — Discovery is the only current product job; integrations are future possibilities
 
-- **Source** (2026-11-30, Ben) — focus on product requirements discovery for agents. Leave room for
+- **Source** (2026-11-30, product direction) — focus on product requirements discovery for agents. Leave room for
   future BDD tests and possible flow-trail invocation, without making testing or planning product work.
 - **Means** — discover, record, review and answer are the core loop. Stable story references and plain
   condition/action/outcome descriptions keep the door open; no adapter, exporter, handoff command or

@@ -5,6 +5,35 @@ where a rule change is a `MAJOR` for every consumer copy already in the wild.
 
 ## [Unreleased]
 
+- Removed private consumer project names, paths, domains, and conversation-specific examples from
+  the public record and archived cards.
+
+## [0.9.0] — 2026-12-24
+
+Walkthrough now carries a reusable persona page beside the journey. The page keeps the compact
+persona shape: one product model, a primary persona, secondary personas, product usage in
+clear prose and bullets, and explicit exclusions.
+
+A persona request now writes `walkthrough/persona.md` and reads `walkthrough/rules/persona.md`. The
+installer adds both files when they are missing; it never moves or overwrites an existing
+`docs/product/persona.md`.
+
+### Added
+
+- **`templates/persona.md`** — the reusable one-page persona shape derived from
+  an existing consumer persona page.
+- **`templates/rules/persona.md`** — where the persona lives, which headings it keeps, and how product
+  usage belongs in the existing prose and bullets rather than a new event schema.
+- **`walkthrough/persona.md`** and **`walkthrough/rules/persona.md`** — this repository's own copy of
+  the installed persona pages.
+- The startup table, install docs and skill route now point persona work at `walkthrough/persona.md`.
+
+### Changed
+
+- A persona is product context, not a second journey. Detailed step-by-step needs still belong in
+  `walkthrough/journey.md`.
+- Existing consumer persona files are left untouched during upgrade. A new persona page is add-only.
+
 ## [0.8.0] — 2026-12-03
 
 The record now says in its first ten lines where the product stands, every open question says who is
@@ -350,7 +379,7 @@ their reasons, `npm run spec` green.
 - The compile is a skill, so it needs `walkthrough/skill/SKILL.md` linked into a skill directory on
   the machine. The folder alone runs the suite; it cannot start the compile.
 - No CI. `npm run spec` is the whole loop.
-- One consumer has installed this (`small-talk-agents`); its journey is still a draft, so the "a
+- One consumer has installed this; its journey is still a draft, so the "a
   person writes one before reading the rules" experiment is unproven.
 
 [0.2.0]: https://github.com/benxgao/walk-through/releases/tag/v0.2.0

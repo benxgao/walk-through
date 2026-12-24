@@ -1,7 +1,8 @@
 # walkthrough/ — the product as an agent discovers it
 
-`journey.md` is the product, written while someone is still finding out what it is. This page is the
-start-up one: what to read, what this folder never does, and which page holds each rule.
+`journey.md` is the product, written while someone is still finding out what it is. `persona.md` is the
+one-page product context: who it serves and how those people use it. This page is the start-up one: what
+to read, what this folder never does, and which page holds each rule.
 
 A session says "record what this actually does today", or says nothing and writes a need as the work
 happens. Both end in the same file, and nobody fills in a form to get there.
@@ -11,6 +12,8 @@ happens. Both end in the same file, and nobody fills in a form to get there.
 | File | Read it when | It holds |
 | --- | --- | --- |
 | `journey.md` | always | the product, and the summary at the top of it |
+| `persona.md` | asked who the product serves or how people use it | the one-page product context |
+| `rules/persona.md` | before creating or changing a persona | the persona shape and writing rules |
 | `rules/journey.md` | before writing a marker | the format: markers, rules, the shape |
 | `rules/writing.md` | before creating or changing a need | admission, what goes where, anchors |
 | `rules/bootstrap.md` | the record holds no real need yet | three questions, one example each |

@@ -124,8 +124,8 @@ retired instead of outliving its usefulness.
   instruction is to name them in one paragraph. sddio splits the same distinction at write time —
   `Requirement → SPEC` (a command could falsify it), `Decision → ADR` (only a person can be told why),
   `Uncertainty → DISCUSSION` — and gives each a way out: promote into the stronger entry, then delete.
-- **Means** — two changes, not one. The review's `@open 决定` / `@open 验证` puts the distinction in a
-  space-separated word; sddio's puts it on a line that names who is being asked (`@ask  决定｜验证`),
+- **Means** — two changes, not one. The review's `@open decide` / `@open verify` puts the distinction in a
+  space-separated word; sddio's puts it on a line that names who is being asked (`@ask decide | verify`),
   which reads as a question to a person rather than a category on a marker. The deletion half is the
   part this card must refuse: here an ID is never reused.
 - **Cost if unknown** — an open question keeps its tag forever and the count only grows, or the deletion
@@ -177,7 +177,7 @@ retired instead of outliving its usefulness.
 ## F10 — A fresh install is a legal state, and the checker called it an error
 
 - **Saw** (2026-12-03, a scratch `install.sh` into an empty project) — `walkthrough-lint.sh walkthrough`
-  printed `error walkthrough/journey.md has no '## 一眼看全' block`, on a record with zero needs, which
+  printed `error walkthrough/journey.md has no '## At a glance' block`, on a record with zero needs, which
   is exactly the state `rules/bootstrap.md` exists for.
 - **Means** — the summary is required once there is something to summarise, and requiring it earlier
   makes the product's own first minute a failing check.

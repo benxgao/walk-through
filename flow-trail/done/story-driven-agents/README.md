@@ -1,6 +1,6 @@
 # Card: record current and desired product functions
 
-Ben's first priority is for walkthrough to be a product-function recorder: capture as much as can be
+The first priority is for walkthrough to be a product-function recorder: capture as much as can be
 established about what a product actually does and what the owner wants it to do later. This card is
 rescoped in place; story-to-implementation and autonomous sub-agent work are deferred, not refused.
 
@@ -45,8 +45,8 @@ the checker makes the checker re-enter itself, which the first version of this t
 
 | Decision | Why | Rejected alternative | Enforced by |
 | --- | --- | --- | --- |
-| Prioritize the product-function recorder | Ben's 2026-11-30 direction is to first record actual and desired functions | Continue the prior story-to-implementation pilot as the immediate objective | `walkthrough/journey.md` US-14–US-17 |
-| Preserve earlier agent-execution goals as deferred | Ben asked to set earlier optimizations aside, not discard them | Mark autonomous execution refused or represent it as part of this milestone | `walkthrough/journey.md` US-9–US-13 |
+| Prioritize the product-function recorder | The 2026-11-30 product direction is to first record actual and desired functions | Continue the prior story-to-implementation pilot as the immediate objective | `walkthrough/journey.md` US-14–US-17 |
+| Preserve earlier agent-execution goals as deferred | The product direction set earlier optimizations aside, not discarded them | Mark autonomous execution refused or represent it as part of this milestone | `walkthrough/journey.md` US-9–US-13 |
 | Use evidence and expose uncertainty | Existing code, planned behavior and confirmed availability are not the same thing | Declare every code path shipped or guarantee complete discovery | `walkthrough/journey.md` US-14 and US-16 |
 | Work through the existing product record first | A user-facing function can be recorded without creating a parallel source of truth | Require an `answers/` directory, `ready.md` gate or separate inventory before a need is established | `walkthrough/journey.md` US-10 and US-17 |
 | Admit a described behavior with a source | A recorder must be able to write what a person can do, or the best-evidenced functions are the ones it skips (F2) | Keep "a restatement of the code is a defect", which loses every verifiable function | `templates/AGENTS.md` § The admission test |

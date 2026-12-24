@@ -1,7 +1,7 @@
 # Install
 
-Three ways in. All of them end with the same eight files in `walkthrough/` — seven pages and a generated
-table — and none of them needs npm, Node or a test framework.
+Three ways in. All of them end with the same ten files in `walkthrough/` — the journey pages, the
+persona page, the rules and a generated table — and none of them needs npm, Node or a test framework.
 
 ## 1. Let the agent do it
 
@@ -27,9 +27,11 @@ Nothing is written outside `~/.walkthrough`, `walkthrough/`, `AGENTS.md` and one
   wrote    walkthrough/Timeline.md (added)
   wrote    walkthrough/decisions/README.md (added)
   wrote    walkthrough/journey.md (added)
+  wrote    walkthrough/persona.md (added)
   wrote    walkthrough/rules/bootstrap.md (added)
   wrote    walkthrough/rules/checking.md (added)
   wrote    walkthrough/rules/journey.md (added)
+  wrote    walkthrough/rules/persona.md (added)
   wrote    walkthrough/rules/writing.md (added)
   seek     flow-trail/ found (edge declared in walkthrough/AGENTS.md, one row in flow-trail/usage.md)
 
@@ -55,9 +57,9 @@ somewhere other than the current directory.
 The record is Markdown. If you would rather not run anything:
 
 ```bash
-base=https://raw.githubusercontent.com/benxgao/walk-through/v0.8.0/templates
-for f in AGENTS.md journey.md Timeline.md decisions/README.md \
-         rules/journey.md rules/writing.md rules/checking.md rules/bootstrap.md; do
+base=https://raw.githubusercontent.com/benxgao/walk-through/v0.9.0/templates
+for f in AGENTS.md journey.md persona.md Timeline.md decisions/README.md \
+         rules/journey.md rules/writing.md rules/checking.md rules/bootstrap.md rules/persona.md; do
   mkdir -p "walkthrough/$(dirname "$f")"
   curl -fsSL "$base/$f" -o "walkthrough/$f"
 done
@@ -79,11 +81,13 @@ Read `walkthrough/AGENTS.md` before adding a need; change the journey, not a sum
 | --- | --- |
 | `walkthrough/AGENTS.md` | the start-up page: what to read, and what the folder never does |
 | `walkthrough/journey.md` | one person, one question — your first need replaces it |
+| `walkthrough/persona.md` | who the product serves, and how those people use it |
 | `walkthrough/Timeline.md` | what is built; rewritten by the roadmap, never edited |
 | `walkthrough/rules/journey.md` | the format: markers, rules, the shape |
 | `walkthrough/rules/writing.md` | what may be written where, and when it is read |
 | `walkthrough/rules/checking.md` | what a report means, and the greps that answer without an agent |
 | `walkthrough/rules/bootstrap.md` | the first pass: three questions, one example each |
+| `walkthrough/rules/persona.md` | the persona format and the rule for product usage prose |
 | `walkthrough/decisions/README.md` | one row per refused need |
 | `AGENTS.md` | one section pointing at the folder |
 | `.gitignore` | `.agents/skills/`, because the skill's source is not your code |
@@ -121,19 +125,20 @@ and keep `compact` in the matcher so a long session does not forget after the co
 The same paste. It reads the newest tag, moves `~/.walkthrough` to it, and leaves your `walkthrough/`
 alone — your needs are yours, and the installer only writes a file that is missing. A page the release
 added, or one your copy never had, is written on that run; a page you edited stays exactly as you left
-it.
+it. In this release that includes `walkthrough/persona.md` and `walkthrough/rules/persona.md`; an existing
+`docs/product/persona.md` is never moved or overwritten.
 
-What does move is the skill and the two rule files' templates, and that is where a copy can fall behind:
-a `walkthrough/AGENTS.md` or `rules/journey.md` copied from an older release keeps the older admission
-test until someone replaces it. Run the lint and it says so, naming the release your copy holds:
+What does move is the skill and the rule-page templates, and that is where a copy can fall behind:
+a `walkthrough/AGENTS.md` or `walkthrough/rules/*.md` copied from an older release keeps the older rule
+until someone replaces it. Run the lint and it says so, naming the release your copy holds:
 
 ```text
 warning walkthrough/rules/journey.md differs from templates/rules/journey.md; a consumer's copy is
 drifting; it is the v0.5.0 text and templates/rules/journey.md has changed since
 ```
 
-Replace `walkthrough/AGENTS.md` and `walkthrough/rules/journey.md` from `~/.walkthrough/templates/`.
-The needs in `journey.md` are never touched.
+Replace `walkthrough/AGENTS.md` and the relevant files under `~/.walkthrough/templates/rules/` when a
+rule changed. The needs in `journey.md` and the wording in `persona.md` are never touched.
 
 A harness link that points at another checkout is left alone with a note. Replace it deliberately:
 

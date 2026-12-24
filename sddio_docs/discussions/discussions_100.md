@@ -22,8 +22,8 @@ refs: [ADR-001, ADR-002]
   question becomes whether a person can write a journey without reading them.
 - What would settle it: one journey written by an owner who has not read `templates/rules/journey.md`,
   then a fresh session reading only the folder.
-- The install test ran 2026-11-24 and did **not** settle it: the journey installed in
-  `small-talk-agents` was written by the agent, which had read the rules twice that morning.
+- The install test ran 2026-11-24 and did **not** settle it: the journey installed in a consumer
+  repository was written by the agent, which had read the rules twice that morning.
 - R2/R3 are being run in another project from 2026-11-30, on the owner's call; the card closed without
   a measurement here, so this stays open until that feedback arrives.
 - Not in the code: nothing records what a person read before they wrote their first need.
