@@ -1,6 +1,6 @@
 ---
 name: walkthrough
-description: Use when someone wants their product written down — what it does today, what it should do, and what nobody has decided yet — or is working out what to build before building it — "record what this actually does", "catch the record up", "what does this do today", "help me work out what this should do", "install walkthrough here", "add a need", "what is still unclear", "why is this here", "what is built and what is next", "we are not doing that". Records current and desired needs from the product itself and from the work already happening, without interviewing anyone. Operates on walkthrough/ in the current repository. Needs no runner, package manager or test framework.
+description: Use when someone wants their product written down — what it does today, what it should do, and what nobody has decided yet — or is working out what to build before building it — "record what this actually does", "catch the record up", "what does this do today", "help me work out what this should do", "install walkthrough here", "add a need", "what is still unclear", "why is this here", "what is built and what is next", "write the product persona", "write the roadmap", "we are not doing that". Records current and desired needs from the product itself and from the work already happening, without interviewing anyone. Operates on walkthrough/ in the current repository. Needs no runner, package manager or test framework.
 ---
 
 # walkthrough
@@ -15,9 +15,10 @@ found there.
 The person says "install walkthrough here", or the repository has no `walkthrough/` folder yet.
 Write the record into the project root and nothing else:
 
-1. Copy everything under `templates/` from this skill into `walkthrough/`, keeping the paths: ten
-   files, of which `AGENTS.md`, `journey.md`, `persona.md`, `Timeline.md`, `decisions/README.md` and
-   five under `rules/`. Do not copy only the pages you remember — the load table names all of them.
+1. Copy everything under `templates/` from this skill into `walkthrough/`, keeping the paths: twelve
+   files, of which `AGENTS.md`, `journey.md`, `persona.md`, `roadmap.md`, `Timeline.md`,
+   `decisions/README.md` and six under `rules/`. Do not copy only the pages you remember — the load
+   table names all of them.
 2. `mkdir -p walkthrough/decisions` if the copy did not create it.
 3. Append the pointer below to the project's `AGENTS.md` unless it already names
    `walkthrough/journey.md`:
@@ -57,6 +58,24 @@ those people use it.
 
 A detailed step-by-step use case belongs in `walkthrough/journey.md`; cite the persona there with
 `@source` when a need comes from it.
+
+## delivery roadmap
+
+The person asks what is planned, in which order, or which repository builds what: "write the roadmap",
+"what is in the MVP", "what comes next and what is later". This is the hand-written delivery plan, not
+the generated `Timeline.md`.
+
+1. Read `walkthrough/AGENTS.md`, then `walkthrough/rules/roadmap.md`.
+2. Read `walkthrough/roadmap.md` if it exists. If it is missing, create it from the installed
+   `templates/roadmap.md` shape.
+3. Keep the compact roadmap format: `## Stage` for `MVP`, `Next`, `Later` in that order, then one
+   `## Repo — <repository name>` per repository under each stage, then a checkbox list of
+   `- [ ] **Feature or item** — the technology it uses`, and `## Deferred` at the end.
+4. Give every `Next` line its `trigger:`, every `Later` line its `evidence:`, every `Deferred` line its
+   reason. One feature sits in one stage. Name the technology; write `technology open` when it is not
+   chosen. Do not add IDs, dates, estimates, owners or a second schema.
+5. Write `walkthrough/roadmap.md`. Do not regenerate or edit `walkthrough/Timeline.md` for this — that
+   stays the `roadmap` route over journey needs.
 
 ## record
 

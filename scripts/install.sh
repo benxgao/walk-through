@@ -258,7 +258,7 @@ fi
 # the folder rather than written here: a page added to the install must not need a second edit, and a
 # page renamed here would be a page that silently stopped landing.
 while IFS= read -r page; do put "$page"; done < <(
-  cd "$SKILL_DIR/templates" && find . -type f | sed 's|^\./||' | sort
+  cd "$SKILL_DIR/templates" && find . -type f ! -name '.DS_Store' | sed 's|^\./||' | sort
 )
 
 printf '\n'
@@ -276,6 +276,6 @@ for line in "${SEEK[@]}";      do [ -n "$line" ] && printf '  seek     %s\n' "$l
 for line in "${MIGRATION[@]}"; do [ -n "$line" ] && printf '  migrate  %s\n' "$line"; done
 
 printf '\n  next     keep working — needs are recorded as the work happens, no interview\n'
-printf '  read     walkthrough/AGENTS.md, then rules/journey.md or rules/persona.md for persona work\n'
+printf '  read     walkthrough/AGENTS.md, then rules/journey.md, rules/persona.md or rules/roadmap.md for their work\n'
 printf '  check    bash %s/scripts/walkthrough-lint.sh %s/walkthrough (optional)\n' "$SKILL_DIR" "$ROOT"
 printf '\n  walkthrough %s\n' "$VERSION"

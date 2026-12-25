@@ -55,3 +55,4 @@ they name none.
 | US-42 | shipped | 0.9.0 | scripts/walkthrough-lint.sh :: At a glance | 2026-12-03 |
 | US-43 | shipped | 0.9.0 | SKILL.md :: ## persona | 2026-12-24 |
 | US-44 | shipped | 0.10.0 | templates/rules/journey.md :: `@plan_next` | 2026-12-24 |
+| US-45 | shipped | 0.11.0 | SKILL.md :: ## delivery roadmap | 2026-12-25 |

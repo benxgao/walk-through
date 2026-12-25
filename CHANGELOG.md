@@ -5,8 +5,32 @@ where a rule change is a `MAJOR` for every consumer copy already in the wild.
 
 ## [Unreleased]
 
-- Removed private consumer project names, paths, domains, and conversation-specific examples from
-  the public record and archived cards.
+## [0.11.0] — 2026-12-25
+
+Walkthrough now carries a reusable delivery roadmap page beside the persona. The page keeps the compact
+roadmap shape: `MVP`, `Next` and `Later` stages, one heading per repository under each stage, one
+checkbox per feature with the technology it uses, and `Deferred` at the end. A roadmap request now
+writes `walkthrough/roadmap.md` and reads `walkthrough/rules/roadmap.md`. The installer adds both files
+when they are missing and leaves existing consumer content untouched.
+
+### Added
+
+- **`templates/roadmap.md`** — the reusable one-page delivery roadmap shape derived from an existing
+  consumer roadmap page.
+- **`templates/rules/roadmap.md`** — where the roadmap lives, which headings it keeps, what each stage
+  means, and the rule that every `Next` line carries a `trigger:` and every `Later` line an `evidence:`.
+- **`walkthrough/roadmap.md`** and **`walkthrough/rules/roadmap.md`** — this repository's own copy of
+  the installed roadmap pages.
+- The startup table, install docs and skill route now point roadmap work at `walkthrough/roadmap.md`.
+- The lint warns when `roadmap.md` or `rules/roadmap.md` is missing, without reading the roadmap's
+  lines.
+- Journey need US-45 records the request.
+
+### Changed
+
+- `templates/rules/journey.md` says the delivery roadmap is a separate hand-written page, not the
+  generated `Timeline.md`.
+- `scripts/install.sh` skips `.DS_Store` when it copies templates.
 
 ## [0.10.0] — 2026-12-24
 

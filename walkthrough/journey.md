@@ -8,7 +8,7 @@ cursor: 2026-12-03 · 0.8.0 · b12b7c1
 ## At a glance
 
 A product owner with an idea, a coding agent, and an unfinished record.
-shipped 31 / planned 2 / unverified 10 / open 20
+shipped 32 / planned 2 / unverified 10 / open 20
 Questions to settle: US-11 (what an agent may do alone), US-36 (does anyone read a warning), US-39 (how old the record is)
 
 They can talk about the product for ten minutes and still fail the next question. The idea lives in a
@@ -695,3 +695,26 @@ incomplete record.
 @then `@open` still names an unanswered decision or verification, and `@todo` still names an incomplete record
 @then a bare `@plan` is not used after the upgrade; the writer chooses the horizon or leaves the need unplaced
 @ship 0.10.0 :: templates/rules/journey.md :: `@plan_next`
+
+## 16 · Planning the delivery beside the journey
+
+The journey records what one person needs. A separate one-page delivery plan says which repository
+delivers which feature, with which technology, and in which stage, without turning the journey into a
+project schedule.
+
+@state the project has walkthrough installed and the owner asks what is planned, by stage and repository
+
+### US-45 · Wants the delivery roadmap to live with the walkthrough record
+
+A person planning delivery should get a compact roadmap beside the persona: stages `MVP`, `Next` and
+`Later`, then `Deferred`; under each stage one heading per repository; under each repository one
+checkbox per feature with the technology it uses. The page should be a peer of the persona, not a copy
+of the generated `Timeline.md`.
+
+@source 2026-12-25 — request to extract a compact roadmap format into walkthrough
+@when asks the agent to create or update a delivery roadmap
+@then the agent reads `walkthrough/rules/roadmap.md` and writes `walkthrough/roadmap.md`
+@then the page keeps `## Stage` for `MVP`, `Next` and `Later`, then `## Repo — <repository name>`, and a checkbox list `- [ ] **Feature or item** — the technology it uses`
+@then every `Next` line carries a `trigger:`, every `Later` line an `evidence:`, and every `Deferred` line its reason
+@then one feature sits in one stage, and the page adds no IDs, dates, estimates or owners
+@ship 0.11.0 :: SKILL.md :: ## delivery roadmap

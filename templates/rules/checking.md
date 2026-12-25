@@ -28,6 +28,8 @@ Reasons the counts are counted that way:
   `@plan_later`; the two markers answer which horizon without changing what `@open` or `@todo` means.
 - **An open question is not a plan horizon.** `@open` waits on a decision or a verification, while
   `@todo` records an incomplete need. Either may explain why a planned need is blocked, but neither moves it.
+- **`roadmap.md` is not checked by the lint.** It is a hand-written delivery plan by repository; the
+  lint checks the journey, the generated `Timeline.md` and the rule pages, not the roadmap's wording.
 
 ## Fetching one answer without the agent
 
@@ -51,3 +53,9 @@ in front of them.
 When it is older than the code, the record is behind, and reconciliation is judgement, not a diff:
 `rules/reconcile.md` is named and not written. Until it is, read the cursor, ask which passes are
 missing, and write those needs.
+
+## The delivery roadmap is not in this report
+
+`walkthrough/roadmap.md` is a hand-written plan by stage and repository, with its own shape in
+`rules/roadmap.md`. The lint does not read its lines; a missing `roadmap.md` or `rules/roadmap.md`
+is the only thing it warns about. Change the roadmap by editing the page, not by regenerating it.

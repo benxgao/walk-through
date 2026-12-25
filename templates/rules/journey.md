@@ -130,6 +130,10 @@ of anything: every row points at the need's marker and its evidence.
 - A need missing from the table is unplaced, not shipped or later.
 - The table never restates an outcome; the markers beside the need are where its meaning is written.
 
+A delivery plan by stage and repository — MVP, Next, Later, Deferred — is a separate page,
+`walkthrough/roadmap.md`, with its shape in `rules/roadmap.md`. `Timeline.md` is generated from needs;
+`roadmap.md` is written by a person and names repositories and technology. Neither replaces the other.
+
 ## Why this shape and not BDD's own
 
 `As a / I want / so that` is a sentence for a meeting, not a source language: nothing in it is
