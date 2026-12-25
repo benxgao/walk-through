@@ -13,9 +13,8 @@ Detail behind these conclusions: [`findings.md`](./findings.md).
 
 ## Outcome
 
-Prepared 2026-12-25 for `v0.11.0`; the working tree is ready to commit, tag and publish at
-https://github.com/benxgao/walk-through/releases/tag/v0.11.0. The files are in place and the local checks
-pass; publishing is the owner's step.
+Published 2026-12-25 as `v0.11.0` at
+https://github.com/benxgao/walk-through/releases/tag/v0.11.0 (commit `ccc7c78`).
 
 - Fresh install created `walkthrough/roadmap.md` and `walkthrough/rules/roadmap.md` and no `.DS_Store`.
 - A second install kept both files and wrote nothing new.
