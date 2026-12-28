@@ -1,6 +1,6 @@
 ---
 person: Product owner
-cursor: 2026-12-03 · 0.8.0 · b12b7c1
+cursor: 2026-12-29 · 0.13.0 · ace9b9a
 ---
 
 # Product owner

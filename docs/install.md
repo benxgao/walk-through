@@ -20,7 +20,7 @@ The script reads the newest release tag, puts the checkout in `~/.walkthrough`, 
 Nothing is written outside `~/.walkthrough`, `walkthrough/`, `AGENTS.md` and one line of `.gitignore`.
 
 ```text
-  clone    https://github.com/benxgao/walk-through at v0.12.1
+  clone    https://github.com/benxgao/walk-through at v0.13.0
   linked   ~/.agents/skills
   pointer  AGENTS.md (added)
   ignore   .agents/skills/ (added)
@@ -38,7 +38,7 @@ Nothing is written outside `~/.walkthrough`, `walkthrough/`, `AGENTS.md` and one
   wrote    walkthrough/rules/writing.md (added)
   seek     flow-trail/ found (edge declared in walkthrough/AGENTS.md, one row in flow-trail/usage.md)
 
-  walkthrough 0.12.1
+  walkthrough 0.13.0
 ```
 
 The `seek` line is the handshake described below. Without a board it reads
@@ -60,7 +60,7 @@ somewhere other than the current directory.
 The record is Markdown. If you would rather not run anything:
 
 ```bash
-base=https://raw.githubusercontent.com/benxgao/walk-through/v0.12.1/templates
+base=https://raw.githubusercontent.com/benxgao/walk-through/v0.13.0/templates
 for f in AGENTS.md journey.md persona.md roadmap.md Timeline.md decisions/README.md \
          rules/journey.md rules/writing.md rules/checking.md rules/bootstrap.md rules/persona.md \
          rules/roadmap.md; do

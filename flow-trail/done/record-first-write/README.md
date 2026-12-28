@@ -10,7 +10,9 @@ Detail behind these conclusions: [`findings.md`](./findings.md).
 
 ## Outcome
 
-Measured 2026-12-29 after P5, before the card closed. Released as `v0.13.0`.
+Published 2026-12-29 as `v0.13.0` at
+https://github.com/benxgao/walk-through/releases/tag/v0.13.0 (commit `ace9b9a`). Measured after P5,
+before the card closed.
 
 Card/review: this card changed journey moment 18 — US-48 to US-51, all `@ship 0.13.0`.
 
