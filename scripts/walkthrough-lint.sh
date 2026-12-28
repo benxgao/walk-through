@@ -264,8 +264,12 @@ done < "$TMP.anchors"
 # --- the summary at the top --------------------------------------------------
 # Recomputed by the session at the end of a pass, never hand-kept. The IDs are checked strictly,
 # because a summary naming a need that does not exist is a wrong answer read first.
+if [ "$total" -gt 0 ] && ! grep -qE '^cursor:[[:space:]]*[^[:space:]]' "$JOURNEY"; then
+  warn "$JOURNEY has needs but no cursor: value — set it to the date, release and commit of the last pass"
+fi
 if [ "$total" -eq 0 ]; then
-  : # an empty record is the state rules/bootstrap.md exists for, and it has nothing to summarise
+  # An empty record is the state rules/bootstrap.md exists for; the note says so instead of passing silently.
+  printf 'note    %s holds no need yet — the bootstrap route or rules/bootstrap.md writes the first one\n' "$JOURNEY"
 else
   for f in "${VOLUMES[@]}"; do
     vrel=$(basename "$f")

@@ -5,6 +5,40 @@ where a rule change is a `MAJOR` for every consumer copy already in the wild.
 
 ## [Unreleased]
 
+## [0.13.0] — 2026-12-29
+
+The default record now changes on its own. An empty folder gets a `bootstrap` route and an install
+that runs it when the project already has product code; a project with no release tag can write
+`@ship unreleased`; the pointer tells ordinary work to update the need a change touches; the lint
+names an empty record; and an install replaces an untouched rule page from an older release while
+keeping anything the project edited. The rule changes are a MAJOR for consumer copies:
+`templates/AGENTS.md`, `templates/rules/journey.md`, `writing.md`, `bootstrap.md` and `checking.md`
+changed.
+
+### Added
+
+- **`bootstrap` route** in `SKILL.md` — reads the product first, asks one question only when the
+  repository cannot answer it, and writes the first need, the `## At a glance` block and `cursor:` in
+  one pass. `install` runs it in the same session when the project already has product code.
+- **`@ship unreleased :: <path> :: <string>`** — how a project with no release tag records a
+  behaviour that is in the product today; the release name replaces `unreleased` when one is tagged.
+- **An empty record is named** — the lint prints one `note` line when a journey holds no need, and
+  warns when needs exist but `cursor:` is empty.
+- Journey needs US-48 to US-51.
+
+### Changed
+
+- `scripts/install.sh` replaces a page whose bytes equal a template for that path at some release
+  tag (an untouched copy from an older release) and reports it as `updated`; a page the project
+  edited is kept and reported as `kept — differs from the template`. A joined `flow-trail` edge in
+  `walkthrough/AGENTS.md` is re-joined after the replacement.
+- The pointer in `AGENTS.md` says to update the need a change touches, not only to read the folder
+  before adding one.
+- `discover` recomputes the volume's summary block and sets `cursor:` in the same pass; `record`
+  accepts `unreleased` as the release part of `@ship`.
+- `templates/rules/bootstrap.md` and `templates/rules/writing.md` say the template ships with an
+  empty `person:` and `cursor:` line and one question, not with a person and a cursor.
+
 ## [0.12.1] — 2026-12-29
 
 Documentation and example cleanup. The rule pages, README and journey needs now use walkthrough's own

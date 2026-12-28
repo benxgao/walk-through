@@ -1,9 +1,12 @@
 # bootstrap — the record has no real need yet
 
-`journey.md` ships with a person, a cursor and one question. This page is what a session does next.
+`journey.md` ships with an empty `person:` and `cursor:` line and one question. This page is what a
+session does next.
 
+Read the product first — README, code, scripts, tests, changelog — and answer from what is there.
 Ask one question, write the answer, and move on. Not a form, not five questions before the first
-edit: a person who answers one sentence has already given the record something to keep.
+edit: a person who answers one sentence has already given the record something to keep. Ask only the
+question the repository cannot answer, usually who this is for.
 
 ## Three questions
 

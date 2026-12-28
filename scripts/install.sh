@@ -7,7 +7,9 @@
 #   1. Link this skill into every harness skills folder the machine has.
 #   2. Append the pointer to AGENTS.md, and to CLAUDE.md / GEMINI.md when they exist.
 #   3. Keep the skill's own source out of git, via .gitignore.
-#   4. Create walkthrough/ from templates/, plus walkthrough/decisions/.
+#   4. Create walkthrough/ from templates/, plus walkthrough/decisions/. A page that already exists
+#      is replaced only when its bytes equal a template for that path at some release tag — an
+#      untouched copy from an older release. Anything the project edited is kept.
 #
 # It writes Markdown and two lines of .gitignore. No package manager, no manifest, no runner.
 # Idempotent: a second run reports the same state and writes nothing. A folder where a link
@@ -57,6 +59,7 @@ SKIPPED=()
 POINTER=()
 FOLDER=()
 KEPT_FILES=()
+UPDATED=()
 IGNORE=()
 
 link_skill() {
@@ -118,7 +121,8 @@ POINTER_TEXT='## Product direction
 
 The product as one person meets it is `walkthrough/journey.md` — what it needs, why, and what is
 still undecided. `walkthrough/rules/journey.md` is the format.
-Read `walkthrough/AGENTS.md` before adding a need; change the journey, not a summary of it.'
+Read `walkthrough/AGENTS.md` before adding a need, and after a change a person can see, update
+the need it touches; change the journey, not a summary of it.'
 
 add_pointer() {
   local f="$ROOT/$1"
@@ -235,11 +239,57 @@ plan_migration() {
   fi
 }
 
-# 4. The record. Copy only what is missing: an edited need is the person's, not ours.
+# 4. The record. Copy what is missing; replace a page only when it is an untouched release
+# template (its bytes equal templates/<path> at some tag). An edited need is the person's, not ours.
+# True when the file's bytes equal a template for this path at some release tag.
+released_template() {
+  local path="$1" file="$2" tag base seen
+  git -C "$SKILL_DIR" rev-parse --git-dir >/dev/null 2>&1 || return 1
+  seen=$(git -C "$SKILL_DIR" hash-object "$file" 2>/dev/null || true)
+  [ -n "$seen" ] || return 1
+  for tag in $(git -C "$SKILL_DIR" tag 2>/dev/null); do
+    base=$(git -C "$SKILL_DIR" rev-parse "${tag}:templates/$path" 2>/dev/null || true)
+    [ -n "$base" ] && [ "$base" = "$seen" ] && return 0
+  done
+  return 1
+}
+
+# An installed AGENTS.md joined to flow-trail carries the edge uncommented. Put the two comment
+# markers back so the joined copy can be compared with a release template.
+untouched_copy() {
+  local path="$1" dest="$2" norm
+  released_template "$path" "$dest" && return 0
+  [ "$path" = "AGENTS.md" ] || return 1
+  grep -qsE '^flow-trail@card\.close' "$dest" || return 1
+  norm=$(mktemp -t walkthrough-install) || return 1
+  awk '
+    /^flow-trail@card\.close/ { print "<!-- " $0; inside = 1; next }
+    inside && /change, or did it change none\? A `none` belongs in `decisions\/`\.$/ { print $0 " -->"; inside = 0; next }
+    { print }
+  ' "$dest" > "$norm"
+  released_template "$path" "$norm"
+  local rc=$?
+  rm -f "$norm"
+  return $rc
+}
+
 put() {
   local src="$SKILL_DIR/templates/$1" dest="$ROOT/walkthrough/$1"
   if [ -e "$dest" ]; then
-    KEPT_FILES+=("walkthrough/$1 (already there)")
+    if cmp -s "$src" "$dest"; then
+      KEPT_FILES+=("walkthrough/$1 (already there)")
+      return 0
+    fi
+    if untouched_copy "$1" "$dest"; then
+      if [ "$DRY" -eq 1 ]; then
+        UPDATED+=("walkthrough/$1 (would update)")
+        return 0
+      fi
+      cp "$src" "$dest"
+      UPDATED+=("walkthrough/$1 (updated)")
+      return 0
+    fi
+    KEPT_FILES+=("walkthrough/$1 (kept — differs from the template)")
     return 0
   fi
   if [ "$DRY" -eq 1 ]; then
@@ -271,6 +321,7 @@ for line in "${SKIPPED[@]}";   do [ -n "$line" ] && printf '  kept     %s\n' "$l
 for line in "${POINTER[@]}";   do [ -n "$line" ] && printf '  pointer  %s\n' "$line"; done
 for line in "${IGNORE[@]}";    do [ -n "$line" ] && printf '  ignore   %s\n' "$line"; done
 for line in "${KEPT_FILES[@]}"; do [ -n "$line" ] && printf '  kept     %s\n' "$line"; done
+for line in "${UPDATED[@]}";    do [ -n "$line" ] && printf '  updated  %s\n' "$line"; done
 for line in "${FOLDER[@]}";    do [ -n "$line" ] && printf '  wrote    %s\n' "$line"; done
 for line in "${SEEK[@]}";      do [ -n "$line" ] && printf '  seek     %s\n' "$line"; done
 for line in "${MIGRATION[@]}"; do [ -n "$line" ] && printf '  migrate  %s\n' "$line"; done

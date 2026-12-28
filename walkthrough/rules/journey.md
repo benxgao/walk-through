@@ -68,10 +68,14 @@ can be checked today:
 ```text
 @ship 0.8.0 :: walkthrough/rules/journey.md :: A need may be incomplete
 @ship 0.8.0 (anchor pending) :: walkthrough/rules/writing.md
+@ship unreleased :: walkthrough/journey.md :: ## At a glance
 ```
 
 - Two `::` separate three parts: the release, a path, and a string still in that file. Never a line
   number: a line moved one commit up makes a number a lie, and no check can tell "moved" from "gone".
+- The release is the version it landed in, or `unreleased` while the project has no release tag. A
+  project with no tag writes `@ship unreleased :: <path> :: <string>`; the release name replaces
+  `unreleased` when one is tagged.
 - `(anchor pending)` is honest and still names the path. It is a debt, not a shape to copy.
 - A need with no `@ship`, no `@plan_next`, no `@plan_later` and no `@refuse` is unplaced: the record has
   not decided whether it belongs in the product. That is a question for `review`, not a defect.

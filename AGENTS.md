@@ -8,8 +8,9 @@ Deciding not to track a change is also a decision: one line in `flow-trail/skips
 ## Product direction
 
 The product as one person meets it is `walkthrough/journey.md` — what it needs, why, and what is still
-undecided. Read `walkthrough/AGENTS.md` before adding a need, and change the journey rather than a
-summary of it. Discovery needs no runtime: `@then` may be words, and a need may stay incomplete.
+undecided. Read `walkthrough/AGENTS.md` before adding a need, and after a change a person can see,
+update the need it touches; change the journey rather than a summary of it. Discovery needs no
+runtime: `@then` may be words, and a need may stay incomplete.
 
 ## This repository
 

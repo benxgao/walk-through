@@ -76,7 +76,8 @@ Add this to `AGENTS.md` so the next session finds it:
 
 The product as one person meets it is `walkthrough/journey.md` — what it needs, why, and what is
 still undecided. `walkthrough/rules/journey.md` is the format.
-Read `walkthrough/AGENTS.md` before adding a need; change the journey, not a summary of it.
+Read `walkthrough/AGENTS.md` before adding a need, and after a change a person can see, update
+the need it touches; change the journey, not a summary of it.
 ```
 
 ## What an install writes
@@ -91,7 +92,7 @@ Read `walkthrough/AGENTS.md` before adding a need; change the journey, not a sum
 | `walkthrough/rules/journey.md` | the format: markers, rules, the shape |
 | `walkthrough/rules/writing.md` | what may be written where, and when it is read |
 | `walkthrough/rules/checking.md` | what a report means, and the greps that answer without an agent |
-| `walkthrough/rules/bootstrap.md` | the first pass: three questions, one example each |
+| `walkthrough/rules/bootstrap.md` | the first pass: read the product first, ask one question if the repository cannot answer |
 | `walkthrough/rules/persona.md` | the persona format and the rule for product usage prose |
 | `walkthrough/rules/roadmap.md` | the roadmap format: stages, repositories, checkbox lines, triggers |
 | `walkthrough/decisions/README.md` | one row per refused need |
@@ -99,8 +100,13 @@ Read `walkthrough/AGENTS.md` before adding a need; change the journey, not a sum
 | `.gitignore` | `.agents/skills/`, because the skill's source is not your code |
 
 No `package.json`, no `cucumber.mjs`, no `tests/`. A second install writes nothing and says
-`(already there)` for every path. A record past about twenty needs may add `walkthrough/journey-2.md`
+`(already there)` for every path; a page whose bytes still equal a released template is replaced
+and reported as `updated`. A record past about twenty needs may add `walkthrough/journey-2.md`
 itself; the check reads both volumes as one ID space.
+
+When the project already has product code, the skill runs its `bootstrap` route in the same
+session, so the folder does not end as the ten-line template. An empty repository gets one line
+saying the first need comes from the first conversation.
 
 ## Installed next to flow-trail
 
@@ -129,22 +135,25 @@ and keep `compact` in the matcher so a long session does not forget after the co
 
 ## Upgrade
 
-The same paste. It reads the newest tag, moves `~/.walkthrough` to it, and leaves your `walkthrough/`
-alone — your needs are yours, and the installer only writes a file that is missing. A page the release
-added, or one your copy never had, is written on that run; a page you edited stays exactly as you left
-it — `walkthrough/roadmap.md` and `walkthrough/rules/roadmap.md` arrived that way in 0.11.0.
+The same paste. It reads the newest tag, moves `~/.walkthrough` to it, and keeps your needs: a page
+that exists is replaced only when its bytes still equal a template for that path at some release
+tag — an untouched copy from an older release — and reported as `updated`. A page you edited is
+kept as it is and reported as `kept — differs from the template`. A page the release added, or one
+your copy never had, is written on that run; `walkthrough/roadmap.md` and
+`walkthrough/rules/roadmap.md` arrived that way in 0.11.0.
 
-What does move is the skill and the rule-page templates, and that is where a copy can fall behind:
-a `walkthrough/AGENTS.md` or `walkthrough/rules/*.md` copied from an older release keeps the older rule
-until someone replaces it. Run the lint and it says so, naming the release your copy holds:
+The rule pages are the part that used to stay behind: a `walkthrough/AGENTS.md` or
+`walkthrough/rules/*.md` copied from an older release kept the older rule until someone replaced it
+by hand. An untouched copy is now replaced on the next install, and a joined `flow-trail` edge in
+`AGENTS.md` is re-joined after the replacement. Run the lint on a copy that still differs and it
+names the release your copy holds:
 
 ```text
 warning walkthrough/rules/journey.md differs from templates/rules/journey.md; a consumer's copy is
 drifting; it is the v0.5.0 text and templates/rules/journey.md has changed since
 ```
 
-Replace `walkthrough/AGENTS.md` and the relevant files under `~/.walkthrough/templates/rules/` when a
-rule changed. The needs in `journey.md` and the wording in `persona.md` are never touched.
+The needs in `journey.md`, a written `persona.md` and a written `roadmap.md` are never touched.
 
 ### 0.10.0 plan-marker migration
 

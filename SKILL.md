@@ -1,6 +1,6 @@
 ---
 name: walkthrough
-description: Use when someone wants their product written down — what it does today, what it should do, and what nobody has decided yet — or is working out what to build before building it — "record what this actually does", "catch the record up", "what does this do today", "help me work out what this should do", "install walkthrough here", "add a need", "what is still unclear", "why is this here", "what is built and what is next", "write the product persona", "write the roadmap", "we are not doing that". Records current and desired needs from the product itself and from the work already happening, without interviewing anyone. Operates on walkthrough/ in the current repository. Needs no runner, package manager or test framework.
+description: Use when someone wants their product written down — what it does today, what it should do, and what nobody has decided yet — or is working out what to build before building it — "record what this actually does", "catch the record up", "what does this do today", "help me work out what this should do", "install walkthrough here", "add a need", "what is still unclear", "why is this here", "what is built and what is next", "write the product persona", "write the roadmap", "we are not doing that". Records current and desired needs from the product itself and from the work already happening, asking only the one question the repository cannot answer. Operates on walkthrough/ in the current repository. Needs no runner, package manager or test framework.
 ---
 
 # walkthrough
@@ -28,18 +28,36 @@ Write the record into the project root and nothing else:
 
    The product as one person meets it is `walkthrough/journey.md` — what it needs, why, and what is
    still undecided. `walkthrough/rules/journey.md` is the format.
-   Read `walkthrough/AGENTS.md` before adding a need; change the journey, not a summary of it.
+   Read `walkthrough/AGENTS.md` before adding a need, and after a change a person can see, update
+   the need it touches; change the journey, not a summary of it.
    ```
 
 4. Seek the other product before reporting: if `flow-trail/README.md` and `flow-trail/usage.md` exist,
    uncomment the `flow-trail@card.close → walkthrough@review` line in `walkthrough/AGENTS.md` in place
    and append one `flow-trail/usage.md` row with `via: hook`. If they do not, write nothing and say
    `no flow-trail here; the pointer is the only hook`. Never create a file naming an absent product.
-5. Report the paths you wrote and the one `seek` line. Write no `package.json`, no test file, no
+5. If the project already has product code — a README, source or scripts outside `walkthrough/` — run
+   the `bootstrap` route in the same session, so the folder does not end as the template. An empty
+   repository gets one line saying the first need comes from the first conversation.
+6. Report the paths you wrote and the one `seek` line. Write no `package.json`, no test file, no
    `settings.json`: the record is Markdown and needs nothing installed.
 
-If `scripts/install.sh` is reachable on this machine, run it instead — it does the same four steps and
-also links this skill into the harness folders. Do not invent a fifth step.
+If `scripts/install.sh` is reachable on this machine, run it instead — it does the same steps and
+also links this skill into the harness folders. Do not invent a step of your own.
+
+## bootstrap
+
+The repository has a `walkthrough/` folder and `journey.md` holds no need yet. Read the product
+first — README, code, scripts, tests, changelog — and answer from what is there.
+`walkthrough/rules/bootstrap.md` is the long form.
+
+1. Read `walkthrough/AGENTS.md`, `walkthrough/persona.md` and `walkthrough/rules/bootstrap.md`.
+2. Fill `person:` and the `#` heading from what the repository says about who it serves. Ask one
+   question only when the repository cannot answer it — never a questionnaire.
+3. Write the first moment and its first need under `## 1 · <moment>`, with `@source` naming the
+   file, command or conversation it came from.
+4. In the same pass write `## At a glance` at the top of `journey.md` and set `cursor:` to today,
+   the release and the commit. Report the need in one line, not a form.
 
 ## persona
 
@@ -90,8 +108,9 @@ or a release that shipped with nothing saying so. The product is the source, not
 2. Read what can be checked. A function is something a person can do; the file that implements it is
    not a function.
 3. Write one need per function, with `@when`, `@then`, `@source` naming the path, command or
-   observation, and `@ship` with the release it landed in plus an anchor: the release, a path, and a
-   string still in that file. `walkthrough/rules/writing.md` § An anchor names a string.
+   observation, and `@ship` with the release it landed in — or `unreleased` when the project has no
+   release tag — plus an anchor: a path and a string still in that file. `walkthrough/rules/writing.md`
+   § An anchor names a string.
 4. Where the code and the evidence disagree — the code exists, nobody has run it — write `@open` or
    `@todo`, never `@ship`, and give every `@open` its `@ask`.
 5. Put the pass in its own moment. The prose says what you inspected and what you did not, so the next
@@ -122,8 +141,9 @@ cannot fix. `walkthrough/rules/writing.md` § Writing it is unobserved work is t
    whether a person or a command settles it. Never fill it with plausible behavior.
 
 Edit the journey only — `walkthrough/journey.md`, or `walkthrough/journey-2.md` when the record has a
-second volume. A need may stay incomplete; save it anyway and say what is missing in one line, not as
-a question list. An empty record is what `walkthrough/rules/bootstrap.md` is for.
+second volume — and recompute that volume's `## At a glance` block and `cursor:` in the same pass. A
+need may stay incomplete; save it anyway and say what is missing in one line, not as a question
+list. An empty record is what the `bootstrap` route is for.
 
 ## review
 

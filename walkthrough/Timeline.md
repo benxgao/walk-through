@@ -58,3 +58,7 @@ they name none.
 | US-45 | shipped | 0.11.0 | SKILL.md :: ## delivery roadmap | 2026-12-25 |
 | US-46 | shipped | 0.12.0 | walkthrough/rules/journey.md :: The persona is cited, not restated | 2026-12-29 |
 | US-47 | shipped | 0.12.0 | scripts/walkthrough-lint.sh :: Every volume is read as one record | 2026-12-29 |
+| US-48 | shipped | 0.13.0 | SKILL.md :: ## bootstrap | 2026-12-29 |
+| US-49 | shipped | 0.13.0 | templates/rules/journey.md :: @ship unreleased | 2026-12-29 |
+| US-50 | shipped | 0.13.0 | templates/AGENTS.md :: After a change | 2026-12-29 |
+| US-51 | shipped | 0.13.0 | scripts/install.sh :: untouched_copy | 2026-12-29 |

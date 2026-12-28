@@ -92,7 +92,7 @@ Install walkthrough in this repository:
   bash -c "$(curl -fsSL https://raw.githubusercontent.com/benxgao/walk-through/HEAD/scripts/bootstrap.sh)"
 Show me the output, and the version it prints last.
 Do not edit AGENTS.md or .gitignore yourself.
-Then keep working. Record needs as the work happens; do not interview me.
+Then keep working. Record needs as the work happens; ask only what the repository cannot answer.
 ```
 
 **By hand** — the same script, from a clone:
@@ -119,7 +119,7 @@ walkthrough/
   rules/             journey.md   — the format, and what a marker means
                      writing.md   — the page read while writing a need
                      checking.md  — the page read when the record is doubted
-                     bootstrap.md — three questions for a record with no needs yet
+                     bootstrap.md — the first need for a record with no needs yet
                      persona.md   — the format for the product persona page
                      roadmap.md   — the format for the delivery roadmap page
   decisions/         what was turned down, one row each
@@ -129,9 +129,9 @@ walkthrough/
 job in front of it, and reads only that page. 0.8.0 split the rules into separate pages for exactly
 this reason — the old single page restated its own counts in four places and disagreed with itself.
 
-Run the same paste again to upgrade. The installer writes only a file that is missing, so your needs
-and your wording are never touched, and the check tells you when a rule page is older than the release
-you are on.
+Run the same paste again to upgrade. Your needs and your wording are never touched; a rule page that
+still holds a released template's bytes is replaced and reported as `updated`, and the check tells you
+when a page you edited is older than the release you are on.
 
 ## What one need looks like
 
@@ -159,8 +159,9 @@ Five things to notice. The moment comes first, so a reader meets the person befo
 outcome in words (`does not feel like an empty form`) sits beside a countable one (`in under a minute`)
 and neither is dressed up as the other. `@source` says where the need came from, so it can be argued
 with rather than re-litigated. `@open` keeps the unanswered question instead of inventing an answer,
-and `@ask` says whether it blocks a person or a command. `@ship` names a release **and** a string still
-in the file — so "this exists" is a claim the next session can check, not one it has to believe.
+and `@ask` says whether it blocks a person or a command. `@ship` names a release — or `unreleased`
+while the project has no release tag — **and** a string still in the file, so "this exists" is a
+claim the next session can check, not one it has to believe.
 
 ## Use it
 

@@ -16,6 +16,8 @@ a repository without the script is still installed.
 | a promise changed under an unchanged heading | `@then` or `@ship` moved without a card, a decision, or `[need:US-<n>]` in the commit message |
 | the summary's counts disagree | the block at the top of a journey volume was not recomputed |
 | a copy differs from `templates/` | this project's rule page is older or newer than the release it came from |
+| `note` that the record holds no need | the record is still the template; the `bootstrap` route or `rules/bootstrap.md` writes the first one |
+| a need exists but `cursor:` is empty | the record was not dated at the end of the pass; set `cursor:` to the date, release and commit |
 
 Reasons the counts are counted that way:
 

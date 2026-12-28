@@ -45,6 +45,8 @@ The product may run before anyone writes it down. Then the record's first job is
   it came from. A function the code implies still belongs here; the file it lives in does not.
 - A behaviour you could not confirm — the code exists, nobody has run it — keeps `@open` or
   `@todo`. `@ship` is a claim about availability, not about a merge.
+- A project with no release tag writes `@ship unreleased :: <path> :: <string>`; the release name
+  replaces `unreleased` when one is tagged.
 - A future need that is not yet ready for a horizon may remain without either plan marker; do not turn an
   `@open` or `@todo` line into `@plan_next` just to make the roadmap look full.
 - Never let one pass read as a complete inventory. Say in the moment's prose what you inspected and
@@ -54,8 +56,9 @@ The product may run before anyone writes it down. Then the record's first job is
 
 ## An anchor names a string
 
-`@ship 0.8.0 :: path :: a string still in that file`. The string is the cheapest thing that survives
-an edit above it: a heading, a function name, a sentence the file really says.
+`@ship 0.8.0 :: path :: a string still in that file`, or `@ship unreleased :: path :: string` while
+the project has no release tag. The string is the cheapest thing that survives an edit above it: a
+heading, a function name, a sentence the file really says.
 
 - Never a line number. The next commit invalidates it, and no check can tell a moved line from a
   deleted one.
@@ -72,8 +75,10 @@ write `@todo <reason>`; otherwise leave it out and let `review` ask.
 
 ## When the record is empty
 
-`journey.md` ships with a person, a cursor and one question. There is no placeholder to delete. Read
-`rules/bootstrap.md` and answer its three questions; the first need lands in a minute.
+`journey.md` ships with an empty `person:` and `cursor:` line and one question. There is no
+placeholder to delete. Read the product first; ask only the one question the repository cannot
+answer. `rules/bootstrap.md` says what the first pass writes, and the summary block lands in the same
+pass as the first need.
 
 ## A refusal is two lines
 

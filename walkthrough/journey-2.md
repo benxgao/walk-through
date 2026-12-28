@@ -11,8 +11,8 @@ one ID space.
 ## At a glance
 
 Product owner with an idea, a coding agent, and an unfinished record.
-shipped 20 / planned 0 / unverified 2 / open 6
-Questions to settle: US-37 (does a rewritten table stay honest), US-39 (how old the record is), US-42 (how an upgrade learns the new keywords)
+shipped 24 / planned 0 / unverified 2 / open 7
+Questions to settle: US-37 (does a rewritten table stay honest), US-39 (how old the record is), US-48 (may an install write the first need)
 
 ## 11 · Running a copy that fell behind
 
@@ -378,3 +378,61 @@ pair as one record.
 @then the check reads markers, `@open`, `@ask`, `@ship` anchors and summaries from both volumes
 @then `Timeline.md` carries every need from both volumes
 @ship 0.12.0 :: scripts/walkthrough-lint.sh :: Every volume is read as one record
+
+## 18 · Making the default record change
+
+Seven consumer copies were read on 2026-12-29: three held the template with no need, four held
+needs written once, and none held a single `@ship` line or a release tag. The default record does
+not change because nothing in the install, the routes or the check asks it to.
+
+@state the record is installed and its journey is still the template, or its needs were written once and never again
+
+### US-48 · Wants the first need to land as part of installing
+
+The install copies twelve files and reports the paths. The template's only prompt is a question
+addressed to a reader, and `bootstrap.md` is named once inside `discover`; no route starts from an
+empty record, so a session that installed the folder stops with the template still in place.
+
+@source 2026-12-29 — review of 7 consumer copies: 3 held the template with 0 needs
+@when installs walkthrough in a repository that already has product code
+@then the install runs the bootstrap route in the same session and journey.md holds a first need and a summary
+@then an empty repository is told one line that the first need comes from the first conversation
+@open Whether an install may write the first need from code alone, or asks the one question the repository cannot answer
+@ask decide
+@ship 0.13.0 :: SKILL.md :: ## bootstrap
+
+### US-49 · Wants a project with no release tag to say what exists today
+
+`@ship` names a release, a path and a string. None of the seven consumer projects has a tag, so the
+one marker that claims a behaviour exists today has no value a consumer can write; every need lands
+as planned or open and the record cannot answer what the product does now.
+
+@source 2026-12-29 — 0 `@ship` lines and 0 release tags across the 7 consumer copies
+@when a project has no release tag
+@then `@ship unreleased :: <path> :: <string>` records a behaviour that is in the product today
+@then the release name replaces `unreleased` when the project tags a release
+@ship 0.13.0 :: templates/rules/journey.md :: @ship unreleased
+
+### US-50 · Wants an ordinary change to keep the record current without being asked
+
+The pointer says to read the folder before adding a need, which only fires if a session already
+decided to add one. Nothing tells a session that a change it just made has a need to update, and
+`discover` does not recompute the summary or set the cursor.
+
+@source 2026-12-29 — the pointer, the `discover` route and the 4 single-burst consumer records
+@when a change touches a behaviour the record names
+@then the pointer in AGENTS.md says to update that need after the change, not only before adding one
+@then `discover` recomputes the summary block and sets `cursor:` in the same pass
+@ship 0.13.0 :: templates/AGENTS.md :: After a change
+
+### US-51 · Wants an installed copy to receive a changed rule page
+
+`install.sh` keeps every file that exists, so a rule page copied from an older release stays at
+that release forever. All seven consumer copies still carry the 0.8.0 rule pages while the linked
+skill is 0.12.1, and the routes added since point at pages those copies do not have.
+
+@source 2026-12-29 — all 7 consumer copies carry 0.8.0-era rule pages; none has rules/roadmap.md
+@when an install finds a rule page whose bytes equal a released template's bytes for that path
+@then it replaces that page with the current template and reports `updated`
+@then a page the project edited is kept and reported as kept
+@ship 0.13.0 :: scripts/install.sh :: untouched_copy
