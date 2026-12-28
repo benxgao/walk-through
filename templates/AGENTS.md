@@ -13,7 +13,8 @@ happens. Both end in the same file, and nobody fills in a form to get there.
 | File | Read it when | It holds |
 | --- | --- | --- |
 | `journey.md` | always | the product, and the summary at the top of it |
-| `persona.md` | asked who the product serves or how people use it | the one-page product context |
+| `journey-2.md` | when `journey.md` holds about twenty needs | the following moments, one ID space with `journey.md` |
+| `persona.md` | asked who the product serves or how people use it; before writing the first need | the one-page product context |
 | `rules/persona.md` | before creating or changing a persona | the persona shape and writing rules |
 | `roadmap.md` | asked what is planned, by stage and repository | the one-page delivery plan: MVP, Next, Later, Deferred |
 | `rules/roadmap.md` | before creating or changing the roadmap | the roadmap shape and writing rules |

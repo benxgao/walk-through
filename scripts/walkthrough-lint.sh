@@ -80,13 +80,13 @@ done
 # that shows a marker is an example.
 : > "$TMP.needs"
 for f in "${VOLUMES[@]}"; do
-  awk '
+  awk -v v="$(basename "$f")" '
     function emit() {
       if (id == "") return
-      if (!status)  print id "\tblank"
-      if (!placed)  print id "\tunplaced"
-      if (refused)  print id "\trefused"
-      if (plan_next && plan_later) print id "\tambiguous_plan"
+      if (!status)  print v "\t" id "\tblank"
+      if (!placed)  print v "\t" id "\tunplaced"
+      if (refused)  print v "\t" id "\trefused"
+      if (plan_next && plan_later) print v "\t" id "\tambiguous_plan"
     }
     /^### US-[0-9]+/ { emit(); id = $2; status = 0; placed = 0; refused = 0; plan_next = 0; plan_later = 0; next }
     id != "" && /^@(when|then|todo|refuse)([ \t]|$)/ { status = 1 }
@@ -97,7 +97,7 @@ for f in "${VOLUMES[@]}"; do
     END { emit() }
   ' "$f" >> "$TMP.needs"
 done
-while IFS=$'\t' read -r id what; do
+while IFS=$'\t' read -r v id what; do
   case "$what" in
     blank) warn "$id has no @when, @then, @todo or @refuse — a draft, fine to keep, worth a question" ;;
     ambiguous_plan) err "$id has both @plan_next and @plan_later — choose one plan horizon" ;;
@@ -190,22 +190,31 @@ else
 fi
 
 # --- markers -----------------------------------------------------------------
-unknown=$(grep -oE '^@[a-z_]+' "$JOURNEY" | sort -u |
+# Every volume is read as one record: a marker, an @ask, an @open or an anchor in journey-2.md
+# counts exactly as one in journey.md does.
+count_in_volumes() { cat "${VOLUMES[@]}" | grep -cE "$1" || true; }
+
+unknown=$(grep -hoE '^@[a-z_]+' "${VOLUMES[@]}" | sort -u |
   grep -vE '^@(person|state|when|then|source|open|ask|todo|refuse|reopen|ship|plan_next|plan_later)$' |
   tr '\n' ' ' || true)
 [ -n "$unknown" ] && err "unknown marker(s): $unknown—the markers are in $RULES"
 
 # @ask says who is blocking: a person decides, a command verifies. There is no third answer.
-bad_ask=$(grep -E '^@ask' "$JOURNEY" | grep -vcE '^@ask[[:space:]]+(decide|verify)[[:space:]]*$' || true)
+bad_ask=$(grep -hE '^@ask' "${VOLUMES[@]}" | grep -vcE '^@ask[[:space:]]+(decide|verify)[[:space:]]*$' || true)
 [ "${bad_ask:-0}" -gt 0 ] && err "$bad_ask @ask line(s) name neither decide nor verify"
 
-open=$(grep -c '^@open' "$JOURNEY" || true)
-asks=$(grep -c '^@ask' "$JOURNEY" || true)
-ask_decide=$(grep -cE '^@ask[[:space:]]+decide' "$JOURNEY" || true)
-ask_verify=$(grep -cE '^@ask[[:space:]]+verify' "$JOURNEY" || true)
+open=$(count_in_volumes '^@open')
+asks=$(count_in_volumes '^@ask')
+ask_decide=$(count_in_volumes '^@ask[[:space:]]+decide')
+ask_verify=$(count_in_volumes '^@ask[[:space:]]+verify')
 if [ "${open:-0}" -ne "${asks:-0}" ]; then
   warn "$open open question(s) and $asks @ask line(s) — one @ask per @open, or the next review triages the wrong list"
 fi
+
+shipped=$(count_in_volumes '^@ship')
+plan_next=$(count_in_volumes '^@plan_next[[:space:]]')
+plan_later=$(count_in_volumes '^@plan_later[[:space:]]')
+planned=$((plan_next + plan_later))
 
 # --- an anchor a person can re-check -----------------------------------------
 # @ship names a release, a path and a string still in that file. The tag is matched for presence,
@@ -213,7 +222,10 @@ fi
 # A path is read from the project the folder sits in, not from wherever the reader is standing.
 PROJ=$(cd "$(dirname "$ROOT")" 2>/dev/null && pwd)
 PROJ=${PROJ:-.}
-awk '/^@ship/ { print NR "\t" $0 }' "$JOURNEY" > "$TMP.ship"
+: > "$TMP.ship"
+for f in "${VOLUMES[@]}"; do
+  awk '/^@ship/ { print NR "\t" $0 }' "$f" >> "$TMP.ship"
+done
 pending=0
 unanchored=0
 while IFS=$'\t' read -r ln line; do
@@ -226,12 +238,15 @@ done < "$TMP.ship"
 [ "$unanchored" -gt 0 ] &&
   warn "$unanchored @ship line(s) name a release but no anchor — '@ship <release> :: <path> :: <string>'"
 
-awk -F'::' '/^@ship/ && NF >= 3 {
-  p = $2; s = $3
-  gsub(/^[ \t]+|[ \t]+$/, "", p); gsub(/^[ \t]+|[ \t]+$/, "", s)
-  if (s ~ /^\(anchor pending\)/) { print "pending\t" p; next }
-  print p "\t" s
-}' "$JOURNEY" > "$TMP.anchors"
+: > "$TMP.anchors"
+for f in "${VOLUMES[@]}"; do
+  awk -F'::' '/^@ship/ && NF >= 3 {
+    p = $2; s = $3
+    gsub(/^[ \t]+|[ \t]+$/, "", p); gsub(/^[ \t]+|[ \t]+$/, "", s)
+    if (s ~ /^\(anchor pending\)/) { print "pending\t" p; next }
+    print p "\t" s
+  }' "$f" >> "$TMP.anchors"
+done
 while IFS=$'\t' read -r path string; do
   [ -n "$path" ] || continue
   if [ "$path" = "pending" ]; then
@@ -251,21 +266,28 @@ done < "$TMP.anchors"
 # because a summary naming a need that does not exist is a wrong answer read first.
 if [ "$total" -eq 0 ]; then
   : # an empty record is the state rules/bootstrap.md exists for, and it has nothing to summarise
-elif ! grep -qs '^## At a glance' "$JOURNEY"; then
-  err "$JOURNEY has no '## At a glance' block at the top — a reader meets every need and no answer"
 else
-  awk '/^## At a glance/ { f = 1; next } /^## / { f = 0 } f' "$JOURNEY" > "$TMP.summary"
-  for id in $(grep -oE 'US-[0-9]+' "$TMP.summary" | sort -u || true); do
-    grep -qx "${id#US-}" "$TMP.ids" || err "the summary names $id, which is not a need in this folder"
-  done
+  for f in "${VOLUMES[@]}"; do
+    vrel=$(basename "$f")
+    if ! grep -qs '^## At a glance' "$f"; then
+      err "$vrel has no '## At a glance' block at the top — a reader meets every need and no answer"
+      continue
+    fi
+    awk '/^## At a glance/ { f = 1; next } /^## / { f = 0 } f' "$f" > "$TMP.summary"
+    for id in $(grep -oE 'US-[0-9]+' "$TMP.summary" | sort -u || true); do
+      grep -qx "${id#US-}" "$TMP.ids" || err "the summary in $vrel names $id, which is not a need in this folder"
+    done
 
-  shipped=$(grep -c '^@ship' "$JOURNEY" || true)
-  plan_next=$(grep -c '^@plan_next[[:space:]]' "$JOURNEY" || true)
-  plan_later=$(grep -c '^@plan_later[[:space:]]' "$JOURNEY" || true)
-  planned=$((plan_next + plan_later))
-  counts="shipped $shipped / planned $planned / unverified $unplaced / open $open"
-  grep -qsF -- "$counts" "$TMP.summary" ||
-    warn "the summary's counts are stale — it should read '$counts'"
+    vshipped=$(grep -c '^@ship' "$f" || true)
+    vnext=$(grep -c '^@plan_next[[:space:]]' "$f" || true)
+    vlater=$(grep -c '^@plan_later[[:space:]]' "$f" || true)
+    vplanned=$((vnext + vlater))
+    vopen=$(grep -c '^@open' "$f" || true)
+    vunplaced=$(awk -F'\t' -v v="$vrel" '$1 == v && $3 == "unplaced"' "$TMP.needs" | grep -c . || true)
+    counts="shipped $vshipped / planned $vplanned / unverified $vunplaced / open $vopen"
+    grep -qsF -- "$counts" "$TMP.summary" ||
+      warn "the summary in $vrel has stale counts — it should read '$counts'"
+  done
 fi
 
 # --- the copy is the product --------------------------------------------------
@@ -315,8 +337,8 @@ fi
 
 # --- what the record holds ----------------------------------------------------
 stories=$total
-sources=$(grep -c '^@source' "$JOURNEY" || true)
-todo=$(grep -c '^@todo' "$JOURNEY" || true)
+sources=$(count_in_volumes '^@source')
+todo=$(count_in_volumes '^@todo')
 rows=$(grep -cE '^\| [0-9]{4}-[0-9]{2}-[0-9]{2} \|' "$ROOT/decisions/README.md" 2>/dev/null || true)
 rows=${rows:-0}
 if [ "${refused:-0}" -ne "$rows" ]; then

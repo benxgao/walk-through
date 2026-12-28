@@ -20,7 +20,7 @@ The script reads the newest release tag, puts the checkout in `~/.walkthrough`, 
 Nothing is written outside `~/.walkthrough`, `walkthrough/`, `AGENTS.md` and one line of `.gitignore`.
 
 ```text
-  clone    https://github.com/benxgao/walk-through at v0.11.0
+  clone    https://github.com/benxgao/walk-through at v0.12.0
   linked   ~/.agents/skills
   pointer  AGENTS.md (added)
   ignore   .agents/skills/ (added)
@@ -38,7 +38,7 @@ Nothing is written outside `~/.walkthrough`, `walkthrough/`, `AGENTS.md` and one
   wrote    walkthrough/rules/writing.md (added)
   seek     flow-trail/ found (edge declared in walkthrough/AGENTS.md, one row in flow-trail/usage.md)
 
-  walkthrough 0.11.0
+  walkthrough 0.12.0
 ```
 
 The `seek` line is the handshake described below. Without a board it reads
@@ -60,7 +60,7 @@ somewhere other than the current directory.
 The record is Markdown. If you would rather not run anything:
 
 ```bash
-base=https://raw.githubusercontent.com/benxgao/walk-through/v0.11.0/templates
+base=https://raw.githubusercontent.com/benxgao/walk-through/v0.12.0/templates
 for f in AGENTS.md journey.md persona.md roadmap.md Timeline.md decisions/README.md \
          rules/journey.md rules/writing.md rules/checking.md rules/bootstrap.md rules/persona.md \
          rules/roadmap.md; do
@@ -85,8 +85,8 @@ Read `walkthrough/AGENTS.md` before adding a need; change the journey, not a sum
 | --- | --- |
 | `walkthrough/AGENTS.md` | the start-up page: what to read, and what the folder never does |
 | `walkthrough/journey.md` | one person, one question — your first need replaces it |
-| `walkthrough/persona.md` | who the product serves, and how those people use it |
-| `walkthrough/roadmap.md` | what each repository delivers, with which technology, in which stage |
+| `walkthrough/persona.md` | who the product serves, and how those people use it; cited by the journey, not repeated |
+| `walkthrough/roadmap.md` | what each repository delivers, with which technology, in which stage; lines cite `(US-<n>)`, a ticked box means delivered |
 | `walkthrough/Timeline.md` | what is built; rewritten by the roadmap, never edited |
 | `walkthrough/rules/journey.md` | the format: markers, rules, the shape |
 | `walkthrough/rules/writing.md` | what may be written where, and when it is read |
@@ -99,7 +99,8 @@ Read `walkthrough/AGENTS.md` before adding a need; change the journey, not a sum
 | `.gitignore` | `.agents/skills/`, because the skill's source is not your code |
 
 No `package.json`, no `cucumber.mjs`, no `tests/`. A second install writes nothing and says
-`(already there)` for every path.
+`(already there)` for every path. A record past about twenty needs may add `walkthrough/journey-2.md`
+itself; the check reads both volumes as one ID space.
 
 ## Installed next to flow-trail
 

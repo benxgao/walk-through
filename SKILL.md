@@ -70,7 +70,9 @@ the generated `Timeline.md`.
    `templates/roadmap.md` shape.
 3. Keep the compact roadmap format: `## Stage` for `MVP`, `Next`, `Later` in that order, then one
    `## Repo — <repository name>` per repository under each stage, then a checkbox list of
-   `- [ ] **Feature or item** — the technology it uses`, and `## Deferred` at the end.
+   `- [ ] **Feature or item** — the technology it uses`, and `## Deferred` at the end. A line that
+   comes from a journey need cites it as `(US-<n>)`; `- [x]` means the repository delivers the item
+   today.
 4. Give every `Next` line its `trigger:`, every `Later` line its `evidence:`, every `Deferred` line its
    reason. One feature sits in one stage. Name the technology; write `technology open` when it is not
    chosen. Do not add IDs, dates, estimates, owners or a second schema.
@@ -147,9 +149,9 @@ This is the one route to ask a confirming question, because a `@refuse` never ge
 ## roadmap
 
 Send this when the person asks what is built, what comes next, what stays later, or what was dropped —
-not on every session. Read the `@ship`, `@plan_next`, `@plan_later` and `@refuse` lines, then rewrite
-`walkthrough/Timeline.md` whole from them: one row per need with its status, plan text or release,
-anchor when one exists, and the date it last moved. The first line says it is generated. Reply with the
+not on every session. Read the `@ship`, `@plan_next`, `@plan_later` and `@refuse` lines from `journey.md` and, when it
+exists, `journey-2.md`, then rewrite `walkthrough/Timeline.md` whole from them: one row per need with
+its status, plan text or release, anchor when one exists, and the date it last moved. The first line says it is generated. Reply with the
 lists by horizon and need ID, plus one clause each. `@open` and `@todo` explain blockers or incomplete
 records; they do not become a plan horizon by themselves. Never restate an outcome; point at the need.
 
@@ -157,7 +159,7 @@ records; they do not become a plan horizon by themselves. Never restate an outco
 
 `scripts/walkthrough-lint.sh [walkthrough]` reports duplicate IDs, numbers out of order, needs with no
 status and no content, an unknown marker, an `@open` with no `@ask`, an `@ship` with no anchor or an
-anchor whose string is gone, a summary block whose counts are stale, a refusal the index does not
+anchor whose string is gone, a volume's summary block whose counts are stale, a refusal the index does not
 carry, a promise rewritten under an unchanged heading, and a copy that drifted from `templates/`. When
 a copy's text is exactly a release's template and the template has changed since, the warning names
 that release. One drift is allowed and expected: a copy the install has joined to a board carries the

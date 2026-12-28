@@ -28,7 +28,8 @@ Keep the compact roadmap structure:
 3. Under each stage, one `## Repo — <repository name>` per repository that has work in that stage.
    Skip a repository that has nothing in the stage.
 4. Under each repository, a checkbox list. One line is one feature or one technology item:
-   `- [ ] **Feature or item** — the technology it uses, in a short clause.`
+   `- [ ] **Feature or item** — the technology it uses, in a short clause.` A line that comes from
+   a journey need cites it as `(US-<n>)`.
 5. `## Deferred` — items deliberately not built, each with its reason or the condition that would
    bring it back.
 
@@ -51,6 +52,12 @@ A feature has exactly one stage. It does not appear in two stages under two name
 from a skeleton to a real product line, the skeleton line stays in MVP and the business line appears
 in Next.
 
+## A ticked box
+
+`- [x]` means the repository delivers the item today; `- [ ]` means it does not yet. The box is the
+only status a line carries: do not add a status word, date or owner beside it. A delivered item stays
+in the stage it was built in.
+
 ## Writing rules
 
 - Keep the page short enough to read in one pass.
@@ -60,8 +67,8 @@ in Next.
 - Write concrete repository names and concrete items; no filler.
 - Every `Next` line carries its trigger; every `Later` line carries its evidence condition; every
   `Deferred` line carries its reason.
-- Do not copy a journey need or a persona into the roadmap; cite `walkthrough/journey.md` or
-  `walkthrough/persona.md` when an item comes from one.
+- Do not copy a journey need or a persona into the roadmap; cite `walkthrough/journey.md` as
+  `(US-<n>)` or `walkthrough/persona.md` when an item comes from one.
 - Do not write estimates, schedules, or owners. The roadmap says what and in which stage, not when.
 - Do not keep a second copy of the roadmap in a project document tree. If a project already has one
   under `docs/`, change this page first and bring the copy in line in the same session.

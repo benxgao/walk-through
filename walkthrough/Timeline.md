@@ -51,8 +51,10 @@ they name none.
 | US-38 | shipped | 0.8.0 | walkthrough/rules/writing.md :: ## A refusal is two lines | 2026-12-03 |
 | US-39 | shipped | 0.8.0 | walkthrough/rules/checking.md :: ## When the record is behind the code | 2026-12-03 |
 | US-40 | shipped | 0.8.0 | walkthrough/rules/checking.md :: Three commands a person runs | 2026-12-03 |
-| US-41 | shipped | 0.8.0 | scripts/walkthrough-lint.sh :: journey-2.md | 2026-12-03 |
+| US-41 | shipped | 0.8.0 | scripts/walkthrough-lint.sh :: journey-2.md | 2026-12-29 |
 | US-42 | shipped | 0.9.0 | scripts/walkthrough-lint.sh :: At a glance | 2026-12-03 |
 | US-43 | shipped | 0.9.0 | SKILL.md :: ## persona | 2026-12-24 |
 | US-44 | shipped | 0.10.0 | templates/rules/journey.md :: `@plan_next` | 2026-12-24 |
 | US-45 | shipped | 0.11.0 | SKILL.md :: ## delivery roadmap | 2026-12-25 |
+| US-46 | shipped | 0.12.0 | walkthrough/rules/journey.md :: The persona is cited, not restated | 2026-12-29 |
+| US-47 | shipped | 0.12.0 | scripts/walkthrough-lint.sh :: Every volume is read as one record | 2026-12-29 |

@@ -5,6 +5,33 @@ where a rule change is a `MAJOR` for every consumer copy already in the wild.
 
 ## [Unreleased]
 
+## [0.12.0] — 2026-12-29
+
+The journey, persona and roadmap pages now cite each other instead of restating each other. A
+journey header names the same role as the primary persona and points at `walkthrough/persona.md`;
+roadmap lines that come from a need cite it as `(US-<n>)`, and `- [x]` means the repository delivers
+the item today. A journey past about twenty needs can split into `journey-2.md`, and the check reads
+counts, markers and anchors across both volumes.
+
+### Added
+
+- **`journey-2.md` second volume** — both files share one ID space, each opens with its own
+  `## At a glance`, and the lint reads markers, `@ask`, `@open`, `@ship` anchors and summaries from
+  both volumes.
+- **Journey rule § A second volume** in `templates/rules/journey.md`.
+- **Roadmap checkbox meaning and `(US-<n>)` citations** in `templates/rules/roadmap.md` and
+  `templates/roadmap.md`.
+- Journey needs US-46 and US-47.
+
+### Changed
+
+- `templates/rules/journey.md` says `person:` is the primary persona's role name in
+  `walkthrough/persona.md` and the summary's first line starts with the same words.
+- The startup table names `journey-2.md` and says when to read `persona.md`.
+- `walkthrough/persona.md` is filled for this repository; `walkthrough/roadmap.md` cites needs and
+  ticks delivered boxes.
+- The skill's `roadmap` route reads both journey volumes into `Timeline.md`.
+
 ## [0.11.0] — 2026-12-25
 
 Walkthrough now carries a reusable delivery roadmap page beside the persona. The page keeps the compact

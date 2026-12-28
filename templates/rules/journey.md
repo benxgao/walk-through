@@ -86,6 +86,9 @@ can be checked today:
 6. **Every need keeps a visible status.** Draft, `@todo` or `@refuse`. A need that quietly
    disappears between sessions is the one outcome this folder exists to prevent.
 7. **Every open question says who is blocking it.** One `@ask` per `@open`, `<person>` or `<command>`.
+8. **The persona is cited, not restated.** `person:` is the primary persona's role name in
+   `walkthrough/persona.md`, and the summary's first line starts with the same words; a need that
+   comes from the persona cites `walkthrough/persona.md` in `@source`.
 
 ## The summary at the top
 
@@ -100,7 +103,8 @@ shipped 25 / planned 2 / unverified 3 / open 18
 Questions to settle: US-31 (where the product stands), US-32 (who is blocking), US-38 (what a refusal looks like)
 ````
 
-- The first line is the person, in the same words as `person:`.
+- The first line starts with the person, in the same words as `person:`; `person:` is the role name
+  the primary persona carries in `walkthrough/persona.md`.
 - The second counts needs four ways. `shipped` carries `@ship`, `planned` carries either plan marker,
   `unverified` has none of `@ship` / `@plan_next` / `@plan_later` / `@refuse`, and `open` counts `@open` lines.
 - The third names the three questions to answer next, by ID, with half a sentence. Fewer is allowed.
@@ -133,6 +137,18 @@ of anything: every row points at the need's marker and its evidence.
 A delivery plan by stage and repository — MVP, Next, Later, Deferred — is a separate page,
 `walkthrough/roadmap.md`, with its shape in `rules/roadmap.md`. `Timeline.md` is generated from needs;
 `roadmap.md` is written by a person and names repositories and technology. Neither replaces the other.
+The table carries every need from every volume.
+
+## A second volume
+
+A journey past about twenty needs may split: `journey.md` keeps the first moments and
+`journey-2.md` holds the following ones.
+
+- Both files share one ID space: an ID is unique across the pair and rises in the order the needs
+  appear in its own file.
+- Each volume opens with its own `## At a glance`; its counts describe the needs in that volume.
+- `person:` is repeated in `journey-2.md`; the `cursor:` line stays on `journey.md`.
+- The check reads markers, `@ask`, `@open`, `@ship` anchors and summaries from both volumes.
 
 ## Why this shape and not BDD's own
 

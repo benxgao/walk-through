@@ -1,7 +1,9 @@
 # Roadmap — <product name>
 
 What the product delivers, by stage and by repository. Keep this page to one readable pass: which
-features and which technology each repository delivers, and in which stage.
+features and which technology each repository delivers, and in which stage. Tick a box `- [x]` when
+the repository delivers the item today; cite a journey need as `(US-<n>)` when the item comes from
+one.
 
 ## Stage
 
