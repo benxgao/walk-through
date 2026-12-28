@@ -10,8 +10,9 @@ Detail behind these conclusions: [`findings.md`](./findings.md).
 
 ## Outcome
 
-Measured 2026-12-29 after P5, before the card closed. The rule changes are prepared uncommitted for
-Ben to commit, tag and release as `0.12.0`.
+Published 2026-12-29 as `v0.12.0` at
+https://github.com/benxgao/walk-through/releases/tag/v0.12.0 (commit `f842cf1`). Measured after P5,
+before the card closed.
 
 | Metric | Before | After | Command | Verify |
 | --- | --- | --- | --- | --- |
@@ -60,8 +61,6 @@ Ben to commit, tag and release as `0.12.0`.
 
 ## Residual
 
-- **The commit, tag and GitHub release for `0.12.0`** — Ben owns them; the working tree holds the
-  prepared changes and `@ship 0.12.0` anchors.
 - **The lint does not check that `person:` equals the first summary line** — it is a rule in
   `walkthrough/rules/journey.md`; a reader or a later check has to notice drift.
 - **`cursor:` still names 2026-12-03 · 0.8.0 · b12b7c1** — updating it is the separate reconciliation
