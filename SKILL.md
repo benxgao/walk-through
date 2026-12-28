@@ -96,9 +96,9 @@ or a release that shipped with nothing saying so. The product is the source, not
    `@todo`, never `@ship`, and give every `@open` its `@ask`.
 5. Put the pass in its own moment. The prose says what you inspected and what you did not, so the next
    reader sees the edge of what is known.
-6. Finish the record, not just the needs: recompute the summary block at the top of `journey.md`, set
-   `cursor:` to today, the release and the commit, and ask for `roadmap` so `Timeline.md` matches.
-   Never call the inventory complete.
+6. Finish the record, not just the needs: recompute the summary block at the top of each journey
+   volume, set `cursor:` to today, the release and the commit, and ask for `roadmap` so `Timeline.md`
+   matches. Never call the inventory complete.
 
 Do not ask what the product does; read it. Ask only when two sources contradict each other, and the
 answer decides `@ship` against `@open`.
@@ -121,12 +121,13 @@ cannot fix. `walkthrough/rules/writing.md` § Writing it is unobserved work is t
 6. Keep what is undecided: `@open` in the sentence it was asked in, and one `@ask` under it saying
    whether a person or a command settles it. Never fill it with plausible behavior.
 
-Edit `walkthrough/journey.md` only. A need may stay incomplete; save it anyway and say what is missing
-in one line, not as a question list. An empty record is what `walkthrough/rules/bootstrap.md` is for.
+Edit the journey only — `walkthrough/journey.md`, or `walkthrough/journey-2.md` when the record has a
+second volume. A need may stay incomplete; save it anyway and say what is missing in one line, not as
+a question list. An empty record is what `walkthrough/rules/bootstrap.md` is for.
 
 ## review
 
-Read the whole file and name what is still open, split by who is blocking it: the `@open` questions
+Read every journey volume and name what is still open, split by who is blocking it: the `@open` questions
 tagged `@ask decide` are the ones to put in front of the person, and the `@ask verify` ones are work for a
 command. Also name every `@todo` and every need that has prose but no `@when`. In one paragraph, not a
 checklist. Ask which of the person's questions they want to settle now, once; never answer them
@@ -135,9 +136,9 @@ yourself.
 ## answer
 
 The person asks what the product is, why a need exists, or what was turned down. Read
-`walkthrough/journey.md`, `walkthrough/Timeline.md` and `walkthrough/decisions/README.md`. Reply with
-the moment, the need ID and the source or decision behind it — three lines. Do not summarize the folder
-back at them.
+`walkthrough/journey.md`, `walkthrough/journey-2.md` when it exists, `walkthrough/Timeline.md` and
+`walkthrough/decisions/README.md`. Reply with the moment, the need ID and the source or decision behind
+it — three lines. Do not summarize the folder back at them.
 
 ## decide
 

@@ -34,7 +34,7 @@ Source: `walkthrough/decisions/2026-11-24-the-home-and-the-first-journey.md` —
 - A card in another repository is a card about that repository. Every path in `walkthrough/` was
   already escaping into a consumer's tree, and the extraction drill was going to be the first time
   anyone noticed.
-- The card's P1 asks for one scenario failing for the right reason. A journey about a chatbot nobody
+- The card's P1 asks for one scenario failing for the right reason. A journey about a product nobody
   has built produces seven failures and teaches nothing; a journey about a folder that exists
   produces five passes and one honest red where the compile verb is missing.
 - A consumer repository keeps its own journey. It is written there, during the install test, by the

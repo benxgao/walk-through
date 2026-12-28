@@ -20,7 +20,7 @@ The script reads the newest release tag, puts the checkout in `~/.walkthrough`, 
 Nothing is written outside `~/.walkthrough`, `walkthrough/`, `AGENTS.md` and one line of `.gitignore`.
 
 ```text
-  clone    https://github.com/benxgao/walk-through at v0.12.0
+  clone    https://github.com/benxgao/walk-through at v0.12.1
   linked   ~/.agents/skills
   pointer  AGENTS.md (added)
   ignore   .agents/skills/ (added)
@@ -38,7 +38,7 @@ Nothing is written outside `~/.walkthrough`, `walkthrough/`, `AGENTS.md` and one
   wrote    walkthrough/rules/writing.md (added)
   seek     flow-trail/ found (edge declared in walkthrough/AGENTS.md, one row in flow-trail/usage.md)
 
-  walkthrough 0.12.0
+  walkthrough 0.12.1
 ```
 
 The `seek` line is the handshake described below. Without a board it reads
@@ -60,7 +60,7 @@ somewhere other than the current directory.
 The record is Markdown. If you would rather not run anything:
 
 ```bash
-base=https://raw.githubusercontent.com/benxgao/walk-through/v0.12.0/templates
+base=https://raw.githubusercontent.com/benxgao/walk-through/v0.12.1/templates
 for f in AGENTS.md journey.md persona.md roadmap.md Timeline.md decisions/README.md \
          rules/journey.md rules/writing.md rules/checking.md rules/bootstrap.md rules/persona.md \
          rules/roadmap.md; do
@@ -132,7 +132,7 @@ and keep `compact` in the matcher so a long session does not forget after the co
 The same paste. It reads the newest tag, moves `~/.walkthrough` to it, and leaves your `walkthrough/`
 alone — your needs are yours, and the installer only writes a file that is missing. A page the release
 added, or one your copy never had, is written on that run; a page you edited stays exactly as you left
-it. In this release that includes `walkthrough/roadmap.md` and `walkthrough/rules/roadmap.md`.
+it — `walkthrough/roadmap.md` and `walkthrough/rules/roadmap.md` arrived that way in 0.11.0.
 
 What does move is the skill and the rule-page templates, and that is where a copy can fall behind:
 a `walkthrough/AGENTS.md` or `walkthrough/rules/*.md` copied from an older release keeps the older rule

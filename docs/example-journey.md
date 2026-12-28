@@ -2,7 +2,7 @@
 
 This is what a real first session looks like. Four needs, two open questions, one invented number, one
 heading that names a screen instead of a person. It is here so a first-time reader can see the shape
-without reading this repository's own record, which is forty needs deep and not what a first pass looks
+without reading this repository's own record, which is forty-seven needs deep and not what a first pass looks
 like.
 
 Do not copy the defects. [`rules/writing.md`](../templates/rules/writing.md) says what each one costs.

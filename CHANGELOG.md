@@ -5,6 +5,24 @@ where a rule change is a `MAJOR` for every consumer copy already in the wild.
 
 ## [Unreleased]
 
+## [0.12.1] — 2026-12-29
+
+Documentation and example cleanup. The rule pages, README and journey needs now use walkthrough's own
+product in every example, and the README leads with the three pages that cite each other and the second
+journey volume. The skill and rule pages also read both journey volumes wherever they point at the
+journey.
+
+### Changed
+
+- The example record in `templates/rules/journey.md`, the first-need example in
+  `templates/rules/bootstrap.md`, the README walkthrough and `walkthrough/journey.md` US-3, US-4 and
+  US-9 now describe walkthrough's own product instead of an unrelated chat product.
+- README rewritten around the three citing pages, the second volume and the current check output;
+  stale counts and examples refreshed.
+- `SKILL.md` (`record`, `discover`, `review`, `answer`) and `templates/rules/checking.md` and
+  `templates/rules/writing.md` name `journey-2.md` or both volumes where they named only `journey.md`.
+- `docs/install.md` names `v0.12.1` and no longer calls the roadmap pages new in the current release.
+
 ## [0.12.0] — 2026-12-29
 
 The journey, persona and roadmap pages now cite each other instead of restating each other. A

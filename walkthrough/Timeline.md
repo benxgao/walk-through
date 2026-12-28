@@ -13,8 +13,8 @@ they name none.
 | --- | --- | --- | --- | --- |
 | US-1 | shipped | 0.4.0 | walkthrough/rules/journey.md :: A need may be incomplete. | 2026-11-30 |
 | US-2 | shipped | 0.4.0 | walkthrough/rules/journey.md :: Prose is never parsed. | 2026-12-03 |
-| US-3 | shipped | 0.4.0 | walkthrough/rules/journey.md :: An outcome is words, not necessarily a number. | 2026-12-03 |
-| US-4 | shipped | 0.4.0 | walkthrough/rules/journey.md :: what is still undecided, in the words it was asked in | 2026-12-03 |
+| US-3 | shipped | 0.4.0 | walkthrough/rules/journey.md :: An outcome is words, not necessarily a number. | 2026-12-29 |
+| US-4 | shipped | 0.4.0 | walkthrough/rules/journey.md :: what is still undecided, in the words it was asked in | 2026-12-29 |
 | US-5 | shipped | 0.4.0 | walkthrough/rules/writing.md :: An observation is a source. | 2026-11-30 |
 | US-6 | shipped | 0.4.0 | scripts/walkthrough-lint.sh :: two needs share an id | 2026-12-03 |
 | US-7 | refused | — | — | 2026-12-03 |

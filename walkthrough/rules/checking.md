@@ -14,7 +14,7 @@ a repository without the script is still installed.
 | `refused N` | needs whose block carries `@refuse`, not lines that begin with it |
 | a broken anchor | the string a `@ship` names is gone from the file it points at |
 | a promise changed under an unchanged heading | `@then` or `@ship` moved without a card, a decision, or `[need:US-<n>]` in the commit message |
-| the summary's counts disagree | the block at the top of `journey.md` was not recomputed |
+| the summary's counts disagree | the block at the top of a journey volume was not recomputed |
 | a copy differs from `templates/` | this project's rule page is older or newer than the release it came from |
 
 Reasons the counts are counted that way:
@@ -36,11 +36,11 @@ Reasons the counts are counted that way:
 Three commands a person runs, none of them shipped by this product:
 
 ```bash
-grep -n 'scripts/install.sh' walkthrough/journey.md   # which needs name this path
-awk '/^### US-/{id=$2} /^@(plan_next|plan_later)/{print id, $0}' walkthrough/journey.md   # future horizons
-grep -c '^@plan_next[[:space:]]' walkthrough/journey.md   # how many are next
-grep -c '^@plan_later[[:space:]]' walkthrough/journey.md   # how many are later
-grep -c '^@ask[[:space:]]*decide' walkthrough/journey.md   # how many wait on a person
+grep -n 'scripts/install.sh' walkthrough/journey*.md   # which needs name this path
+awk '/^### US-/{id=$2} /^@(plan_next|plan_later)/{print id, $0}' walkthrough/journey*.md   # future horizons
+grep -c '^@plan_next[[:space:]]' walkthrough/journey*.md   # how many are next
+grep -c '^@plan_later[[:space:]]' walkthrough/journey*.md   # how many are later
+grep -c '^@ask[[:space:]]*decide' walkthrough/journey*.md   # how many wait on a person
 ```
 
 The third used to be the hard one: an open question carried no owner, so every open question looked

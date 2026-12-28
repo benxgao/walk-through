@@ -60,13 +60,13 @@ A stranger arriving at the front page met a repository map first and a reason se
 part they came for: every session re-derives a product the chat no longer holds.
 
 @source 2026-12-02 — `CHANGELOG.md` :: `## [0.7.0]` → `README.md` rewritten around the two jobs
-@source 2026-12-02 — `README.md` :: `## The problem, in one file`, `## Two jobs, one file`, `## Where it fits`
+@source 2026-12-02 — `README.md` :: `## The problem, in one record`, `## Two jobs, one record`, `## Where it fits`
 
 @when opens the front page with no prior knowledge of the product
 @then the problem is stated before the folder structure
 @then two uses are shown as sessions — one before anything is built, one after the first release
 @then where the product sits beside `AGENTS.md`, flow-trail and sddio is named in one place
-@ship 0.7.0 :: README.md :: ## The problem, in one file
+@ship 0.7.0 :: README.md :: ## The problem, in one record
 
 ### US-28 · Wants to be told that a copy of the rule is older than the release
 

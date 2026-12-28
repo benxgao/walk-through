@@ -10,32 +10,35 @@ This page is the format. What may be written where, and what a report means, are
 
 ````markdown
 ---
-person: First-time visitor
+person: Product owner
 cursor: 2026-12-03 · 0.8.0 · a1b2c3d
 ---
 
-# First-time visitor
+# Product owner
 
-## 1 · Opens the chat and gets stuck
+## 1 · Starting from an idea that only lives in a conversation
 
-The input box is empty, and they do not know what to say first.
+The idea is clear enough to say out loud, and nothing in the repository says it yet.
 
-@state Signed up, but has not started a conversation
+@state an idea exists in a conversation that has ended
 
-### US-1 · Wants a way to get started right away
+### US-1 · Wants to start from what they can already say
+
+They have two sentences about the product and no specification. A record that waits for every field
+loses the only thing they know.
 
 @source 2026-11-30, first conversation with the owner
 
-@when Opens the chat page
-@then Exactly 3 topics are available to choose from
-@then At first glance, the page should not look like a blank form
-@ship 0.7.0 :: walkthrough/rules/journey.md :: Prose is for the reader
+@when reads walkthrough/journey.md
+@then the need is on the page before it is complete
+@then an outcome is allowed to stay in words
+@ship 0.8.0 :: walkthrough/rules/journey.md :: A need may be incomplete.
 
-### US-2 · Wants to see how others start a chat
+### US-2 · Wants to see what is still undecided without hunting for it
 
-@when Opens the example for any topic
-@then Shows a conversation with at least 4 turns
-@open Should example conversations be labelled as fictional?
+@when reads walkthrough/journey.md
+@then every open question is visible without the chat
+@open whether a list at the top is enough, or whether open questions need their own view
 @ask decide
 ````
 
@@ -79,8 +82,9 @@ can be checked today:
 2. **A need may be incomplete.** Record what is known and leave the rest as `@open`. A missing
    `@then` is not a defect, and a session never waits for a complete story before saving one.
 3. **An outcome is words, not necessarily a number.** A count or comparison is welcome when someone
-   knows it. "At first glance, the page should not look like a blank form" is a real outcome;
-   inventing `buttons <= 3` so it looks checkable is the failure this rule exists to stop.
+   knows it. "The first page should not feel overwhelming to someone opening it for the first time"
+   is a real outcome; inventing `sections <= 3` so it looks checkable is the failure this rule exists
+   to stop.
 4. **Prose is never parsed.** If a machine needs it, it moves into a marker.
 5. **IDs are assigned once.** Delete a need and the number is gone — never renumber, never reuse.
 6. **Every need keeps a visible status.** Draft, `@todo` or `@refuse`. A need that quietly

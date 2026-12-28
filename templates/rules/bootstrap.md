@@ -8,36 +8,37 @@ edit: a person who answers one sentence has already given the record something t
 ## Three questions
 
 1. **Who is this for, and what do they do today instead?** → `person:` and the `#` line. Write them
-   as someone with a want: `a first-time visitor with nothing to say in an empty chat box`.
+   as someone with a want: `a product owner with an idea, a coding agent, and no record yet`.
 2. **Where does their pass start, and what is already true there?** → `## 1 · <moment>` and
-   `@state`: `@state Signed up, no conversation started`.
+   `@state`: `@state an idea exists in a conversation that has ended`.
 3. **What do they want at that moment, in their words?** → `### US-1 · <need>`, then `@when` if they
    said it, `@then` in the words they used, and `@source`.
 
 ## What the first need looks like
 
 ```markdown
-## 1 · Opening a conversation with nothing to say
+## 1 · Starting from an idea in a conversation that has ended
 
-@state Signed in, no conversation started
+@state an idea exists in a conversation that has ended
 
-### US-1 · Wants something to click instead of a blank box
+### US-1 · Wants to start from what they can already say
 
-They freeze at the empty input. "Type something" is not an answer.
+They have two sentences and no specification. A form that asks for a number before it accepts the
+feeling loses the only thing they know.
 
 @source 2026-12-03 — the first conversation with the owner
 
-@when opens the conversation page
-@then three topics are there to click
-@open whether three is the right number, or just the easiest one to show
+@when opens the repository with a coding agent
+@then the first need is on the page before it is complete
+@open whether a need may land without every field, or has to wait for them
 @ask decide
 
-### US-2 · Wants the example to show a whole conversation
+### US-2 · Wants to know the summary still matches the needs
 
 @source 2026-12-03 — the same conversation
 
-@then the example shows at least four turns
-@open how long an example should be before it stops being an example
+@then the counts at the top match the needs below
+@open whether a stale summary should warn or fail
 @ask verify
 ```
 

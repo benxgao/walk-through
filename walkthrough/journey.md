@@ -67,12 +67,12 @@ The useful question is the one they had not asked themselves, and it arrives one
 
 ### US-3 · Wants a vague worry to stay a worry, not become a fake number
 
-"The first page should not feel overwhelming" is the requirement. A count of buttons is not a better
+"The record should not feel like a form to fill" is the requirement. A count of fields is not a better
 version of it; it is a smaller, different claim that happens to be checkable.
 
 @when looks again at what was recorded after that answer
-@then the first page does not feel overwhelming to someone opening it for the first time
-@todo judged by reading the record and the page with the owner; no step implements a feeling
+@then the record does not feel like a form to someone opening it for the first time
+@todo judged by reading the record with the owner; no step implements a feeling
 @ship 0.4.0 :: walkthrough/rules/journey.md :: An outcome is words, not necessarily a number.
 
 ### US-4 · Wants to see what is still undecided without hunting for it
@@ -81,7 +81,7 @@ An open question that lives only in the transcript is lost by the next session.
 
 @when reads walkthrough/journey.md
 @then every open question is visible without the chat
-@open whether a count of topics is the right first move, or just the easiest one to measure
+@open whether a list at the top is enough, or whether open questions need their own view
 @ask decide
 @ship 0.4.0 :: walkthrough/rules/journey.md :: what is still undecided, in the words it was asked in
 
@@ -154,16 +154,16 @@ are hints, not a form that must be filled before a useful story can be recorded.
 @ask decide
 @todo prompt-to-story behavior has not been demonstrated in a real project
 
-For example, a chatbot idea can begin with a few lines, without filling every field:
+For example, a product idea can begin with a few lines, without filling every field:
 
-> Need: Ask a website chatbot a question using a product knowledge base as a source.
-> `@when` Someone asks a question on the product website.
-> `@then` The chatbot draws on information from the corpus.
-> `@source` A chatbot example in the original discussion.
-> `@open` Who is the chatbot for, and what should happen when the corpus has no answer?
+> Need: Record what the product does today and what its owner hopes it will do later.
+> `@when` Someone asks a coding agent what the product does.
+> `@then` The record names the current functions and keeps desired ones separate.
+> `@source` A product-idea example in the original discussion.
+> `@open` Who reads the record, and what should happen when a function cannot be confirmed?
 
-A specific implementation preference from the same prompt is not evidence that a particular answer
-behavior has been agreed. These lines are an interpretation to correct, not an approved chatbot spec.
+A specific implementation preference from the same prompt is not evidence that a particular
+behavior has been agreed. These lines are an interpretation to correct, not an approved product spec.
 
 ### US-10 · Wants to add to the product record without starting over
 

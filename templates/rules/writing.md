@@ -49,8 +49,8 @@ The product may run before anyone writes it down. Then the record's first job is
   `@open` or `@todo` line into `@plan_next` just to make the roadmap look full.
 - Never let one pass read as a complete inventory. Say in the moment's prose what you inspected and
   what you did not, so the next reader can see the edge of what is known.
-- Finish by rewriting the summary block at the top of `journey.md`, and by asking for `roadmap` so
-  `Timeline.md` matches.
+- Finish by rewriting the summary block at the top of each journey volume, and by asking for `roadmap`
+  so `Timeline.md` matches.
 
 ## An anchor names a string
 

@@ -6,14 +6,24 @@ Every new conversation with your agent starts by guessing again: what this produ
 for, what was decided, and what nobody has answered. The guess is plausible, confident and different
 each time. `walkthrough/journey.md` is the file that ends the guessing.
 
-It is one Markdown file in your repository: what the product does today, what you want it to do, and
-the questions nobody has answered — in your words, in the order a person meets them. Your agent writes
-it while you work. The next session reads it instead of asking you to start over.
+It is a small folder of Markdown in your repository: what the product does today, what you want it to
+do, and the questions nobody has answered — in your words, in the order a person meets them. Your
+agent writes it while you work. The next session reads it instead of asking you to start over.
 
-When the product also needs a stable explanation of who it serves and how those people use it,
-`walkthrough/persona.md` keeps the compact persona format beside the journey. When it needs a plan by
-stage and repository, `walkthrough/roadmap.md` keeps the compact delivery plan — MVP, Next, Later,
-Deferred — with the technology each feature uses, beside both.
+## Three pages, one record
+
+The record is three pages that cite each other instead of restating each other:
+
+| Page | Answers | Points at |
+| --- | --- | --- |
+| `journey.md`, then `journey-2.md` | what one person needs, in order — shipped, planned, refused, still open | `persona.md` |
+| `persona.md` | who the product serves and how those people use it | — |
+| `roadmap.md` | what each repository delivers, with which technology, in which stage | `(US-<n>)` |
+
+A journey header names the same role as the primary persona, and the summary's first line starts with
+it. A roadmap line that comes from a need carries its number, and `- [x]` means the repository delivers
+the item today. A record past about twenty needs splits into `journey-2.md`: both volumes share one ID
+space, each opens with its own summary, and the check reads them as one record.
 
 Since 0.8.0 the record also answers the four questions a reader asks in the first thirty seconds: where
 the product stands, which question is waiting on **you**, whether a feature is really there, and how
@@ -26,14 +36,15 @@ Someone opening the record after a week is not reading it, they are checking it.
 ```markdown
 ## At a glance
 
-A product owner with an idea, a coding agent, and an unfinished record.
-shipped 29 / planned 2 / unverified 10 / open 19
-Questions to settle: US-11 (what an agent may do alone), US-36 (does anyone read a warning), US-39 (how old the record is)
+Product owner with an idea, a coding agent, and an unfinished record.
+shipped 14 / planned 2 / unverified 8 / open 13
+Questions to settle: US-11 (what an agent may do alone), US-16 (what evidence says a function is available), US-25 (does anyone read a warning)
 ```
 
-Who it is for, how much of it exists, and the three questions to settle next — four lines above forty
-needs. The counts are recomputed at the end of every pass and the check says when they have gone stale.
-The heading and the four count words are English keywords: the check matches them literally.
+Who it is for, how much of it exists, and the three questions to settle next — four lines above the
+needs they cover. Each volume opens with its own summary; the counts are recomputed at the end of every
+pass and the check says when they have gone stale. The heading and the four count words are English
+keywords: the check matches them literally.
 
 Above that block, the frontmatter carries one more line:
 
@@ -44,7 +55,7 @@ cursor: 2026-12-03 · 0.8.0 · b12b7c1
 The date, the release and the commit the record was last reconciled against — so "how out of date is
 this?" is a diff, not a feeling.
 
-## The problem, in one file
+## The problem, in one record
 
 You describe the product for ten minutes and still cannot answer the next question — because that answer
 lives in a conversation that ended. Write it down once and the conversation changes shape:
@@ -53,12 +64,12 @@ lives in a conversation that ended. Write it down once and the conversation chan
 | --- | --- |
 | "What are we building again?" | the agent opens `AGENTS.md`, finds the journey, reads it |
 | A decision is re-argued every session | one dated row in `decisions/`, with the condition that would bring it back |
-| A vague worry becomes a fake number | "the first page should not feel overwhelming" stays the outcome |
+| A vague worry becomes a fake number | "the record should not feel like a form to fill" stays the outcome |
 | Nobody knows if a feature shipped | `@ship 0.8.0 :: path :: a string still in that file` — the claim has somewhere to point |
 | You cannot tell which questions need you | `@ask` names who blocks each one: `decide` for you, `verify` for a command |
 | A re-design erases the old one | a refused need keeps its number, its reason and its reopen condition |
 
-## Two jobs, one file
+## Two jobs, one record
 
 **Record what exists.** Say "record what this actually does" and the agent inspects the code, the
 scripts, the changelog and the releases, and writes one need per thing a person can do — each with where
@@ -69,8 +80,8 @@ has but nobody has run does not get to say `@ship`; it stays `@open` or `@todo`.
 question at a time — who it is for, what they do today, what should happen next — and writes the answer
 down as you say it. You correct it; it never invents the answer you have not given.
 
-The two share the same file on purpose. A record of what shipped and a conversation about what is next
-are the same product, and keeping them apart is how the two versions drift.
+The two share the same record on purpose. A record of what shipped and a conversation about what is
+next are the same product, and keeping them apart is how the two versions drift.
 
 ## Install
 
@@ -125,30 +136,31 @@ you are on.
 ## What one need looks like
 
 ```markdown
-## 1 · Opening a conversation with nothing to say
+## 1 · Starting from an idea that only lives in a conversation
 
-@state signed in, no conversation started
+@state an idea exists in a conversation that has ended
 
-### US-1 · Wants a first line to click on
+### US-1 · Wants to start from what they can already say
 
-They freeze at an empty box. A prompt that says "type something" is not an answer.
+They have two sentences about the product and no specification. A form that asks for a number before
+it accepts the feeling is not a better record; it is a smaller one.
 
 @source 2026-11-30 — the first conversation with the owner
 
-@when opens the conversation page
-@then three topics are already there to click
+@when opens the repository with a coding agent
+@then the first need is on the page in under a minute
 @then the first page does not feel like an empty form
-@open whether three is the right number, or just the easiest one to show
+@open whether a need may land without every field, or has to wait for them
 @ask decide
 @ship 0.8.0 :: walkthrough/rules/journey.md :: A need may be incomplete
 ```
 
 Five things to notice. The moment comes first, so a reader meets the person before the feature. An
-outcome in words (`does not feel like an empty form`) sits beside a countable one and neither is dressed
-up as the other. `@source` says where the need came from, so it can be argued with rather than
-re-litigated. `@open` keeps the unanswered question instead of inventing an answer, and `@ask` says
-whether it blocks a person or a command. `@ship` names a release **and** a string still in the file —
-so "this exists" is a claim the next session can check, not one it has to believe.
+outcome in words (`does not feel like an empty form`) sits beside a countable one (`in under a minute`)
+and neither is dressed up as the other. `@source` says where the need came from, so it can be argued
+with rather than re-litigated. `@open` keeps the unanswered question instead of inventing an answer,
+and `@ask` says whether it blocks a person or a command. `@ship` names a release **and** a string still
+in the file — so "this exists" is a claim the next session can check, not one it has to believe.
 
 ## Use it
 
@@ -166,15 +178,16 @@ Say what you want in your own words. The agent writes `journey.md`; you correct 
 | "write the product persona" | `walkthrough/persona.md`, using the compact persona shape and its product-usage bullets |
 | "write the roadmap" | `walkthrough/roadmap.md`, using `MVP`, `Next`, `Later` and `Deferred`, one checkbox per feature with its technology |
 | "what is built, what comes next, and what stays later?" | `Timeline.md` rewritten by horizon, with open questions and incomplete records kept separate |
+| "the journey is getting long" | a second volume, `journey-2.md`, with the following moments and its own summary; the check reads both as one record |
 
 ### A session, start to finish
 
 1. **Ask.** "Help me work out what this should do." The agent asks who it is for and what they do today.
-2. **Answer in sentences.** "For someone opening a chat app with nothing to say; today they stare at an
-   empty box and close it."
+2. **Answer in sentences.** "For a product owner with an idea and a coding agent; today the idea lives
+   in a chat that ended and nothing in the repository says what the product is for."
 3. **Watch it land.** Your wording becomes the moment and the need; what is undecided is marked.
-4. **Correct.** "Three topics was a guess — ask me later." It becomes `@open` with `@ask decide`, not a
-   fake number.
+4. **Correct.** "Whether a need can land without every field was a guess — ask me later." It becomes
+   `@open` with `@ask decide`, not a fake number.
 5. **Stop when you are tired.** The record is useful unfinished; the next session starts from it.
 
 Later, when the product has shipped, the same pass runs backwards: "record what this actually does"
@@ -207,8 +220,8 @@ written badly on purpose.
 
 ```bash
 bash ~/.walkthrough/scripts/walkthrough-lint.sh walkthrough
-#   needs 44 · shipped 31 · planned 2 (next 2, later 0) · unplaced 10 · open 20 (decide 14, verify 6)
-#   sources 49 · todo 7 · refused 1 · decision rows 1 · anchored 31, pending 0
+#   needs 47 · shipped 34 · planned 2 (next 2, later 0) · unplaced 10 · open 19 (decide 13, verify 6)
+#   sources 52 · todo 7 · refused 1 · decision rows 1 · anchored 34, pending 0
 #   0 error, 0 warning
 ```
 
